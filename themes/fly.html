@@ -4,518 +4,175 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>
-        {{ .sId }} - Subscription information
-    </title>
-    <link rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
-        integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
-        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <title>{{ .sId }} - Subscription information</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@33.003/Vazirmatn-Variable-font-face.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
     <style>
+        [hidden] { display: none !important; }
         :root {
             --primary-gradient: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
             --secondary-gradient: linear-gradient(135deg, #3b82f6 0%, #2dd4bf 100%);
             --success-gradient: linear-gradient(135deg, #10b981 0%, #34d399 100%);
-            --warning-gradient: linear-gradient(135deg, #f59e0b 0%, #fbbf24 100%);
             --danger-gradient: linear-gradient(135deg, #ef4444 0%, #f87171 100%);
-            --disabled-gradient: linear-gradient(135deg, #6b7280 0%, #9ca3af 100%);
             --primary-color: #6366f1;
-            --primary-light: #818cf8;
             --primary-dark: #4f46e5;
-            --success-color: #10b981;
-            --warning-color: #f59e0b;
-            --danger-color: #ef4444;
-            --disabled-color: #9ca3af;
             --background-color: #f8fafc;
             --card-background: rgba(255, 255, 255, 0.9);
-            --card-background-hover: rgba(255, 255, 255, 0.95);
-            --glass-background: rgba(255, 255, 255, 0.7);
-            --glass-border: rgba(255, 255, 255, 0.2);
+            --card-background-hover: rgba(255, 255, 255, 0.96);
+            --glass-background: rgba(255, 255, 255, 0.72);
+            --glass-border: rgba(203, 213, 225, 0.55);
             --text-primary: #0f172a;
             --text-secondary: #334155;
             --text-tertiary: #64748b;
-            --text-quaternary: #94a3b8;
-            --border-color: rgba(226, 232, 240, 0.8);
+            --border-color: rgba(226, 232, 240, 0.85);
             --border-radius-sm: 8px;
             --border-radius: 16px;
             --border-radius-lg: 24px;
-            --border-radius-xl: 32px;
-            --box-shadow:
-                0 10px 15px -3px rgba(0, 0, 0, 0.05),
-                0 4px 6px -2px rgba(0, 0, 0, 0.025);
-            --box-shadow-lg:
-                0 20px 25px -5px rgba(0, 0, 0, 0.05),
-                0 10px 10px -5px rgba(0, 0, 0, 0.01);
-            --box-shadow-glass:
-                0 8px 32px 0 rgba(31, 38, 135, 0.07);
+            --box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.025);
+            --box-shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 10px 10px -5px rgba(0, 0, 0, 0.01);
             --transition-fast: 0.2s;
             --transition-normal: 0.3s;
-            --transition-slow: 0.5s;
             --blur-sm: 8px;
-            --blur-md: 12px;
-            --blur-lg: 20px;
         }
-
         [data-theme="dark"] {
             --background-color: #0f172a;
             --card-background: rgba(15, 23, 42, 0.9);
-            --card-background-hover: rgba(15, 23, 42, 0.95);
-            --glass-background: rgba(15, 23, 42, 0.7);
-            --glass-border: rgba(15, 23, 42, 0.2);
+            --card-background-hover: rgba(15, 23, 42, 0.96);
+            --glass-background: rgba(15, 23, 42, 0.72);
+            --glass-border: rgba(51, 65, 85, 0.6);
             --text-primary: #f8fafc;
             --text-secondary: #cbd5e1;
             --text-tertiary: #94a3b8;
-            --text-quaternary: #64748b;
             --border-color: rgba(59, 69, 94, 0.8);
         }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body {
+            font-family: 'Vazirmatn', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
         }
-
+        button, input, select, textarea { font-family: inherit; }
+        .sub-input { font-family: ui-monospace, SFMono-Regular, monospace !important; }
         body {
-            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
             background-color: var(--background-color);
             background-image:
                 linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(139, 92, 246, 0.1) 100%),
                 radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.1) 0px, transparent 50%),
-                radial-gradient(at 100% 0%, rgba(139, 92, 246, 0.1) 0px, transparent 50%),
-                radial-gradient(at 100% 100%, rgba(45, 212, 191, 0.1) 0px, transparent 50%),
-                radial-gradient(at 0% 100%, rgba(59, 130, 246, 0.1) 0px, transparent 50%);
-            background-size: 200% 200%;
-            animation: gradientShift 15s infinite alternate ease-in-out;
+                radial-gradient(at 100% 100%, rgba(45, 212, 191, 0.1) 0px, transparent 50%);
             color: var(--text-primary);
-            line-height: 1.6;
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-            overflow-x: hidden;
+            line-height: 1.6; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+            padding: 20px; overflow-x: hidden;
         }
-
-        @keyframes gradientShift {
-            0% {
-                background-position: 0% 50%;
-            }
-
-            100% {
-                background-position: 100% 50%;
-            }
-        }
-
-        .container {
-            width: 100%;
-            max-width: 480px;
-            perspective: 1000px;
-        }
-
+        .container { width: 100%; max-width: 540px; }
         .card {
-            background-color: var(--card-background);
-            border-radius: var(--border-radius-lg);
-            box-shadow: var(--box-shadow-lg);
-            overflow: hidden;
-            position: relative;
-            transition: all var(--transition-normal) ease;
+            background-color: var(--card-background); border-radius: var(--border-radius-lg);
+            box-shadow: var(--box-shadow-lg); overflow: hidden; border: 1px solid var(--border-color);
             backdrop-filter: blur(var(--blur-sm));
-            border: 1px solid var(--border-color);
-            transform-style: preserve-3d;
-            transform: translateZ(0) rotateX(0) rotateY(0);
         }
-
-        .card:hover {
-            box-shadow: var(--box-shadow-glass);
-            background-color: var(--card-background-hover);
-        }
-
-        .card-header {
-            padding: 30px 30px 0;
-            position: relative;
-        }
-
-        .card-header::after {
-            content: "";
-            position: absolute;
-            bottom: 0;
-            left: 30px;
-            right: 30px;
-            height: 1px;
-            background: var(--border-color);
-            transform: scaleX(0);
-            transform-origin: 0 0;
-            transition: transform var(--transition-normal) ease;
-        }
-
-        .card:hover .card-header::after {
-            transform: scaleX(1);
-        }
-
-        .card-body {
-            padding: 24px 30px 30px;
-        }
-
-        .card-title {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 8px;
-        }
-
-        h1 {
-            color: var(--text-primary);
-            font-weight: 700;
-            font-size: 24px;
-            letter-spacing: -0.02em;
-            margin: 0;
-            position: relative;
-            display: inline-block;
-        }
-
-        h1::after {
-            content: "";
-            position: absolute;
-            bottom: -4px;
-            left: 0;
-            width: 40px;
-            height: 3px;
-            background: var(--primary-gradient);
-            border-radius: 3px;
-        }
-
-        .username {
-            color: var(--text-secondary);
-            font-size: 16px;
-            font-weight: 500;
-            margin-bottom: 30px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .username::before {
-            content: "";
-            display: inline-block;
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            background: var(--primary-gradient);
-        }
-
-        .info-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 20px;
-            margin-bottom: 30px;
-        }
-
-        .info-item {
-            background-color: var(--glass-background);
-            backdrop-filter: blur(var(--blur-sm));
-            border-radius: var(--border-radius);
-            padding: 20px;
-            transition: all var(--transition-normal) ease;
-            border: 1px solid var(--glass-border);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .info-item::before {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 3px;
-            background: var(--primary-gradient);
-            opacity: 0;
-            transition: opacity var(--transition-normal) ease;
-        }
-
-        .info-item:hover {
-            transform: translateY(-5px);
-            box-shadow: var(--box-shadow);
-        }
-
-        .info-item:hover::before {
-            opacity: 1;
-        }
-
-        .info-label {
-            font-size: 12px;
-            font-weight: 600;
-            color: var(--text-tertiary);
-            margin-bottom: 10px;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-        }
-
-        .info-value {
-            font-size: 18px;
-            font-weight: 700;
-            color: var(--text-primary);
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-
-        .download-section {
-            margin-top: 30px;
-        }
-
-        .section-title {
-            font-size: 20px;
-            font-weight: 700;
-            color: var(--text-primary);
-            margin-bottom: 20px;
-            position: relative;
-        }
-
-        .section-title::after {
-            content: "";
-            position: absolute;
-            bottom: -8px;
-            left: 0;
-            width: 60px;
-            height: 3px;
-            background: var(--primary-gradient);
-            border-radius: 3px;
-        }
-
-        .platforms-container {
-            background: var(--glass-background);
-            backdrop-filter: blur(var(--blur-sm));
-            border: 1px solid var(--glass-border);
-            border-radius: var(--border-radius);
-            padding: 20px;
-            transition: all var(--transition-normal) ease;
-        }
-
-        .platforms-container:hover {
-            box-shadow: var(--box-shadow);
-            background: var(--card-background-hover);
-        }
-
-        .platforms-grid {
-            display: flex;
-            flex-wrap: nowrap;
-            gap: 20px;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .platform-card {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-decoration: none;
-            color: var(--text-primary);
-            transition: all var(--transition-normal) ease;
-            text-align: center;
-            flex: 1;
-            min-width: 0;
-        }
-
-        .platform-card:hover {
-            transform: translateY(-5px);
-        }
-
-        .platform-icon {
-            font-size: 40px;
-            margin-bottom: 10px;
-        }
-
-        .platform-card span {
-            font-size: 14px;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-        }
-
+        .card-header { padding: 26px 26px 12px; border-bottom: 1px solid var(--border-color); }
+        .card-body { padding: 22px 26px 26px; }
+        .card-title { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+        h1 { font-weight: 700; font-size: 24px; letter-spacing: -0.02em; }
+        .username { color: var(--text-secondary); font-size: 14px; font-weight: 500; display: flex; align-items: center; gap: 8px; }
+        .username::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--primary-gradient); }
         .theme-toggle {
-            background: none;
-            border: none;
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            color: var(--text-tertiary);
-            background-color: rgba(226, 232, 240, 0.5);
-            transition: all var(--transition-normal) ease;
+            border: 1px solid var(--border-color); width: 40px; height: 40px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center; cursor: pointer;
+            color: var(--text-secondary); background-color: var(--glass-background); transition: all var(--transition-fast);
         }
-
-        .theme-toggle:hover {
-            background-color: rgba(226, 232, 240, 0.8);
-            color: var(--text-primary);
-            transform: rotate(30deg);
+        .theme-toggle:hover { color: var(--text-primary); transform: rotate(20deg); }
+        .theme-toggle svg { width: 19px; height: 19px; }
+        .notice {
+            margin-bottom: 16px; padding: 10px 14px; border-radius: 12px; font-size: 12px;
+            background: rgba(245, 158, 11, 0.14); color: #d97706; border: 1px solid rgba(245, 158, 11, 0.3);
         }
-
-        .theme-toggle svg {
-            width: 20px;
-            height: 20px;
+        .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 22px; }
+        .info-item {
+            background-color: var(--glass-background); border-radius: var(--border-radius);
+            padding: 16px; border: 1px solid var(--glass-border);
         }
-
-        .links-section {
-            margin-top: 30px;
+        .info-label { font-size: 11px; font-weight: 700; color: var(--text-tertiary); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.05em; }
+        .info-value { font-size: 16px; font-weight: 700; color: var(--text-primary); overflow-wrap: anywhere; }
+        .info-sub { font-size: 11px; color: var(--text-tertiary); margin-top: 2px; }
+        .section-title { font-size: 16px; font-weight: 700; margin-bottom: 12px; }
+        .platforms-container {
+            background: var(--glass-background); border: 1px solid var(--glass-border);
+            border-radius: var(--border-radius); padding: 16px; margin-bottom: 22px;
         }
-
-        .accordion {
-            background: var(--glass-background);
-            border: 1px solid var(--glass-border);
-            border-radius: var(--border-radius);
-            overflow: hidden;
+        .sub-tools { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+        .btn {
+            padding: 9px 14px; border: 1px solid var(--border-color); border-radius: 10px;
+            cursor: pointer; font-weight: 600; font-size: 13px; background: var(--card-background);
+            color: var(--text-primary); transition: all var(--transition-fast); display: inline-flex; align-items: center; gap: 6px;
         }
-
+        .btn.primary { background: var(--primary-gradient); color: #fff; border-color: transparent; }
+        .btn:disabled { opacity: 0.48; cursor: not-allowed; }
+        .sub-input {
+            width: 100%; background: var(--card-background); border: 1px solid var(--border-color);
+            border-radius: 10px; padding: 9px 11px; font-size: 12px; color: var(--text-secondary);
+            font-family: ui-monospace, SFMono-Regular, monospace; outline: none;
+        }
+        .import-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 12px; }
+        .platforms-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 12px; }
+        .platform-card {
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            text-decoration: none; color: var(--text-primary); padding: 10px 6px; border-radius: 12px;
+            background: var(--card-background); border: 1px solid var(--border-color); font-size: 12px; font-weight: 600;
+        }
+        .platform-icon { font-size: 24px; margin-bottom: 6px; color: var(--primary-color); }
+        .accordion { background: var(--glass-background); border: 1px solid var(--glass-border); border-radius: var(--border-radius); overflow: hidden; }
         .accordion-header {
-            padding: 15px;
-            cursor: pointer;
-            background: var(--primary-gradient);
-            color: white;
-            font-weight: 600;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            transition: all var(--transition-normal) ease;
+            width: 100%; border: 0; padding: 14px 16px; cursor: pointer; background: var(--primary-gradient);
+            color: #fff; font-weight: 600; font-size: 14px; display: flex; justify-content: space-between; align-items: center;
         }
-
-        .accordion-header:hover {
-            background: var(--primary-dark);
-        }
-
-        .accordion-header::after {
-            content: "▼";
-            font-size: 12px;
-            transition: transform var(--transition-normal) ease;
-        }
-
-        .accordion-header.active::after {
-            transform: rotate(180deg);
-        }
-
-        .accordion-content {
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height var(--transition-normal) ease;
-            padding: 0 15px;
-        }
-
-        .accordion-content.active {
-            padding: 15px;
-            max-height: 500px;
-        }
-
-        .links-list {
-            list-style: none;
-            display: grid;
-            gap: 15px;
-        }
-
+        .accordion-content { padding: 14px; display: grid; gap: 10px; }
+        .accordion-content[hidden] { display: none; }
+        .links-list { list-style: none; display: grid; gap: 10px; max-height: 260px; overflow-y: auto; }
         .link-item {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            background: var(--card-background);
-            padding: 15px;
-            border-radius: var(--border-radius);
-            border: 1px solid var(--glass-border);
-            transition: all var(--transition-normal) ease;
+            display: flex; align-items: center; gap: 8px; background: var(--card-background);
+            padding: 10px 12px; border-radius: 12px; border: 1px solid var(--glass-border);
         }
-
-        .link-item:hover {
-            transform: translateY(-2px);
-            box-shadow: var(--box-shadow);
-        }
-
-        .link-item input {
-            flex: 1;
-            background: transparent;
-            border: none;
-            color: var(--text-primary);
-            font-size: 14px;
-            padding: 5px;
-            outline: none;
-        }
-
-        .link-item button {
-            padding: 8px 16px;
-            border: none;
-            border-radius: var(--border-radius-sm);
-            cursor: pointer;
-            font-weight: 600;
-            transition: all var(--transition-fast) ease;
-        }
-
-        .copy-button {
-            background: var(--primary-gradient);
-            color: white;
-        }
-
-        .copy-button:hover {
-            background: var(--primary-dark);
-        }
-
-        .qr-button {
-            background: var(--secondary-gradient);
-            color: white;
-        }
-
-        .qr-button:hover {
-            opacity: 0.9;
-        }
-
-        .qr-popup {
-            display: none;
-            position: fixed;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            background: var(--card-background);
-            padding: 20px;
-            border-radius: var(--border-radius);
+        .link-info { flex: 1; min-width: 0; }
+        .link-info strong { display: block; font-size: 13px; overflow-wrap: anywhere; }
+        .link-info small { display: block; font-size: 10px; color: var(--text-tertiary); letter-spacing: 0.06em; }
+        dialog {
+            margin: auto; border: 1px solid var(--border-color); border-radius: var(--border-radius);
+            background: var(--card-background); color: var(--text-primary); padding: 20px; width: min(380px, calc(100% - 24px));
             box-shadow: var(--box-shadow-lg);
-            backdrop-filter: blur(var(--blur-sm));
-            border: 1px solid var(--border-color);
-            z-index: 1000;
         }
-
-        .qr-close-button {
-            text-align: right;
-            margin-bottom: 10px;
+        dialog::backdrop { background: rgba(15, 23, 42, 0.65); backdrop-filter: blur(5px); }
+        .qr-box { background: #fff; padding: 0; border-radius: 12px; margin: 12px auto; width: fit-content; line-height: 0; overflow: hidden; }
+        .qr-box canvas { display: block; }
+        .toast {
+            position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 80;
+            background: #0f172a; color: #f8fafc; padding: 10px 16px; border-radius: 12px; font-size: 12px; font-weight: 600;
+            box-shadow: var(--box-shadow-lg); pointer-events: none;
         }
-
-        .qr-close-button button {
-            background: var(--danger-gradient);
-            color: white;
-            border: none;
-            border-radius: 50%;
-            width: 30px;
-            height: 30px;
-            cursor: pointer;
-            font-weight: 600;
-        }
-
-        .qr-close-button button:hover {
-            opacity: 0.9;
+        @media (max-width: 480px) {
+            .info-grid, .platforms-grid { grid-template-columns: 1fr 1fr; }
+            .card-body, .card-header { padding-inline: 18px; }
         }
     </style>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
 </head>
 
 <body data-theme="light">
+    <!-- Keep all untrusted Go template values in escaped HTML text/attributes, never executable JavaScript. -->
+    <div id="subscription-data" hidden data-id="{{ .sId }}" data-url="{{ .subUrl }}" data-json="{{ .jsonUrl }}"
+        data-total="{{ .totalByte }}" data-upload="{{ .uploadByte }}" data-download="{{ .downloadByte }}"
+        data-expire="{{ .expire }}">
+        <ul id="source-emails">{{ range .emails }}<li>{{ . }}</li>{{ end }}</ul>
+        <ul id="source-configs">{{ range .result }}<li>{{ . }}</li>{{ end }}</ul>
+    </div>
+
     <div class="container">
-        <div class="card animate-fade-in">
+        <div class="card">
             <div class="card-header">
                 <div class="card-title">
                     <h1>Subscription</h1>
-                    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle theme">
+                        <svg id="themeIcon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <circle cx="12" cy="12" r="5"></circle>
                             <line x1="12" y1="1" x2="12" y2="3"></line>
@@ -529,228 +186,361 @@
                         </svg>
                     </button>
                 </div>
-                <div class="username animate-fade-in delay-1">
-                    {{ .sId }}
-                </div>
+                <div class="username"><bdi dir="auto" id="accountTitle">—</bdi></div>
             </div>
             <div class="card-body">
+                <div id="dataWarning" class="notice" hidden></div>
+
                 <div class="info-grid">
-                    <div class="info-item animate-fade-in delay-1">
+                    <div class="info-item">
                         <div class="info-label">Status</div>
-                        <div class="info-value">
-                            <span id="accountStatus"></span>
-                        </div>
+                        <div class="info-value" id="accountStatus">—</div>
                     </div>
-                    <div class="info-item animate-fade-in delay-2">
+                    <div class="info-item">
                         <div class="info-label">Data Limit</div>
-                        <div class="info-value" id="databytes"></div>
+                        <div class="info-value" id="databytes">—</div>
                     </div>
-                    <div class="info-item animate-fade-in delay-3">
+                    <div class="info-item">
                         <div class="info-label">Data Used</div>
-                        <div class="info-value">
-                            <span id="dataused"></span>
-                        </div>
+                        <div class="info-value" id="dataused">—</div>
+                        <div class="info-sub" id="dataBreakdown"></div>
                     </div>
-                    <div class="info-item animate-fade-in delay-4">
+                    <div class="info-item">
                         <div class="info-label">Expiration</div>
-                        <div class="info-value">
-                            <span id="remaining-days"></span>
-                        </div>
+                        <div class="info-value" id="remainingDays">—</div>
+                        <div class="info-sub" id="expiryDateText"></div>
                     </div>
                 </div>
 
-                <div class="download-section animate-fade-in delay-4">
-                    <h2 class="section-title">Download V2Ray</h2>
-                    <div class="platforms-container">
-                        <div class="platforms-grid">
-                            <a href="v2rayng://install-config?url={{ .subUrl }}" class="platform-card android">
-                                <i class="fab fa-android platform-icon"></i>
-                                <span>Android</span>
-                            </a>
-                            <a href="https://github.com/2dust/v2rayN/releases/download/7.10.5/v2rayN-windows-64.zip"
-                                class="platform-card windows">
-                                <i class="fab fa-windows platform-icon"></i>
-                                <span>Windows</span>
-                            </a>
-                            <a href="https://github.com/MatsuriDayo/nekoray/releases/download/4.0.1/nekoray-4.0.1-2024-12-12-linux64.zip"
-                                class="platform-card linux">
-                                <i class="fab fa-linux platform-icon"></i>
-                                <span>Linux</span>
-                            </a>
-                            <a href="streisand://install-config?url={{ .subUrl }}" class="platform-card ios">
-                                <i class="fab fa-apple platform-icon"></i>
-                                <span>iOS</span>
-                            </a>
-                        </div>
+                <div class="platforms-container">
+                    <h2 class="section-title">Subscription &amp; Quick Import</h2>
+                    <div class="sub-tools">
+                        <button type="button" class="btn primary" id="copySubBtn"><i class="fa-solid fa-copy"></i> Copy subscription</button>
+                        <button type="button" class="btn" id="copyJsonBtn" hidden>Copy JSON</button>
+                        <button type="button" class="btn" id="showSubQrBtn"><i class="fa-solid fa-qrcode"></i> QR Code</button>
+                    </div>
+                    <input id="subUrlInput" class="sub-input" dir="ltr" readonly spellcheck="false" aria-label="Subscription URL" />
+                    <div class="import-grid">
+                        <button type="button" class="btn" data-app="v2rayng">Import in v2rayNG</button>
+                        <button type="button" class="btn" data-app="v2box">Import in V2Box</button>
+                        <button type="button" class="btn" data-app="streisand">Import in Streisand</button>
+                        <button type="button" class="btn" data-app="happ">Import in Happ</button>
+                    </div>
+                    <div class="platforms-grid">
+                        <a href="https://github.com/2dust/v2rayNG/releases/latest" target="_blank" rel="noopener noreferrer" class="platform-card">
+                            <i class="fab fa-android platform-icon"></i><span>v2rayNG</span>
+                        </a>
+                        <a href="https://github.com/2dust/v2rayN/releases/latest" target="_blank" rel="noopener noreferrer" class="platform-card">
+                            <i class="fab fa-windows platform-icon"></i><span>v2rayN</span>
+                        </a>
+                        <a href="https://apps.apple.com/us/app/streisand/id6450534064" target="_blank" rel="noopener noreferrer" class="platform-card">
+                            <i class="fab fa-apple platform-icon"></i><span>Streisand</span>
+                        </a>
+                        <a href="https://happ.su/" target="_blank" rel="noopener noreferrer" class="platform-card">
+                            <i class="fa-solid fa-globe platform-icon"></i><span>Happ</span>
+                        </a>
                     </div>
                 </div>
-                <div class="links-section animate-fade-in delay-5">
-                    <h2 class="section-title">Links</h2>
-                    <div class="accordion">
-                        <div class="accordion-header" id="accordionToggle">Configuration Links</div>
-                        <div class="accordion-content" id="accordionContent">
-                            <ul class="links-list">
-                                {{ range .result }}
-                                <li class="link-item">
-                                    <input type="text" value="{{ . }}" readonly>
-                                    <button class="copy-button" onclick="copyLink('{{ . }}', this)">Copy</button>
-                                    <button class="qr-button" data-link="{{ . }}">QR Code</button>
-                                </li>
-                                {{ end }}
-                            </ul>
+
+                <div class="accordion">
+                    <button type="button" class="accordion-header" id="accordionToggle" aria-expanded="false">
+                        <span>Configuration Links (<span id="configCount">0</span>)</span>
+                        <span>▼</span>
+                    </button>
+                    <div class="accordion-content" id="dropdownContent" hidden>
+                        <div class="sub-tools">
+                            <button type="button" class="btn primary" id="copyAllBtn">Copy all</button>
+                            <button type="button" class="btn" id="downloadConfigsBtn">Download .txt</button>
                         </div>
+                        <p id="emptyConfigs" hidden class="info-sub">No individual configurations are available.</p>
+                        <ul class="links-list" id="linksList"></ul>
                     </div>
                 </div>
             </div>
         </div>
     </div>
 
-    <div class="qr-popup" id="qrPopup">
-        <div class="qr-close-button">
-            <button onclick="closeQrPopup()">X</button>
+    <dialog id="qrPopup" aria-labelledby="qrTitle">
+        <div class="card-title" style="margin-bottom:8px;">
+            <strong id="qrTitle">QR Code</strong>
+            <button type="button" class="btn" id="closeQrBtn" aria-label="Close">✕</button>
         </div>
-        <div id="qrCodeContainer"></div>
-    </div>
+        <div class="qr-box">
+            <canvas id="qrCanvas"></canvas>
+            <p id="qrError" hidden style="font-size:12px;color:#b91c1c;padding:12px;">Link is too long for a QR code. Copy it instead.</p>
+        </div>
+        <textarea id="qrValue" class="sub-input" dir="ltr" readonly spellcheck="false" style="min-height:66px;margin-bottom:10px;"></textarea>
+        <div class="sub-tools" style="margin-bottom:0;">
+            <button type="button" class="btn primary" id="copyQrBtn">Copy</button>
+            <button type="button" class="btn" id="saveQrBtn">Save QR</button>
+        </div>
+    </dialog>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
     <script>
-        const themeToggle = document.getElementById('themeToggle');
-        const body = document.body;
-
-        themeToggle.addEventListener('click', () => {
-            if (body.getAttribute('data-theme') === 'light') {
-                body.setAttribute('data-theme', 'dark');
-                themeToggle.innerHTML = `
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-                    </svg>
-                `;
-            } else {
-                body.setAttribute('data-theme', 'light');
-                themeToggle.innerHTML = `
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <circle cx="12" cy="12" r="5"></circle>
-                        <line x1="12" y1="1" x2="12" y2="3"></line>
-                        <line x1="12" y1="21" x2="12" y2="23"></line>
-                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-                        <line x1="1" y1="12" x2="3" y2="12"></line>
-                        <line x1="21" y1="12" x2="23" y2="12"></line>
-                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-                    </svg>
-                `;
+        (() => {
+            'use strict';
+            const $ = id => document.getElementById(id);
+            const raw = $('subscription-data').dataset;
+            const cleanText = v => (v && !String(v).includes('{' + '{') && v !== '<no value>' && v !== 'null') ? String(v).trim() : '';
+            const num = v => { const s = cleanText(v); if (!s) return null; const n = Number(s); return Number.isFinite(n) ? n : null; };
+            const bytes = v => { const n = num(v); return n !== null && n >= 0 ? n : null; };
+            const httpUrl = v => {
+                const s = cleanText(v);
+                if (!s) return '';
+                try { const u = new URL(s); return ['https:', 'http:'].includes(u.protocol) && !u.username && !u.password ? u.href : ''; }
+                catch (_) { return ''; }
+            };
+            const parseExpiry = v => {
+                const n = num(v);
+                if (n === null) return { kind: 'unknown', date: null };
+                if (n === 0) return { kind: 'unlimited', date: null };
+                if (n < 0) return { kind: 'pending', date: null };
+                const d = new Date(n < 1e12 ? n * 1000 : n);
+                return Number.isNaN(d.getTime()) ? { kind: 'unknown', date: null } : { kind: 'dated', date: d };
+            };
+            const parseConfigs = values => [...new Set(values.map(v => v.trim()).filter(v => /^(vless|vmess|trojan|ss|ssr|hysteria2?|hy2|tuic|wireguard|socks5?):\/\//i.test(v)))];
+            function configName(value, fallback) {
+                try {
+                    const hash = value.indexOf('#');
+                    if (hash !== -1) return decodeURIComponent(value.slice(hash + 1)).trim() || fallback;
+                    if (value.toLowerCase().startsWith('vmess://')) {
+                        const enc = value.slice(8).replace(/-/g, '+').replace(/_/g, '/');
+                        const b64 = enc + '==='.slice(0, (4 - enc.length % 4) % 4);
+                        const dec = new TextDecoder().decode(Uint8Array.from(atob(b64), c => c.charCodeAt(0)));
+                        const name = JSON.parse(dec).ps;
+                        if (typeof name === 'string' && name.trim()) return name.trim();
+                    }
+                } catch (_) {}
+                return fallback;
             }
-        });
-
-        function formatBytes(bytes, decimals = 2) {
-            if (bytes === 0) return '∞'; const k = 1024; const dm = decimals < 0 ? 0 :
-                decimals; const sizes = ['Bytes', 'KB', 'MB', 'GB', 'TB', 'PB', 'EB', 'ZB', 'YB']; const
-                    i = Math.floor(Math.log(bytes) / Math.log(k)); return parseFloat((bytes / Math.pow(k, i)).toFixed(dm)) + ' ' +
-                        sizes[i];
-        }
-        function updateRemainingDays(expire, totalBytes) {
-            const remainingDaysElement = document.getElementById('remaining-days');
-
-            if (totalBytes === 0) {
-                remainingDaysElement.innerText = 'Infinity';
-            } else {
-                const expireDate = new Date(expire * 1000);
-
-                const now = new Date();
-                const timeDiff = expireDate - now;
-
-                const days = Math.floor(timeDiff / (1000 * 60 * 60 * 24));
-                const hours = Math.floor((timeDiff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-                const minutes = Math.floor((timeDiff % (1000 * 60 * 60)) / (1000 * 60));
-
-                let text = '';
-                if ('{{ .expire }}' === '0') {
-                    text = 'No Expiry';
-                } else if (timeDiff <= 0) {
-                    text = 'Expired';
-                } else {
-                    if (days > 0) text += `${days} day `;
-                    if (hours > 0) text += `& ${hours} hour `;
-                    if (minutes > 0) text += `& ${minutes} minutes `;
-                    text += 'remains.';
-                }
-                remainingDaysElement.innerText = text.trim();
+            function formatBytes(val) {
+                if (val === null || !Number.isFinite(val) || val < 0) return '—';
+                const units = ['B', 'KB', 'MB', 'GB', 'TB', 'PB'];
+                const idx = val > 0 ? Math.min(units.length - 1, Math.floor(Math.log(val) / Math.log(1024))) : 0;
+                return new Intl.NumberFormat('en-US', { maximumFractionDigits: idx === 0 ? 0 : 2 }).format(val / 1024 ** idx) + ' ' + units[idx];
             }
-        }
+            function appLink(app, url, name) {
+                if (!url) return '';
+                const label = name || 'TX-UI';
+                const builders = {
+                    v2rayng: () => 'v2rayng://install-sub?url=' + encodeURIComponent(url) + '#' + encodeURIComponent(label),
+                    v2box: () => 'v2box://install-sub?url=' + encodeURIComponent(url) + '&name=' + encodeURIComponent(label),
+                    streisand: () => 'streisand://import/' + url,
+                    happ: () => 'happ://add/' + url
+                };
+                return builders[app] ? builders[app]() : '';
+            }
 
-        function copyLink(link, button) {
-            const tempInput = document.createElement('input');
-            tempInput.setAttribute('value', link);
-            document.body.appendChild(tempInput);
-            tempInput.select();
-            document.execCommand('copy');
-            document.body.removeChild(tempInput);
-            button.textContent = 'Copied!';
-            setTimeout(() => { button.textContent = 'Copy'; }, 1500);
-        }
+            let toastTimer, modalTrigger;
+            function toast(msg) {
+                const el = $('toast');
+                (document.querySelector('dialog[open]') || document.body).appendChild(el);
+                el.textContent = msg; el.hidden = false;
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => { el.hidden = true; }, 2500);
+            }
+            async function copyText(value) {
+                if (!value) { toast('Unavailable'); return; }
+                try {
+                    if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(value);
+                    else {
+                        const a = document.createElement('textarea');
+                        a.value = value; a.style.cssText = 'position:fixed;top:0;left:0;opacity:0;';
+                        (document.querySelector('dialog[open]') || document.body).appendChild(a);
+                        a.select();
+                        const ok = document.execCommand('copy');
+                        a.remove();
+                        if (!ok) throw new Error('copy');
+                    }
+                    toast('Copied to clipboard');
+                } catch (_) { toast('Could not copy automatically'); }
+            }
 
-        const qrButtons = document.querySelectorAll('.qr-button');
-        const qrPopup = document.getElementById('qrPopup');
-        const qrCodeContainer = document.getElementById('qrCodeContainer');
-
-        qrButtons.forEach((qrButton) => {
-            qrButton.addEventListener('click', () => {
-                const link = qrButton.dataset.link;
-                while (qrCodeContainer.firstChild) {
-                    qrCodeContainer.removeChild(qrCodeContainer.firstChild);
-                }
-                new QRCode(qrCodeContainer, {
-                    text: link,
-                    width: 256,
-                    height: 256,
-                    correctLevel: QRCode.CorrectLevel.L
-                });
-                qrPopup.style.display = 'block';
+            function applyTheme(theme) {
+                document.body.setAttribute('data-theme', theme);
+                try { localStorage.setItem('fly-theme', theme); } catch (_) {}
+            }
+            let currentTheme = 'light';
+            try { currentTheme = localStorage.getItem('fly-theme') === 'dark' ? 'dark' : 'light'; } catch (_) {}
+            applyTheme(currentTheme);
+            $('themeToggle').addEventListener('click', () => {
+                currentTheme = currentTheme === 'light' ? 'dark' : 'light';
+                applyTheme(currentTheme);
             });
-        });
 
-        function closeQrPopup() {
-            qrPopup.style.display = 'none';
-        }
+            const sId = cleanText(raw.id);
+            const emails = Array.from($('source-emails').children, n => cleanText(n.textContent)).filter(Boolean);
+            const configValues = parseConfigs(Array.from($('source-configs').children, n => n.textContent));
+            const subUrl = httpUrl(raw.url), jsonUrl = httpUrl(raw.json);
+            const total = bytes(raw.total), up = bytes(raw.upload), down = bytes(raw.download);
+            const used = up !== null && down !== null ? up + down : null;
+            const unlimited = total === 0;
+            const exp = parseExpiry(raw.expire);
 
-        const accordionToggle = document.getElementById('accordionToggle');
-        const accordionContent = document.getElementById('accordionContent');
+            $('accountTitle').textContent = emails[0] || sId || 'Subscription';
+            $('databytes').textContent = unlimited ? 'Unlimited' : formatBytes(total);
+            $('dataused').textContent = formatBytes(used);
+            if (up !== null && down !== null) $('dataBreakdown').textContent = `↑ ${formatBytes(up)} · ↓ ${formatBytes(down)}`;
 
-        accordionToggle.addEventListener('click', () => {
-            const isActive = accordionContent.classList.contains('active');
-            if (isActive) {
-                accordionContent.classList.remove('active');
-                accordionContent.style.maxHeight = '0';
-                accordionToggle.classList.remove('active');
+            const now = Date.now();
+            const isExpired = Boolean(exp.date && exp.date.getTime() <= now);
+            const isExhausted = total > 0 && used !== null && used >= total;
+            const statusEl = $('accountStatus');
+            if (isExpired) { statusEl.textContent = 'Expired'; statusEl.style.color = '#ef4444'; }
+            else if (isExhausted) { statusEl.textContent = 'Quota reached'; statusEl.style.color = '#ef4444'; }
+            else if (exp.kind === 'pending') { statusEl.textContent = 'On first use'; statusEl.style.color = '#f59e0b'; }
+            else if (exp.kind === 'unknown' || total === null || used === null) { statusEl.textContent = 'Unavailable'; }
+            else if (unlimited && exp.kind === 'unlimited') { statusEl.textContent = 'Unlimited'; statusEl.style.color = '#10b981'; }
+            else { statusEl.textContent = 'Active'; statusEl.style.color = '#10b981'; }
+
+            if (exp.date) {
+                const diff = exp.date.getTime() - now;
+                if (diff <= 0) $('remainingDays').textContent = 'Expired';
+                else {
+                    const days = Math.floor(diff / 86400000), hours = Math.floor((diff % 86400000) / 3600000);
+                    $('remainingDays').textContent = days > 0 ? `${days} days left` : `${Math.max(1, hours)} hours left`;
+                }
+                $('expiryDateText').textContent = new Intl.DateTimeFormat('en-GB', { year: 'numeric', month: 'short', day: 'numeric' }).format(exp.date);
             } else {
-                accordionContent.classList.add('active');
-                accordionContent.style.maxHeight = accordionContent.scrollHeight + 'px';
-                accordionToggle.classList.add('active');
-            }
-        });
-        updateRemainingDays(parseInt('{{ .expire }}'), parseInt('{{ .totalByte }}'));
-        document.getElementById("databytes").innerText = formatBytes(parseInt('{{ .totalByte }}'));
-        document.getElementById("dataused").innerText = formatBytes(parseInt('{{ .uploadByte }}') + parseInt('{{ .downloadByte }}'));
-        function updateAccountStatus() {
-            const accountStatus = document.getElementById('accountStatus');
-            const timestamp = parseInt("{{ .expire }}", 10) * 1000;
-            const totalBytes = parseInt('{{ .totalByte }}', 10);
-            const downloadBytes = parseInt('{{ .downloadByte }}', 10);
-            const uploadBytes = parseInt('{{ .uploadByte }}', 10);
-
-            const consumedBytes = downloadBytes + uploadBytes;
-
-            if (timestamp >= Date.now() && (totalBytes === 0 || consumedBytes <= totalBytes)) {
-                accountStatus.textContent = 'Active';
-            } else {
-                accountStatus.textContent = 'InActive';
+                $('remainingDays').textContent = exp.kind === 'unlimited' ? 'No expiry' : exp.kind === 'pending' ? 'On first use' : 'Unavailable';
             }
 
-            if (totalBytes === 0) {
-                accountStatus.textContent = 'Unlimited';
+            if (!subUrl || total === null || used === null || exp.kind === 'unknown') {
+                $('dataWarning').textContent = !subUrl ? 'Subscription URL is unavailable.' : 'Some subscription details are unavailable.';
+                $('dataWarning').hidden = false;
             }
-        }
-        updateAccountStatus();
+
+            $('subUrlInput').value = subUrl;
+            $('subUrlInput').addEventListener('click', e => e.currentTarget.select());
+            $('copySubBtn').disabled = $('showSubQrBtn').disabled = !subUrl;
+            $('copyJsonBtn').hidden = !jsonUrl;
+            $('copySubBtn').addEventListener('click', () => copyText(subUrl));
+            $('copyJsonBtn').addEventListener('click', () => copyText(jsonUrl));
+
+            function trimQrCanvas(canvas, pad = 6) {
+                const ctx = canvas.getContext('2d');
+                if (!ctx) return;
+                const w = canvas.width, h = canvas.height;
+                const { data } = ctx.getImageData(0, 0, w, h);
+                let minX = w, minY = h, maxX = -1, maxY = -1;
+                for (let y = 0; y < h; y++) {
+                    const row = y * w * 4;
+                    for (let x = 0; x < w; x++) {
+                        const i = row + x * 4;
+                        if (data[i] < 245 || data[i + 1] < 245 || data[i + 2] < 245) {
+                            if (x < minX) minX = x;
+                            if (x > maxX) maxX = x;
+                            if (y < minY) minY = y;
+                            if (y > maxY) maxY = y;
+                        }
+                    }
+                }
+                if (maxX < minX || maxY < minY) return;
+                const cw = maxX - minX + 1, ch = maxY - minY + 1;
+                const tmp = document.createElement('canvas');
+                tmp.width = cw; tmp.height = ch;
+                tmp.getContext('2d').drawImage(canvas, minX, minY, cw, ch, 0, 0, cw, ch);
+                canvas.width = cw + pad * 2;
+                canvas.height = ch + pad * 2;
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                ctx.drawImage(tmp, pad, pad);
+            }
+
+            function openQr(title, value) {
+                modalTrigger = document.activeElement;
+                $('qrTitle').textContent = title;
+                $('qrValue').value = value;
+                const canvas = $('qrCanvas'), err = $('qrError');
+                let ok = false;
+                if (value && typeof QRious !== 'undefined') {
+                    try {
+                        new QRious({ element: canvas, value, size: 220, level: 'M', padding: 0, background: '#ffffff', foreground: '#0f172a' });
+                        trimQrCanvas(canvas, 6);
+                        ok = true;
+                    } catch (_) {}
+                }
+                canvas.hidden = !ok; err.hidden = ok; $('saveQrBtn').disabled = !ok;
+                $('qrPopup').showModal();
+            }
+            $('showSubQrBtn').addEventListener('click', () => openQr('Subscription QR', subUrl));
+            $('closeQrBtn').addEventListener('click', () => $('qrPopup').close());
+            $('qrPopup').addEventListener('click', e => {
+                if (e.target !== e.currentTarget) return;
+                const r = e.currentTarget.getBoundingClientRect();
+                if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) e.currentTarget.close();
+            });
+            $('qrPopup').addEventListener('close', () => { document.body.appendChild($('toast')); modalTrigger?.focus?.(); });
+            $('copyQrBtn').addEventListener('click', () => copyText($('qrValue').value));
+            $('saveQrBtn').addEventListener('click', () => {
+                const canvas = $('qrCanvas');
+                if (typeof canvas.toBlob !== 'function') return;
+                canvas.toBlob(blob => {
+                    if (!blob) return;
+                    const u = URL.createObjectURL(blob), a = document.createElement('a');
+                    a.href = u; a.download = 'fly-qr.png'; document.body.appendChild(a); a.click(); a.remove();
+                    setTimeout(() => URL.revokeObjectURL(u), 10000);
+                }, 'image/png');
+            });
+
+            $('accordionToggle').addEventListener('click', () => {
+                const isHidden = !$('dropdownContent').hidden;
+                $('dropdownContent').hidden = isHidden;
+                $('accordionToggle').setAttribute('aria-expanded', String(!isHidden));
+            });
+
+            $('configCount').textContent = String(configValues.length);
+            $('emptyConfigs').hidden = configValues.length > 0;
+            $('copyAllBtn').disabled = $('downloadConfigsBtn').disabled = configValues.length === 0;
+            configValues.forEach((value, idx) => {
+                const name = configName(value, `Configuration ${idx + 1}`);
+                const li = document.createElement('li');
+                li.className = 'link-item';
+                const info = document.createElement('div');
+                info.className = 'link-info';
+                const title = document.createElement('strong');
+                const titleBdi = document.createElement('bdi');
+                titleBdi.dir = 'auto';
+                titleBdi.textContent = name;
+                title.appendChild(titleBdi);
+                const proto = document.createElement('small');
+                proto.textContent = value.split(':')[0].toUpperCase();
+                info.append(title, proto);
+
+                const copyBtn = document.createElement('button');
+                copyBtn.type = 'button'; copyBtn.className = 'btn'; copyBtn.textContent = 'Copy';
+                copyBtn.setAttribute('aria-label', 'Copy ' + name);
+                copyBtn.addEventListener('click', () => copyText(value));
+
+                const qrBtn = document.createElement('button');
+                qrBtn.type = 'button'; qrBtn.className = 'btn'; qrBtn.textContent = 'QR';
+                qrBtn.setAttribute('aria-label', 'QR code for ' + name);
+                qrBtn.addEventListener('click', () => openQr(name, value));
+
+                li.append(info, copyBtn, qrBtn);
+                $('linksList').appendChild(li);
+            });
+            $('copyAllBtn').addEventListener('click', () => copyText(configValues.join('\n')));
+            $('downloadConfigsBtn').addEventListener('click', () => {
+                if (!configValues.length) return;
+                const u = URL.createObjectURL(new Blob([configValues.join('\n') + '\n'], { type: 'text/plain;charset=utf-8' }));
+                const a = document.createElement('a');
+                a.href = u; a.download = 'fly-configs.txt'; document.body.appendChild(a); a.click(); a.remove();
+                setTimeout(() => URL.revokeObjectURL(u), 10000);
+                toast('Download prepared');
+            });
+
+            document.querySelectorAll('[data-app]').forEach(btn => {
+                btn.disabled = !subUrl;
+                btn.addEventListener('click', () => {
+                    const link = appLink(btn.dataset.app, subUrl, sId || 'TX-UI');
+                    if (!link) { toast('Subscription URL unavailable'); return; }
+                    window.location.href = link;
+                });
+            });
+        })();
     </script>
 </body>
 

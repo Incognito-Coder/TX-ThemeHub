@@ -9,8 +9,9 @@
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link
-		href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap"
+		href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap"
 		rel="stylesheet">
+	<link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@33.003/Vazirmatn-Variable-font-face.css" rel="stylesheet">
 	<style>
 		:root {
 			--bg: #090d18;
@@ -63,13 +64,17 @@
 			padding: 25px 16px 42px;
 			background: radial-gradient(ellipse at 12% 0%, color-mix(in srgb, var(--purple) 15%, transparent), transparent 38%), radial-gradient(ellipse at 94% 12%, color-mix(in srgb, var(--cyan) 11%, transparent), transparent 32%), var(--bg);
 			color: var(--text);
-			font-family: "DM Sans", Arial, sans-serif;
+			font-family: "Vazirmatn", system-ui, sans-serif;
 			transition: background .25s, color .25s
 		}
 
 		[dir=rtl] body,
 		[dir=rtl] {
-			font-family: "Vazirmatn", "DM Sans", sans-serif
+			font-family: "Vazirmatn", system-ui, sans-serif
+		}
+
+		button, input, select, textarea {
+			font-family: inherit
 		}
 
 		button {
@@ -259,6 +264,34 @@
 			color: var(--green);
 			font-size: 10px;
 			font-weight: 800
+		}
+
+		.status.is-warn {
+			background: color-mix(in srgb, #f59e0b 12%, transparent);
+			border-color: color-mix(in srgb, #f59e0b 28%, transparent);
+			color: #fbbf24
+		}
+
+		[data-theme="light"] .status.is-warn {
+			color: #b45309
+		}
+
+		.status.is-bad {
+			background: color-mix(in srgb, var(--red) 12%, transparent);
+			border-color: color-mix(in srgb, var(--red) 28%, transparent);
+			color: var(--red)
+		}
+
+		.status.is-muted {
+			background: color-mix(in srgb, var(--muted) 12%, transparent);
+			border-color: color-mix(in srgb, var(--muted) 28%, transparent);
+			color: var(--muted)
+		}
+
+		.status.is-bad .pulse,
+		.status.is-muted .pulse {
+			animation: none;
+			opacity: 0.75
 		}
 
 		.grid {
@@ -707,12 +740,14 @@
 		}
 
 		.qr-dialog-frame {
-			width: 196px;
-			height: 196px;
+			width: 184px;
+			height: 184px;
 			margin: 14px auto;
 			background: white;
-			border-radius: 14px;
-			padding: 10px;
+			border-radius: 12px;
+			padding: 0;
+			line-height: 0;
+			overflow: hidden;
 			display: grid;
 			place-items: center
 		}
@@ -799,12 +834,14 @@
 		}
 
 		.qr-frame {
-			width: 110px;
-			height: 110px;
-			flex: 0 0 110px;
+			width: 102px;
+			height: 102px;
+			flex: 0 0 102px;
 			background: white;
-			border-radius: 14px;
-			padding: 8px;
+			border-radius: 12px;
+			padding: 0;
+			line-height: 0;
+			overflow: hidden;
 			display: grid;
 			place-items: center
 		}
@@ -1049,7 +1086,7 @@
 				place.</p>
 			<div class="hero-bottom">
 				<div class="idline"><span data-t="id">SUBSCRIPTION ID</span> · <strong id="subId">{{ .sId }}</strong></div>
-				<div class="status"><span class="pulse"></span><span data-t="status">Subscription ready</span></div>
+				<div class="status" id="heroStatusBadge"><span class="pulse" aria-hidden="true"></span><span id="heroStatusText" data-t="statusAvailable">Subscription ready</span></div>
 			</div>
 		</section>
 
@@ -1343,6 +1380,12 @@
 					noExpiry: "No expiry",
 					pending: "On first use",
 					expired: "Expired",
+					statusAvailable: "Subscription ready",
+					statusUnlimited: "Unlimited plan",
+					statusExhausted: "Quota reached",
+					statusExpired: "Expired",
+					statusPending: "On first use",
+					statusUnknown: "Unavailable",
 					days: "{n} days left",
 					hours: "{n} hours left",
 					unavailable: "Not available",
@@ -1355,6 +1398,12 @@
 					subtitle: "جزئیات طرح، میزان مصرف و اطلاعات اتصال را به‌سادگی در یک نگاه ببینید.",
 					id: "شناسه اشتراک",
 					status: "اشتراک آماده استفاده است",
+					statusAvailable: "اشتراک آماده استفاده است",
+					statusUnlimited: "اشتراک نامحدود فعال است",
+					statusExhausted: "حجم اشتراک به پایان رسیده",
+					statusExpired: "اشتراک منقضی شده است",
+					statusPending: "فعال با اولین اتصال",
+					statusUnknown: "نامشخص",
 					usage: "نمای کلی ترافیک",
 					used: "مصرف‌شده",
 					of: "از",
@@ -1656,6 +1705,21 @@
 				$("copyConfigs").disabled = $("downloadConfigs").disabled = configValues.length === 0;
 			}
 
+			function renderStatus() {
+				const badge = $("heroStatusBadge"), textEl = $("heroStatusText");
+				if (!badge || !textEl) return;
+				const expiredNow = Boolean(expiration.date && expiration.date.getTime() <= Date.now());
+				let key = "statusAvailable", cls = "is-ok";
+				if (expiredNow) { key = "statusExpired"; cls = "is-bad"; }
+				else if (hasQuota && remaining === 0) { key = "statusExhausted"; cls = "is-bad"; }
+				else if (expiration.kind === "pending") { key = "statusPending"; cls = "is-warn"; }
+				else if (total === null && up === null && down === null && expiration.kind === "unknown") { key = "statusUnknown"; cls = "is-muted"; }
+				else if (unlimited) { key = "statusUnlimited"; cls = "is-ok"; }
+				badge.className = "status " + cls;
+				textEl.dataset.t = key;
+				textEl.textContent = t(key);
+			}
+
 			function applyLang() {
 				document.documentElement.lang = lang;
 				document.documentElement.dir = lang === "fa" ? "rtl" : "ltr";
@@ -1665,6 +1729,7 @@
 				$("subscriptionUrl").placeholder = t("unavailable");
 				document.querySelectorAll("[data-app]").forEach(btn => btn.setAttribute("aria-label", t("importApp", { app: appNames[btn.dataset.app] || btn.dataset.app })));
 				try { localStorage.setItem("nova-lang", lang) } catch (e) { }
+				renderStatus();
 				renderUsage();
 				renderExpiry();
 				renderConfigs();
@@ -1767,13 +1832,55 @@
 				}
 				setTimeout(() => {
 					if (frame.__qrToken !== token) return;
-					const img = holder.querySelector("img");
-					if (img && img.src) {
+					const trimSquareCanvas = (source, pad = 4) => {
+						const sctx = source && source.getContext ? source.getContext("2d") : null;
+						if (!sctx) return null;
+						const w = source.width, h = source.height;
+						const { data } = sctx.getImageData(0, 0, w, h);
+						let minX = w, minY = h, maxX = -1, maxY = -1;
+						for (let y = 0; y < h; y++) {
+							const row = y * w * 4;
+							for (let x = 0; x < w; x++) {
+								const i = row + x * 4;
+								if (data[i] < 245 || data[i + 1] < 245 || data[i + 2] < 245) {
+									if (x < minX) minX = x;
+									if (x > maxX) maxX = x;
+									if (y < minY) minY = y;
+									if (y > maxY) maxY = y;
+								}
+							}
+						}
+						if (maxX < minX || maxY < minY) return source.toDataURL("image/png");
+						const cw = maxX - minX + 1, ch = maxY - minY + 1;
+						const out = document.createElement("canvas");
+						out.width = cw + pad * 2;
+						out.height = ch + pad * 2;
+						const octx = out.getContext("2d");
+						octx.fillStyle = "#ffffff";
+						octx.fillRect(0, 0, out.width, out.height);
+						octx.drawImage(source, minX, minY, cw, ch, pad, pad, cw, ch);
+						return out.toDataURL("image/png");
+					};
+					const canvas = holder.querySelector("canvas");
+					let img = holder.querySelector("img");
+					let outUrl = null;
+					try {
+						if (canvas) outUrl = trimSquareCanvas(canvas, 4);
+					} catch (_) { outUrl = null; }
+					if (!outUrl && img && img.src) outUrl = img.src;
+					if (!outUrl && canvas && typeof canvas.toDataURL === "function") outUrl = canvas.toDataURL("image/png");
+					if (outUrl) {
+						if (!img) {
+							img = document.createElement("img");
+							holder.replaceChildren(img);
+						}
+						img.src = outUrl;
 						img.alt = t("qrTitle");
-						onReady(img.src);
+						img.style.display = "block";
+						if (canvas) canvas.style.display = "none";
+						onReady(outUrl);
 					} else {
-						const canvas = holder.querySelector("canvas");
-						onReady(canvas && typeof canvas.toDataURL === "function" ? canvas.toDataURL("image/png") : null);
+						onReady(null);
 					}
 				}, 350);
 			}

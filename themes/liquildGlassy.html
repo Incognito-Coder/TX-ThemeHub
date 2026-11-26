@@ -239,7 +239,7 @@
     dialog { width: min(460px, calc(100% - 28px)); padding: 26px; border: 1px solid var(--edge); border-radius: 24px; color: var(--ink); background: var(--solid); box-shadow: 0 30px 100px #0004; max-height: calc(100dvh - 40px); overflow-y: auto; }
     dialog::backdrop { background: #10251b80; backdrop-filter: blur(9px); -webkit-backdrop-filter: blur(9px); }
     .dialog-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 12px; }
-    .qr-wrap { background: #fff; padding: 8px; border-radius: 14px; margin: 20px auto; width: fit-content; max-width: 100%; line-height: 0; }
+    .qr-wrap { background: #fff; padding: 0; border-radius: 14px; margin: 20px auto; width: fit-content; max-width: 100%; line-height: 0; overflow: hidden; }
     #qr-canvas { display: block; width: 260px; max-width: 100%; height: auto; image-rendering: pixelated; }
     .dialog-value { resize: vertical; min-height: 75px; max-height: 160px; margin-top: 12px; }
     .toast { position: fixed; inset-block-end: 25px; inset-inline-start: 50%; transform: translateX(-50%); z-index: 50; background: var(--ink); color: var(--bg); padding: 12px 22px; border-radius: 14px; font-size: .82rem; box-shadow: var(--shadow); max-width: calc(100vw - 32px); width: max-content; pointer-events: none; }

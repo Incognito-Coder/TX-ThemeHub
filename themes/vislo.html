@@ -6,8 +6,11 @@
     <title>پنل اشتراک | {{ .sId }}</title>
     
     <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@33.003/Vazirmatn-Variable-font-face.css" rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
     
     <!-- Libraries -->
     <script src="https://cdn.jsdelivr.net/npm/jalaali-js/dist/jalaali.min.js"></script>
@@ -574,12 +577,31 @@
         }
 
         .qr-container {
-            display: inline-block;
-            padding: 1rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            line-height: 0;
+            overflow: hidden;
             background: white;
-            border-radius: 15px;
+            border-radius: 14px;
             margin: 1rem 0;
             box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .qr-container canvas,
+        .dialog-qr-box canvas {
+            display: block;
+        }
+
+        button, input, select, textarea {
+            font-family: inherit;
+        }
+
+        .sub-url-input,
+        .dialog-uri,
+        .proto-badge {
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
         }
 
         /* Connections Section */
@@ -625,13 +647,16 @@
         }
 
         .connection-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
             background: rgba(255,255,255,0.05);
-            border-radius: 10px;
-            padding: 1rem;
-            margin-bottom: 1rem;
-            font-family: 'Courier New', monospace;
-            font-size: 0.9rem;
-            word-break: break-all;
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 0.9rem 1rem;
+            margin-bottom: 0.75rem;
+            font-size: 0.92rem;
             position: relative;
             transition: all 0.3s ease;
         }
@@ -642,13 +667,15 @@
         }
 
         .copy-btn {
-            position: absolute;
-            top: 0.5rem;
-            right: 0.5rem;
+            position: static;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4rem;
             background: var(--primary);
             border: none;
-            border-radius: 5px;
-            padding: 0.5rem;
+            border-radius: 8px;
+            padding: 0.5rem 0.7rem;
             color: white;
             cursor: pointer;
             transition: all 0.3s ease;
@@ -821,16 +848,319 @@
             padding: 1rem 2rem;
             border-radius: 10px;
             z-index: 1000;
-            transform: translateX(100%);
-            transition: transform 0.3s ease;
+            transform: translateX(calc(100% + 40px));
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: transform 0.3s ease, opacity 0.3s ease, visibility 0.3s ease;
         }
 
         .toast.show {
             transform: translateX(0);
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        .sub-emails {
+            display: inline-flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.45rem;
+            margin-top: 0.75rem;
+        }
+
+        .email-pill {
+            padding: 0.28rem 0.75rem;
+            border-radius: 999px;
+            background: rgba(99, 102, 241, 0.16);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            color: #c7d2fe;
+            font-size: 0.85rem;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.3rem 0.85rem;
+            border-radius: 999px;
+            font-size: 1rem;
+            font-weight: 700;
+        }
+
+        .status-badge.is-ok {
+            background: rgba(16, 185, 129, 0.16);
+            color: #34d399;
+            border: 1px solid rgba(16, 185, 129, 0.35);
+        }
+
+        .status-badge.is-warn {
+            background: rgba(245, 158, 11, 0.16);
+            color: #fbbf24;
+            border: 1px solid rgba(245, 158, 11, 0.35);
+        }
+
+        .status-badge.is-bad {
+            background: rgba(239, 68, 68, 0.16);
+            color: #f87171;
+            border: 1px solid rgba(239, 68, 68, 0.35);
+        }
+
+        .status-badge.is-muted {
+            background: rgba(148, 163, 184, 0.16);
+            color: #cbd5e1;
+            border: 1px solid rgba(148, 163, 184, 0.3);
+        }
+
+        .stat-sub {
+            font-size: 0.78rem;
+            color: #94a3b8;
+            margin-top: 0.3rem;
+        }
+
+        .sub-tools {
+            margin-top: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.85rem;
+        }
+
+        .sub-url-input {
+            width: 100%;
+            max-width: 560px;
+            background: rgba(15, 23, 42, 0.72);
+            color: var(--light);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 0.75rem 1rem;
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-size: 0.85rem;
+            text-align: left;
+            outline: none;
+        }
+
+        .tools-btn-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.65rem;
+        }
+
+        .app-btn[disabled],
+        .copy-btn[disabled],
+        .app-btn.is-disabled {
+            opacity: 0.45;
+            pointer-events: none;
+            cursor: not-allowed;
+        }
+
+        .connections-content.expanded {
+            max-height: 75vh;
+            overflow-y: auto;
+        }
+
+        .connections-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .connections-toolbar-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .config-count-badge {
+            padding: 0.2rem 0.65rem;
+            border-radius: 999px;
+            background: rgba(6, 182, 212, 0.16);
+            color: #67e8f9;
+            font-size: 0.85rem;
+        }
+
+        .connection-info {
+            display: flex;
+            flex-direction: column;
+            gap: 0.2rem;
+            min-width: 0;
+            flex: 1 1 auto;
+            text-align: right;
+        }
+
+        .connection-name {
+            font-weight: 700;
+            color: var(--light);
+            word-break: break-word;
+        }
+
+        .connection-meta {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.78rem;
+            color: #94a3b8;
+        }
+
+        .proto-badge {
+            padding: 0.1rem 0.45rem;
+            border-radius: 6px;
+            background: rgba(99, 102, 241, 0.22);
+            color: #a5b4fc;
+            font-family: ui-monospace, monospace;
+            font-size: 0.72rem;
+            font-weight: 700;
+        }
+
+        .connection-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            flex-shrink: 0;
+        }
+
+        .empty-configs {
+            text-align: center;
+            color: #94a3b8;
+            padding: 1rem;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .qr-error-msg {
+            color: #f87171;
+            margin-top: 0.75rem;
+            font-size: 0.9rem;
+        }
+
+        dialog.vislo-dialog {
+            margin: auto;
+            width: min(92vw, 440px);
+            border: 1px solid var(--glass-border);
+            border-radius: 22px;
+            padding: 1.5rem;
+            background: #0f172a;
+            color: var(--light);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55);
+        }
+
+        dialog.vislo-dialog::backdrop {
+            background: rgba(2, 6, 23, 0.78);
+            backdrop-filter: blur(6px);
+        }
+
+        .dialog-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .dialog-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            word-break: break-word;
+        }
+
+        .dialog-close {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            border: 1px solid var(--glass-border);
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--light);
+            cursor: pointer;
+        }
+
+        .dialog-qr-box {
+            background: #ffffff;
+            padding: 0;
+            border-radius: 12px;
+            line-height: 0;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 1rem;
+            width: fit-content;
+        }
+
+        .dialog-uri {
+            width: 100%;
+            min-height: 76px;
+            resize: vertical;
+            border-radius: 12px;
+            border: 1px solid var(--glass-border);
+            background: rgba(2, 6, 23, 0.65);
+            color: var(--light);
+            padding: 0.65rem;
+            font-family: ui-monospace, monospace;
+            font-size: 0.78rem;
+            margin-bottom: 1rem;
+        }
+
+        body.light-mode .email-pill {
+            color: #3730a3;
+            background: rgba(99, 102, 241, 0.12);
+        }
+
+        body.light-mode .sub-url-input,
+        body.light-mode dialog.vislo-dialog,
+        body.light-mode .dialog-uri {
+            background: #ffffff;
+            color: #1e293b;
+            border-color: rgba(15, 23, 42, 0.15);
+        }
+
+        body.light-mode .dialog-close {
+            background: #f1f5f9;
+            color: #1e293b;
+            border-color: rgba(15, 23, 42, 0.15);
+        }
+
+        body.light-mode .connection-name {
+            color: #0f172a;
+        }
+
+        body.light-mode .proto-badge {
+            color: #4338ca;
+            background: rgba(99, 102, 241, 0.14);
+        }
+
+        body.light-mode .status-badge.is-ok {
+            color: #047857;
+        }
+
+        body.light-mode .status-badge.is-warn {
+            color: #b45309;
+        }
+
+        body.light-mode .status-badge.is-bad {
+            color: #b91c1c;
+        }
+
+        body.light-mode .status-badge.is-muted {
+            color: #475569;
         }
     </style>
 </head>
 <body>
+    <!-- Keep all untrusted Go template values in escaped HTML text/attributes, never executable JavaScript. -->
+    <div id="subscription-data" hidden data-id="{{ .sId }}" data-url="{{ .subUrl }}" data-json="{{ .jsonUrl }}" data-total="{{ .totalByte }}" data-upload="{{ .uploadByte }}" data-download="{{ .downloadByte }}" data-expire="{{ .expire }}">
+        <ul id="source-emails">{{ range .emails }}<li>{{ . }}</li>{{ end }}</ul>
+        <ul id="source-configs">{{ range .result }}<li>{{ . }}</li>{{ end }}</ul>
+    </div>
+
     <!-- Animated Background -->
     <div class="bg-animation"></div>
     
@@ -838,54 +1168,56 @@
     <div class="particles" id="particles"></div>
 
     <!-- Toast Notification -->
-    <div class="toast" id="toast"></div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
     
     <!-- Theme Toggle Button -->
-    <button class="theme-toggle" id="themeToggle">
-        <i class="fas fa-moon" id="themeIcon"></i>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="تغییر تم">
+        <i class="fas fa-moon" id="themeIcon" aria-hidden="true"></i>
     </button>
 
     <div class="container">
         <!-- Header -->
         <header class="header">
             <div class="logo">
-                <i class="fas fa-shield-alt"></i>
+                <i class="fas fa-shield-alt" aria-hidden="true"></i>
             </div>
             <h1 class="title">پنل اشتراک</h1>
-            <p class="subtitle">شناسه: {{ .sId }}</p>
+            <p class="subtitle">شناسه: <bdi id="subIdValue" dir="ltr">—</bdi></p>
+            <div id="emailsList" class="sub-emails" hidden></div>
         </header>
 
         <!-- Stats Grid -->
         <div class="stats-grid">
             <div class="stat-card">
                 <div class="stat-icon download">
-                    <i class="fas fa-download"></i>
+                    <i class="fas fa-download" aria-hidden="true"></i>
                 </div>
-                <div class="stat-value" id="downloadValue">{{ .download }}</div>
+                <div class="stat-value" id="downloadValue">—</div>
                 <div class="stat-label">دانلود</div>
             </div>
 
             <div class="stat-card">
                 <div class="stat-icon upload">
-                    <i class="fas fa-upload"></i>
+                    <i class="fas fa-upload" aria-hidden="true"></i>
                 </div>
-                <div class="stat-value" id="uploadValue">{{ .upload }}</div>
+                <div class="stat-value" id="uploadValue">—</div>
                 <div class="stat-label">آپلود</div>
             </div>
 
             <div class="stat-card">
                 <div class="stat-icon expire">
-                    <i class="fas fa-calendar-alt"></i>
+                    <i class="fas fa-calendar-alt" aria-hidden="true"></i>
                 </div>
-                <div class="stat-value" id="expireValue"></div>
+                <div class="stat-value" id="expireValue">—</div>
+                <div class="stat-sub" id="expireSub" hidden></div>
                 <div class="stat-label">تاریخ انقضا</div>
             </div>
 
             <div class="stat-card">
                 <div class="stat-icon status">
-                    <i class="fas fa-check-circle"></i>
+                    <i class="fas fa-check-circle" aria-hidden="true"></i>
                 </div>
-                <div class="stat-value" id="statusValue"></div>
+                <div class="stat-value"><span class="status-badge is-muted" id="statusValue">—</span></div>
                 <div class="stat-label">وضعیت</div>
             </div>
         </div>
@@ -916,23 +1248,23 @@
                 </div>
                 <div class="usage-details">
                     <div class="usage-detail">
-                        <div class="usage-detail-value" id="usedValue"></div>
+                        <div class="usage-detail-value" id="usedValue">—</div>
                         <div class="usage-detail-label">
-                            <i class="fas fa-chart-pie usage-detail-icon"></i>
+                            <i class="fas fa-chart-pie usage-detail-icon" aria-hidden="true"></i>
                             <span>استفاده شده</span>
                         </div>
                     </div>
                     <div class="usage-detail">
-                        <div class="usage-detail-value" id="remainingValue"></div>
+                        <div class="usage-detail-value" id="remainingValue">—</div>
                         <div class="usage-detail-label">
-                            <i class="fas fa-database usage-detail-icon"></i>
+                            <i class="fas fa-database usage-detail-icon" aria-hidden="true"></i>
                             <span>باقی مانده</span>
                         </div>
                     </div>
                     <div class="usage-detail">
-                        <div class="usage-detail-value" id="totalValue"></div>
+                        <div class="usage-detail-value" id="totalValue">—</div>
                         <div class="usage-detail-label">
-                            <i class="fas fa-server usage-detail-icon"></i>
+                            <i class="fas fa-server usage-detail-icon" aria-hidden="true"></i>
                             <span>کل حجم</span>
                         </div>
                     </div>
@@ -942,32 +1274,52 @@
 
         <!-- QR Section -->
         <section class="qr-section">
-            <h2 class="usage-title">کد QR</h2>
-            <p style="color: #94a3b8; margin-bottom: 1rem;">برای وارد کردن پیکربندی اسکن کنید</p>
-            <div class="qr-container">
+            <h2 class="usage-title">لینک اشتراک و کد QR</h2>
+            <p style="color: #94a3b8; margin-bottom: 1rem;">برای وارد کردن اشتراک اسکن یا کپی کنید</p>
+            <div class="qr-container" id="qrContainer">
                 <canvas id="qrcode" width="200" height="200"></canvas>
+            </div>
+            <p id="qrError" class="qr-error-msg" hidden></p>
+            <div class="sub-tools">
+                <input id="subUrlInput" class="sub-url-input" type="text" readonly dir="ltr" aria-label="آدرس اشتراک" placeholder="ناموجود">
+                <div class="tools-btn-row">
+                    <button type="button" class="app-btn" id="copySubBtn">
+                        <i class="fas fa-copy" aria-hidden="true"></i>
+                        کپی اشتراک
+                    </button>
+                    <button type="button" class="app-btn" id="copyJsonBtn" hidden style="background: linear-gradient(135deg, #06b6d4, #0ea5e9);">
+                        <i class="fas fa-code" aria-hidden="true"></i>
+                        کپی JSON
+                    </button>
+                    <button type="button" class="app-btn" id="saveQrBtn" style="background: linear-gradient(135deg, #8b5cf6, #6366f1);">
+                        <i class="fas fa-download" aria-hidden="true"></i>
+                        ذخیره QR
+                    </button>
+                </div>
             </div>
         </section>
 
         <!-- Connections Section -->
         <section class="connections-section">
-            <div class="section-header" onclick="toggleConnections()">
-                <h2 class="section-title">جزئیات اتصال</h2>
-                <i class="fas fa-chevron-down toggle-icon" id="toggleIcon"></i>
+            <div class="section-header" id="connectionsToggle" role="button" tabindex="0" aria-expanded="false" aria-controls="connectionsContent">
+                <h2 class="section-title">جزئیات اتصال <span class="config-count-badge" id="configCountBadge">0</span></h2>
+                <i class="fas fa-chevron-down toggle-icon" id="toggleIcon" aria-hidden="true"></i>
             </div>
             <div class="connections-content" id="connectionsContent">
-                <button class="app-btn" onclick="copyAllConnections()" style="margin-bottom: 1rem;">
-                    <i class="fas fa-copy"></i>
-                    کپی همه
-                </button>
-                {{ range .result }}
-                <div class="connection-item">
-                    <span class="connection-text">{{ . }}</span>
-                    <button class="copy-btn" onclick="copyToClipboard('{{ . }}')">
-                        <i class="fas fa-copy"></i>
-                    </button>
+                <div class="connections-toolbar">
+                    <div class="connections-toolbar-actions">
+                        <button type="button" class="app-btn" id="copyAllBtn">
+                            <i class="fas fa-copy" aria-hidden="true"></i>
+                            کپی همه
+                        </button>
+                        <button type="button" class="app-btn" id="downloadConfigsBtn" style="background: linear-gradient(135deg, #06b6d4, #3b82f6);">
+                            <i class="fas fa-file-download" aria-hidden="true"></i>
+                            دانلود فایل .txt
+                        </button>
+                    </div>
                 </div>
-                {{ end }}
+                <div id="configsList"></div>
+                <div id="emptyConfigs" class="empty-configs" hidden>کانفیگ جداگانه‌ای یافت نشد.</div>
             </div>
         </section>
 
@@ -977,17 +1329,17 @@
             <div class="apps-grid">
                 <div class="app-card">
                     <div class="app-icon">
-                        <i class="fab fa-android"></i>
+                        <i class="fab fa-android" aria-hidden="true"></i>
                     </div>
-                    <div class="app-name">V2rayNG</div>
+                    <div class="app-name">v2rayNG</div>
                     <div class="app-desc">برای اندروید</div>
                     <div class="app-buttons" style="display: flex; gap: 0.5rem; flex-wrap: wrap; justify-content: center;">
-                        <a href="v2rayng://install-config?url={{ .subUrl }}" class="app-btn">
-                            <i class="fas fa-external-link-alt"></i>
-                            باز کردن
-                        </a>
-                        <a href="https://myket.ir/app/com.v2ray.ang" target="_blank" class="app-btn" style="background: linear-gradient(135deg, #34a853, #4285f4);">
-                            <i class="fas fa-download"></i>
+                        <button type="button" data-app="v2rayng" class="app-btn">
+                            <i class="fas fa-external-link-alt" aria-hidden="true"></i>
+                            افزودن خودکار
+                        </button>
+                        <a href="https://github.com/2dust/v2rayNG/releases/latest" target="_blank" rel="noopener noreferrer" class="app-btn" style="background: linear-gradient(135deg, #34a853, #4285f4);">
+                            <i class="fas fa-download" aria-hidden="true"></i>
                             دانلود
                         </a>
                     </div>
@@ -995,17 +1347,35 @@
 
                 <div class="app-card">
                     <div class="app-icon">
-                        <i class="fab fa-apple"></i>
+                        <i class="fas fa-cube" aria-hidden="true"></i>
+                    </div>
+                    <div class="app-name">V2Box</div>
+                    <div class="app-desc">برای iOS و اندروید</div>
+                    <div class="app-buttons" style="display: flex; gap: 0.5rem; flex-wrap: wrap; justify-content: center;">
+                        <button type="button" data-app="v2box" class="app-btn">
+                            <i class="fas fa-external-link-alt" aria-hidden="true"></i>
+                            افزودن خودکار
+                        </button>
+                        <a href="https://apps.apple.com/us/app/v2box-v2ray-client/id6446814690" target="_blank" rel="noopener noreferrer" class="app-btn" style="background: linear-gradient(135deg, #5856d6, #007aff);">
+                            <i class="fas fa-download" aria-hidden="true"></i>
+                            دانلود
+                        </a>
+                    </div>
+                </div>
+
+                <div class="app-card">
+                    <div class="app-icon">
+                        <i class="fab fa-apple" aria-hidden="true"></i>
                     </div>
                     <div class="app-name">Streisand</div>
                     <div class="app-desc">برای iOS</div>
                     <div class="app-buttons" style="display: flex; gap: 0.5rem; flex-wrap: wrap; justify-content: center;">
-                        <a href="streisand://import/{{ .subUrl }}" class="app-btn">
-                            <i class="fas fa-external-link-alt"></i>
-                            باز کردن
-                        </a>
-                        <a href="https://apps.apple.com/us/app/streisand/id6450534064" target="_blank" class="app-btn" style="background: linear-gradient(135deg, #5856d6, #007aff);">
-                            <i class="fas fa-download"></i>
+                        <button type="button" data-app="streisand" class="app-btn">
+                            <i class="fas fa-external-link-alt" aria-hidden="true"></i>
+                            افزودن خودکار
+                        </button>
+                        <a href="https://apps.apple.com/us/app/streisand/id6450534064" target="_blank" rel="noopener noreferrer" class="app-btn" style="background: linear-gradient(135deg, #5856d6, #007aff);">
+                            <i class="fas fa-download" aria-hidden="true"></i>
                             دانلود
                         </a>
                     </div>
@@ -1013,12 +1383,30 @@
 
                 <div class="app-card">
                     <div class="app-icon">
-                        <i class="fab fa-windows"></i>
+                        <i class="fas fa-bolt" aria-hidden="true"></i>
+                    </div>
+                    <div class="app-name">Happ</div>
+                    <div class="app-desc">iOS / اندروید / دسکتاپ</div>
+                    <div class="app-buttons" style="display: flex; gap: 0.5rem; flex-wrap: wrap; justify-content: center;">
+                        <button type="button" data-app="happ" class="app-btn">
+                            <i class="fas fa-external-link-alt" aria-hidden="true"></i>
+                            افزودن خودکار
+                        </button>
+                        <a href="https://www.happ.su/main/" target="_blank" rel="noopener noreferrer" class="app-btn" style="background: linear-gradient(135deg, #0ea5e9, #6366f1);">
+                            <i class="fas fa-download" aria-hidden="true"></i>
+                            دانلود
+                        </a>
+                    </div>
+                </div>
+
+                <div class="app-card">
+                    <div class="app-icon">
+                        <i class="fab fa-windows" aria-hidden="true"></i>
                     </div>
                     <div class="app-name">V2rayN</div>
                     <div class="app-desc">برای ویندوز</div>
-                    <a href="https://github.com/2dust/v2rayN/releases/" target="_blank" class="app-btn">
-                        <i class="fas fa-download"></i>
+                    <a href="https://github.com/2dust/v2rayN/releases/latest" target="_blank" rel="noopener noreferrer" class="app-btn">
+                        <i class="fas fa-download" aria-hidden="true"></i>
                         دانلود
                     </a>
                 </div>
@@ -1030,244 +1418,579 @@
             <h2 class="usage-title">پشتیبانی</h2>
             <p style="color: #94a3b8; margin-bottom: 1.5rem;">برای دریافت پشتیبانی یا خرید کانفیگ جدید با ما در ارتباط باشید</p>
             <div class="support-buttons">
-                <a href="https://t.me/your_id" target="_blank" class="support-btn">
-                    <i class="fab fa-telegram"></i>
+                <a href="https://t.me/your_id" target="_blank" rel="noopener noreferrer" class="support-btn">
+                    <i class="fab fa-telegram" aria-hidden="true"></i>
                     پشتیبانی تلگرام
                 </a>
-                <a href="https://t.me/your_id" target="_blank" class="support-btn">
-                    <i class="fas fa-shopping-cart"></i>
+                <a href="https://t.me/your_id" target="_blank" rel="noopener noreferrer" class="support-btn">
+                    <i class="fas fa-shopping-cart" aria-hidden="true"></i>
                     خرید کانفیگ
                 </a>
             </div>
         </section>
     </div>
 
+    <dialog id="qrDialog" class="vislo-dialog" aria-labelledby="qrDialogTitle">
+        <div class="dialog-head">
+            <h3 class="dialog-title" id="qrDialogTitle">کد QR کانفیگ</h3>
+            <button type="button" class="dialog-close" id="closeQrDialog" aria-label="بستن">
+                <i class="fas fa-times" aria-hidden="true"></i>
+            </button>
+        </div>
+        <div class="dialog-qr-box">
+            <canvas id="modalQrcode" width="210" height="210"></canvas>
+        </div>
+        <p id="modalQrError" class="qr-error-msg" hidden style="text-align: center; margin-bottom: 0.75rem;"></p>
+        <textarea id="qrDialogUri" class="dialog-uri" readonly dir="ltr" aria-label="لینک کانفیگ"></textarea>
+        <div class="tools-btn-row">
+            <button type="button" class="app-btn" id="copyModalUriBtn">
+                <i class="fas fa-copy" aria-hidden="true"></i>
+                کپی لینک
+            </button>
+            <button type="button" class="app-btn" id="saveModalQrBtn" style="background: linear-gradient(135deg, #8b5cf6, #6366f1);">
+                <i class="fas fa-download" aria-hidden="true"></i>
+                ذخیره QR
+            </button>
+        </div>
+    </dialog>
+
     <script>
-        // Create floating particles
-        function createParticles() {
-            const particlesContainer = document.getElementById('particles');
-            const particleCount = 50;
+        (() => {
+            const $ = id => document.getElementById(id);
 
-            for (let i = 0; i < particleCount; i++) {
-                const particle = document.createElement('div');
-                particle.className = 'particle';
-                particle.style.left = Math.random() * 100 + '%';
-                particle.style.animationDelay = Math.random() * 15 + 's';
-                particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
-                particlesContainer.appendChild(particle);
+            function hasTemplateValue(v) {
+                if (typeof v !== 'string') return false;
+                const s = v.trim();
+                return Boolean(s) && !s.includes('{' + '{') && s !== '<' + 'no value>' && s !== 'null' && s !== 'undefined';
             }
-        }
 
-        // Format bytes
-        function formatBytes(bytes, decimals = 2) {
-            if (bytes === 0) return '0 بایت';
-            const k = 1024;
-            const sizes = ['بایت', 'کیلوبایت', 'مگابایت', 'گیگابایت', 'ترابایت'];
-            const i = Math.floor(Math.log(Math.abs(bytes)) / Math.log(k));
-            const result = (Math.abs(bytes) / Math.pow(k, i)).toFixed(decimals);
-            return parseFloat(result) * Math.sign(bytes) + ' ' + sizes[i];
-        }
-
-        // Copy to clipboard
-        async function copyToClipboard(text) {
-            try {
-                await navigator.clipboard.writeText(text);
-                showToast('کپی شد!', 'success');
-            } catch (err) {
-                showToast('خطا در کپی کردن', 'error');
+            function parseNumber(v) {
+                if (!hasTemplateValue(v)) return null;
+                const n = Number(v);
+                return Number.isFinite(n) ? n : null;
             }
-        }
 
-        // Copy all connections
-        function copyAllConnections() {
-            const texts = document.querySelectorAll('.connection-text');
-            const allText = Array.from(texts).map(el => el.innerText.trim()).join("\n");
-            copyToClipboard(allText);
-        }
-
-        // Toggle connections section
-        function toggleConnections() {
-            const content = document.getElementById('connectionsContent');
-            const icon = document.getElementById('toggleIcon');
-            
-            content.classList.toggle('expanded');
-            icon.classList.toggle('rotated');
-        }
-
-        // Show toast notification
-        function showToast(message, type = 'success') {
-            const toast = document.getElementById('toast');
-            toast.textContent = message;
-            toast.style.background = type === 'success' ? '#10b981' : '#ef4444';
-            toast.classList.add('show');
-            
-            setTimeout(() => {
-                toast.classList.remove('show');
-            }, 3000);
-        }
-
-        // Initialize usage meter
-        function initUsageChart() {
-            const totalByte = parseInt('{{ .totalByte }}', 10);
-            const downloadByte = parseInt('{{ .downloadByte }}', 10);
-            const uploadByte = parseInt('{{ .uploadByte }}', 10);
-            const usedBytes = downloadByte + uploadByte;
-            const remainingBytes = totalByte - usedBytes;
-            
-            // Update usage meter circle
-            const usageMeter = document.getElementById('usageMeter');
-            const circumference = 2 * Math.PI * 70; // 2πr where r=70
-            
-            let usagePercentage = 0;
-            if (totalByte === 0) {
-                // Unlimited plan - show small usage
-                usagePercentage = Math.min(5, (usedBytes / 1000000000000) * 100); // Compared to 1TB
-                const offset = circumference - (usagePercentage / 100) * circumference;
-                usageMeter.style.strokeDashoffset = offset;
-                document.getElementById('usagePercentage').textContent = '∞';
-            } else {
-                // Limited plan
-                usagePercentage = Math.min(100, (usedBytes / totalByte) * 100);
-                const offset = circumference - (usagePercentage / 100) * circumference;
-                usageMeter.style.strokeDashoffset = offset;
-                document.getElementById('usagePercentage').textContent = Math.round(usagePercentage) + '%';
+            function parseBytes(v) {
+                const n = parseNumber(v);
+                return n !== null && n >= 0 ? n : null;
             }
-            
-            // Add animation to the meter
-            usageMeter.style.strokeDasharray = circumference;
-            usageMeter.style.strokeDashoffset = circumference;
-            
-            setTimeout(() => {
-                usageMeter.style.transition = 'stroke-dashoffset 1.5s ease-in-out';
-                if (totalByte === 0) {
-                    // For unlimited, show small usage
-                    usageMeter.style.strokeDashoffset = circumference - (0.05 * circumference);
+
+            function parseExpiry(v) {
+                const n = parseNumber(v);
+                if (n === null) return { kind: 'unknown', date: null };
+                if (n === 0) return { kind: 'unlimited', date: null };
+                if (n < 0) return { kind: 'pending', date: null };
+                const d = new Date(n < 1e12 ? n * 1000 : n);
+                return Number.isNaN(d.getTime()) ? { kind: 'unknown', date: null } : { kind: 'dated', date: d };
+            }
+
+            function httpUrl(v) {
+                if (!hasTemplateValue(v)) return '';
+                try {
+                    const u = new URL(v.trim());
+                    if ((u.protocol !== 'http:' && u.protocol !== 'https:') || u.username || u.password) return '';
+                    return u.toString();
+                } catch {
+                    return '';
+                }
+            }
+
+            function appLink(app, subUrl, name = 'Subscription') {
+                const url = httpUrl(subUrl);
+                if (!url) return '';
+                const label = String(name || 'Subscription').trim() || 'Subscription';
+                const map = {
+                    v2rayng: () => 'v2rayng://install-sub?url=' + encodeURIComponent(url) + '#' + encodeURIComponent(label),
+                    v2box: () => 'v2box://install-sub?url=' + encodeURIComponent(url) + '&name=' + encodeURIComponent(label),
+                    streisand: () => 'streisand://import/' + url,
+                    happ: () => 'happ://add/' + url
+                };
+                return map[app] ? map[app]() : '';
+            }
+
+            function parseConfigs(values) {
+                return [...new Set(values.map(v => v.trim()).filter(v => /^(vless|vmess|trojan|ss|ssr|hysteria2?|hy2|tuic|wireguard|socks5?):\/\//i.test(v)))];
+            }
+
+            function configName(value, fallback) {
+                try {
+                    const hash = value.indexOf('#');
+                    if (hash !== -1) return decodeURIComponent(value.slice(hash + 1)).trim() || fallback;
+                    if (value.toLowerCase().startsWith('vmess://')) {
+                        const encoded = value.slice(8).replace(/-/g, '+').replace(/_/g, '/');
+                        const pad = encoded.length % 4;
+                        const b64 = pad ? encoded + '='.repeat(4 - pad) : encoded;
+                        const decoded = new TextDecoder().decode(Uint8Array.from(atob(b64), c => c.charCodeAt(0)));
+                        const name = JSON.parse(decoded).ps;
+                        if (typeof name === 'string' && name.trim()) return name.trim();
+                    }
+                } catch {}
+                return fallback;
+            }
+
+            function formatBytes(bytes) {
+                if (bytes === null || !Number.isFinite(bytes) || bytes < 0) return 'نامشخص';
+                if (bytes === 0) return '0 بایت';
+                const units = ['بایت', 'کیلوبایت', 'مگابایت', 'گیگابایت', 'ترابایت', 'پتابایت'];
+                const i = Math.min(Math.floor(Math.log(bytes) / Math.log(1024)), units.length - 1);
+                const val = (bytes / Math.pow(1024, i)).toFixed(i === 0 ? 0 : 2).replace(/\.00$/, '');
+                return val + ' ' + units[i];
+            }
+
+            function setLtrText(el, val) {
+                if (!el) return;
+                const bdi = document.createElement('bdi');
+                bdi.dir = 'ltr';
+                bdi.textContent = val;
+                el.replaceChildren(bdi);
+            }
+
+            function formatDates(date) {
+                let faDate = '';
+                let enDate = '';
+                try {
+                    faDate = new Intl.DateTimeFormat('fa-IR', { calendar: 'persian', year: 'numeric', month: 'numeric', day: 'numeric' }).format(date);
+                } catch {
+                    try {
+                        if (typeof jalaali !== 'undefined') {
+                            const j = jalaali.toJalaali(date.getFullYear(), date.getMonth() + 1, date.getDate());
+                            faDate = `${j.jy}/${j.jm}/${j.jd}`;
+                        }
+                    } catch {}
+                }
+                try {
+                    enDate = new Intl.DateTimeFormat('en-CA', { year: 'numeric', month: '2-digit', day: '2-digit' }).format(date);
+                } catch {
+                    enDate = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+                }
+                return { primary: faDate || enDate, secondary: faDate ? enDate : '' };
+            }
+
+            function createParticles() {
+                const container = $('particles');
+                if (!container) return;
+                const frag = document.createDocumentFragment();
+                for (let i = 0; i < 40; i++) {
+                    const particle = document.createElement('div');
+                    particle.className = 'particle';
+                    particle.style.left = (Math.random() * 100).toFixed(2) + '%';
+                    particle.style.animationDelay = (Math.random() * 15).toFixed(2) + 's';
+                    particle.style.animationDuration = (Math.random() * 10 + 10).toFixed(2) + 's';
+                    frag.appendChild(particle);
+                }
+                container.replaceChildren(frag);
+            }
+
+            let toastTimer;
+            function showToast(message, type = 'success') {
+                const toast = $('toast');
+                if (!toast) return;
+                (document.querySelector('dialog[open]') || document.body).appendChild(toast);
+                toast.textContent = message;
+                toast.style.background = type === 'success' ? '#10b981' : '#ef4444';
+                toast.classList.add('show');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => toast.classList.remove('show'), 2800);
+            }
+
+            async function copyText(text) {
+                if (!hasTemplateValue(text)) {
+                    showToast('موردی برای کپی وجود ندارد', 'error');
+                    return false;
+                }
+                try {
+                    if (navigator.clipboard && window.isSecureContext) {
+                        await navigator.clipboard.writeText(text);
+                    } else {
+                        const area = document.createElement('textarea');
+                        area.value = text;
+                        area.setAttribute('readonly', '');
+                        area.style.position = 'fixed';
+                        area.style.opacity = '0';
+                        document.body.appendChild(area);
+                        area.select();
+                        const ok = document.execCommand('copy');
+                        area.remove();
+                        if (!ok) throw new Error('copy');
+                    }
+                    showToast('کپی شد!', 'success');
+                    return true;
+                } catch {
+                    showToast('خطا در کپی کردن', 'error');
+                    return false;
+                }
+            }
+
+            function downloadBlob(url, filename) {
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = filename;
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+            }
+
+            function trimQrCanvas(canvas, pad = 6) {
+                const ctx = canvas.getContext('2d');
+                if (!ctx) return;
+                const w = canvas.width, h = canvas.height;
+                const { data } = ctx.getImageData(0, 0, w, h);
+                let minX = w, minY = h, maxX = -1, maxY = -1;
+                for (let y = 0; y < h; y++) {
+                    const row = y * w * 4;
+                    for (let x = 0; x < w; x++) {
+                        const i = row + x * 4;
+                        if (data[i] < 245 || data[i + 1] < 245 || data[i + 2] < 245) {
+                            if (x < minX) minX = x;
+                            if (x > maxX) maxX = x;
+                            if (y < minY) minY = y;
+                            if (y > maxY) maxY = y;
+                        }
+                    }
+                }
+                if (maxX < minX || maxY < minY) return;
+                const cw = maxX - minX + 1, ch = maxY - minY + 1;
+                const tmp = document.createElement('canvas');
+                tmp.width = cw; tmp.height = ch;
+                tmp.getContext('2d').drawImage(canvas, minX, minY, cw, ch, 0, 0, cw, ch);
+                canvas.width = cw + pad * 2;
+                canvas.height = ch + pad * 2;
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                ctx.drawImage(tmp, pad, pad);
+            }
+
+            function renderQrCanvas(canvas, errorEl, text, size) {
+                if (!canvas || !errorEl) return false;
+                if (!text || typeof QRious === 'undefined') {
+                    canvas.hidden = true;
+                    errorEl.textContent = 'کد QR در دسترس نیست.';
+                    errorEl.hidden = false;
+                    return false;
+                }
+                try {
+                    new QRious({
+                        element: canvas,
+                        value: text,
+                        size,
+                        level: 'M',
+                        background: '#ffffff',
+                        foreground: '#000000',
+                        padding: 0
+                    });
+                    trimQrCanvas(canvas, 6);
+                    canvas.hidden = false;
+                    errorEl.hidden = true;
+                    return true;
+                } catch {
+                    canvas.hidden = true;
+                    errorEl.textContent = 'حجم داده برای تولید کد QR بیش از حد مجاز است.';
+                    errorEl.hidden = false;
+                    return false;
+                }
+            }
+
+            function initApp() {
+                const dataEl = $('subscription-data');
+                const raw = dataEl ? dataEl.dataset : {};
+                const accountId = hasTemplateValue(raw.id) ? raw.id.trim() : '';
+                const subUrl = httpUrl(raw.url);
+                const jsonUrl = httpUrl(raw.json);
+                const total = parseBytes(raw.total);
+                const upload = parseBytes(raw.upload);
+                const download = parseBytes(raw.download);
+                const used = upload !== null && download !== null ? upload + download : null;
+                const unlimited = total === 0;
+                const hasQuota = total !== null && total > 0;
+                const remaining = hasQuota && used !== null ? Math.max(0, total - used) : null;
+                const pct = hasQuota && used !== null ? Math.min(100, (used / total) * 100) : null;
+                const expiration = parseExpiry(raw.expire);
+
+                const emailNodes = Array.from($('source-emails')?.children || [], li => li.textContent.trim()).filter(hasTemplateValue);
+                const configs = parseConfigs(Array.from($('source-configs')?.children || [], li => li.textContent));
+
+                $('subIdValue').textContent = accountId || 'نامشخص';
+
+                const emailsWrap = $('emailsList');
+                if (emailNodes.length) {
+                    emailsWrap.replaceChildren(...emailNodes.map(email => {
+                        const span = document.createElement('span');
+                        span.className = 'email-pill';
+                        const bdi = document.createElement('bdi');
+                        bdi.dir = 'auto';
+                        bdi.textContent = email;
+                        span.appendChild(bdi);
+                        return span;
+                    }));
+                    emailsWrap.hidden = false;
+                }
+
+                if (download !== null) setLtrText($('downloadValue'), formatBytes(download));
+                else $('downloadValue').textContent = 'نامشخص';
+
+                if (upload !== null) setLtrText($('uploadValue'), formatBytes(upload));
+                else $('uploadValue').textContent = 'نامشخص';
+
+                if (used !== null) setLtrText($('usedValue'), formatBytes(used));
+                else $('usedValue').textContent = 'نامشخص';
+
+                if (unlimited) {
+                    $('totalValue').textContent = 'نامحدود';
+                    $('remainingValue').textContent = 'نامحدود';
+                } else if (hasQuota) {
+                    setLtrText($('totalValue'), formatBytes(total));
+                    if (remaining !== null) setLtrText($('remainingValue'), formatBytes(remaining));
+                    else $('remainingValue').textContent = 'نامشخص';
                 } else {
-                    usageMeter.style.strokeDashoffset = circumference - ((usagePercentage / 100) * circumference);
+                    $('totalValue').textContent = 'نامشخص';
+                    $('remainingValue').textContent = 'نامشخص';
                 }
-            }, 300);
 
-            // Update usage stats with animations
-            const usedValueEl = document.getElementById('usedValue');
-            const remainingValueEl = document.getElementById('remainingValue');
-            const totalValueEl = document.getElementById('totalValue');
-            
-            // Format and set values with a typing animation effect
-            animateValue(usedValueEl, formatBytes(usedBytes));
-            animateValue(remainingValueEl, totalByte === 0 ? 'نامحدود' : formatBytes(remainingBytes));
-            animateValue(totalValueEl, totalByte === 0 ? 'نامحدود' : formatBytes(totalByte));
-        }
-        
-        // Animate value with typing effect
-        function animateValue(element, finalValue) {
-            let displayValue = '';
-            const duration = 20; // ms per character
-            
-            function type(index) {
-                if (index < finalValue.length) {
-                    displayValue += finalValue.charAt(index);
-                    element.textContent = displayValue;
-                    setTimeout(() => type(index + 1), duration);
+                // SVG ring
+                const meter = $('usageMeter');
+                const circumference = 2 * Math.PI * 70;
+                meter.style.strokeDasharray = String(circumference);
+                meter.style.strokeDashoffset = String(circumference);
+                let targetOffset = circumference;
+                if (pct !== null) {
+                    $('usagePercentage').textContent = Math.round(pct) + '%';
+                    targetOffset = circumference - (pct / 100) * circumference;
+                } else if (unlimited && used !== null) {
+                    $('usagePercentage').textContent = '∞';
+                    targetOffset = used > 0 ? circumference - 0.05 * circumference : circumference;
+                } else {
+                    $('usagePercentage').textContent = '—';
                 }
-            }
-            
-            setTimeout(() => type(0), 500);
-        }
+                setTimeout(() => {
+                    meter.style.transition = 'stroke-dashoffset 1.2s ease-out';
+                    meter.style.strokeDashoffset = String(targetOffset);
+                }, 120);
 
-        // Initialize date and status
-        function initDateAndStatus() {
-            const expireValue = '{{ .expire }}';
-            const expireTimestamp = parseInt(expireValue, 10) * 1000;
-            const expireDateElement = document.getElementById('expireValue');
-            const statusElement = document.getElementById('statusValue');
+                // Expiry + secondary date
+                const expireEl = $('expireValue');
+                const expireSubEl = $('expireSub');
+                const now = Date.now();
+                let expiredNow = false;
+                if (expiration.kind === 'unlimited') {
+                    expireEl.textContent = 'بدون انقضا';
+                } else if (expiration.kind === 'pending') {
+                    expireEl.textContent = 'پس از اولین استفاده';
+                } else if (expiration.date) {
+                    const dates = formatDates(expiration.date);
+                    expireEl.textContent = dates.primary;
+                    expiredNow = expiration.date.getTime() <= now;
+                    const diffMs = expiration.date.getTime() - now;
+                    const daysText = expiredNow
+                        ? 'منقضی شده'
+                        : `${Math.max(1, Math.ceil(diffMs / 86400000))} روز مانده`;
+                    expireSubEl.textContent = dates.secondary ? `${dates.secondary} (${daysText})` : daysText;
+                    expireSubEl.hidden = false;
+                    if (expiredNow) expireEl.style.color = '#f87171';
+                } else {
+                    expireEl.textContent = 'نامشخص';
+                }
 
-            if (expireValue === '0') {
-                expireDateElement.textContent = 'نامحدود';
-            } else {
-                const expireDate = new Date(expireTimestamp);
-                const gy = expireDate.getFullYear();
-                const gm = expireDate.getMonth() + 1;
-                const gd = expireDate.getDate();
-                const { jy, jm, jd } = jalaali.toJalaali(gy, gm, gd);
-                expireDateElement.textContent = `${jy}/${jm}/${jd}`;
-            }
+                // Status
+                const statusEl = $('statusValue');
+                let statusText = 'فعال';
+                let statusCls = 'is-ok';
+                if (expiredNow) {
+                    statusText = 'منقضی شده';
+                    statusCls = 'is-bad';
+                } else if (hasQuota && remaining === 0) {
+                    statusText = 'حجم تمام شده';
+                    statusCls = 'is-bad';
+                } else if (expiration.kind === 'pending') {
+                    statusText = 'در انتظار اولین استفاده';
+                    statusCls = 'is-warn';
+                } else if (total === null && upload === null && download === null && expiration.kind === 'unknown') {
+                    statusText = 'نامشخص';
+                    statusCls = 'is-muted';
+                } else if (unlimited) {
+                    statusText = 'نامحدود و فعال';
+                    statusCls = 'is-ok';
+                }
+                statusEl.className = 'status-badge ' + statusCls;
+                statusEl.textContent = statusText;
 
-            // Set status
-            const totalByte = parseInt('{{ .totalByte }}', 10);
-            const downloadByte = parseInt('{{ .downloadByte }}', 10);
-            const uploadByte = parseInt('{{ .uploadByte }}', 10);
-            const usedBytes = downloadByte + uploadByte;
+                // Subscription URL + QR + JSON
+                const subInput = $('subUrlInput');
+                subInput.value = subUrl;
+                subInput.addEventListener('click', () => subInput.select());
 
-            if (totalByte === 0) {
-                statusElement.textContent = 'فعال';
-                statusElement.style.color = '#10b981';
-            } else if (expireTimestamp >= Date.now() && usedBytes <= totalByte) {
-                statusElement.textContent = 'فعال';
-                statusElement.style.color = '#10b981';
-            } else {
-                statusElement.textContent = 'غیرفعال';
-                statusElement.style.color = '#ef4444';
-            }
-        }
+                $('copySubBtn').disabled = !subUrl;
+                $('copySubBtn').addEventListener('click', () => copyText(subUrl));
 
-        // Initialize QR code
-        function initQRCode() {
-            try {
-                const qr = new QRious({
-                    element: document.getElementById('qrcode'),
-                    value: '{{ .subUrl }}',
-                    size: 200,
-                    level: 'H',
-                    background: '#ffffff',
-                    foreground: '#000000',
-                    padding: 16
+                $('copyJsonBtn').hidden = !jsonUrl;
+                $('copyJsonBtn').addEventListener('click', () => copyText(jsonUrl));
+
+                const qrOk = renderQrCanvas($('qrcode'), $('qrError'), subUrl, 200);
+                $('saveQrBtn').disabled = !qrOk;
+                $('saveQrBtn').addEventListener('click', () => {
+                    const canvas = $('qrcode');
+                    if (!canvas || canvas.hidden) {
+                        showToast('کد QR در دسترس نیست', 'error');
+                        return;
+                    }
+                    downloadBlob(canvas.toDataURL('image/png'), 'vislo-subscription-qr.png');
+                    showToast('تصویر QR ذخیره شد', 'success');
                 });
-            } catch (error) {
-                console.error('Error generating QR code:', error);
-                const qrcodeElement = document.getElementById('qrcode');
-                if (qrcodeElement) {
-                    qrcodeElement.insertAdjacentHTML('afterend', '<p style="color: #ef4444; margin-top: 1rem;">خطا در ایجاد کد QR</p>');
-                }
-            }
-        }
 
-        // Toggle theme between light and dark mode
-        function toggleTheme() {
-            const body = document.body;
-            const themeIcon = document.getElementById('themeIcon');
-            
-            body.classList.toggle('light-mode');
-            
-            // Update icon based on current theme
-            if (body.classList.contains('light-mode')) {
-                themeIcon.classList.remove('fa-moon');
-                themeIcon.classList.add('fa-sun');
-                localStorage.setItem('theme', 'light');
-            } else {
-                themeIcon.classList.remove('fa-sun');
-                themeIcon.classList.add('fa-moon');
-                localStorage.setItem('theme', 'dark');
+                // Configs list + modal
+                $('configCountBadge').textContent = String(configs.length);
+                $('copyAllBtn').disabled = !configs.length;
+                $('downloadConfigsBtn').disabled = !configs.length;
+                $('emptyConfigs').hidden = configs.length > 0;
+
+                const qrDialog = $('qrDialog');
+                let dialogOpener = null;
+
+                function openConfigQr(title, uri) {
+                    dialogOpener = document.activeElement;
+                    $('qrDialogTitle').textContent = title;
+                    $('qrDialogUri').value = uri;
+                    const ok = renderQrCanvas($('modalQrcode'), $('modalQrError'), uri, 210);
+                    $('saveModalQrBtn').disabled = !ok;
+                    qrDialog.showModal();
+                }
+
+                $('closeQrDialog').addEventListener('click', () => qrDialog.close());
+                qrDialog.addEventListener('click', e => {
+                    if (e.target !== qrDialog) return;
+                    const r = qrDialog.getBoundingClientRect();
+                    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) qrDialog.close();
+                });
+                qrDialog.addEventListener('close', () => {
+                    document.body.appendChild($('toast'));
+                    dialogOpener?.focus?.({ preventScroll: true });
+                });
+                $('copyModalUriBtn').addEventListener('click', () => copyText($('qrDialogUri').value));
+                $('saveModalQrBtn').addEventListener('click', () => {
+                    const canvas = $('modalQrcode');
+                    if (!canvas || canvas.hidden) {
+                        showToast('کد QR در دسترس نیست', 'error');
+                        return;
+                    }
+                    downloadBlob(canvas.toDataURL('image/png'), 'vislo-config-qr.png');
+                    showToast('تصویر QR ذخیره شد', 'success');
+                });
+
+                const list = $('configsList');
+                list.replaceChildren(...configs.map((uri, index) => {
+                    const name = configName(uri, `پیکربندی ${index + 1}`);
+                    const proto = uri.split(':')[0].toUpperCase();
+
+                    const item = document.createElement('div');
+                    item.className = 'connection-item';
+
+                    const info = document.createElement('div');
+                    info.className = 'connection-info';
+
+                    const titleEl = document.createElement('div');
+                    titleEl.className = 'connection-name';
+                    const bdi = document.createElement('bdi');
+                    bdi.dir = 'auto';
+                    bdi.textContent = name;
+                    titleEl.appendChild(bdi);
+
+                    const meta = document.createElement('div');
+                    meta.className = 'connection-meta';
+                    const badge = document.createElement('span');
+                    badge.className = 'proto-badge';
+                    badge.textContent = proto;
+                    meta.appendChild(badge);
+
+                    info.append(titleEl, meta);
+
+                    const actions = document.createElement('div');
+                    actions.className = 'connection-actions';
+
+                    const copyBtn = document.createElement('button');
+                    copyBtn.type = 'button';
+                    copyBtn.className = 'copy-btn';
+                    copyBtn.title = 'کپی کانفیگ';
+                    copyBtn.setAttribute('aria-label', `کپی ${name}`);
+                    const copyIcon = document.createElement('i');
+                    copyIcon.className = 'fas fa-copy';
+                    copyIcon.setAttribute('aria-hidden', 'true');
+                    copyBtn.appendChild(copyIcon);
+                    copyBtn.addEventListener('click', () => copyText(uri));
+
+                    const qrBtn = document.createElement('button');
+                    qrBtn.type = 'button';
+                    qrBtn.className = 'copy-btn';
+                    qrBtn.title = 'کد QR';
+                    qrBtn.setAttribute('aria-label', `کد QR ${name}`);
+                    const qrIcon = document.createElement('i');
+                    qrIcon.className = 'fas fa-qrcode';
+                    qrIcon.setAttribute('aria-hidden', 'true');
+                    qrBtn.appendChild(qrIcon);
+                    qrBtn.addEventListener('click', () => openConfigQr(name, uri));
+
+                    actions.append(copyBtn, qrBtn);
+                    item.append(info, actions);
+                    return item;
+                }));
+
+                $('copyAllBtn').addEventListener('click', () => copyText(configs.join('\n')));
+                $('downloadConfigsBtn').addEventListener('click', () => {
+                    if (!configs.length) return;
+                    const blobUrl = URL.createObjectURL(new Blob([configs.join('\n') + '\n'], { type: 'text/plain;charset=utf-8' }));
+                    downloadBlob(blobUrl, 'vislo-configs.txt');
+                    setTimeout(() => URL.revokeObjectURL(blobUrl), 10000);
+                    showToast('فایل کانفیگ آماده شد', 'success');
+                });
+
+                const connToggle = $('connectionsToggle');
+                const connContent = $('connectionsContent');
+                const connIcon = $('toggleIcon');
+                function toggleConnections() {
+                    const expanded = connContent.classList.toggle('expanded');
+                    connIcon.classList.toggle('rotated', expanded);
+                    connToggle.setAttribute('aria-expanded', String(expanded));
+                }
+                connToggle.addEventListener('click', toggleConnections);
+                connToggle.addEventListener('keydown', e => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        toggleConnections();
+                    }
+                });
+
+                // App direct import links
+                const subLabel = accountId || emailNodes[0] || 'Subscription';
+                document.querySelectorAll('[data-app]').forEach(btn => {
+                    const href = appLink(btn.dataset.app, subUrl, subLabel);
+                    btn.disabled = !href;
+                    btn.addEventListener('click', () => {
+                        if (!href) {
+                            showToast('لینک اشتراک معتبر نیست', 'error');
+                            return;
+                        }
+                        window.location.href = href;
+                    });
+                });
+
+                // Theme toggle with safe storage
+                let savedTheme = '';
+                try { savedTheme = localStorage.getItem('theme') || ''; } catch {}
+                if (savedTheme === 'light') {
+                    document.body.classList.add('light-mode');
+                    $('themeIcon').classList.remove('fa-moon');
+                    $('themeIcon').classList.add('fa-sun');
+                }
+                $('themeToggle').addEventListener('click', () => {
+                    const isLight = document.body.classList.toggle('light-mode');
+                    $('themeIcon').classList.toggle('fa-sun', isLight);
+                    $('themeIcon').classList.toggle('fa-moon', !isLight);
+                    try { localStorage.setItem('theme', isLight ? 'light' : 'dark'); } catch {}
+                });
+
+                createParticles();
             }
-        }
-        
-        // Initialize everything when page loads
-        document.addEventListener('DOMContentLoaded', function() {
-            // Set theme based on user preference
-            const savedTheme = localStorage.getItem('theme');
-            if (savedTheme === 'light') {
-                document.body.classList.add('light-mode');
-                document.getElementById('themeIcon').classList.remove('fa-moon');
-                document.getElementById('themeIcon').classList.add('fa-sun');
-            }
-            
-            // Add event listener to theme toggle button
-            document.getElementById('themeToggle').addEventListener('click', toggleTheme);
-            
-            createParticles();
-            initUsageChart();
-            initDateAndStatus();
-            initQRCode();
-        });
+
+            document.addEventListener('DOMContentLoaded', initApp);
+        })();
     </script>
 </body>
-</html> 
+</html>

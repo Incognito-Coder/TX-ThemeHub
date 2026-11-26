@@ -95,3 +95,13 @@ If everything is done correctly, your custom template should now be displayed in
 
 ![Nova dark theme](./screenshots/nova.png)
 </details>
+<details>
+<summary>Aurora</summary>
+
+![Aurora theme](./screenshots/aurora.png)
+</details>
+<details>
+<summary>AiosubV1</summary>
+
+![AiosubV1 theme](./screenshots/aiosubv1.png)
+</details>

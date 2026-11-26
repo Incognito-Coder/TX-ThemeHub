@@ -4,209 +4,90 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>اطلاعات اشتراک</title>
+  <title>{{ .sId }} - اطلاعات اشتراک</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
   <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@33.003/Vazirmatn-Variable-font-face.css"
     rel="stylesheet" type="text/css" />
-  <script src="https://cdn.jsdelivr.net/npm/jalaali-js/dist/jalaali.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
 
   <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          animation: {
-            'gradient': 'gradient 8s linear infinite',
-          },
-          keyframes: {
-            'gradient': {
-              '0%, 100%': {
-                'background-size': '200% 200%',
-                'background-position': 'left center'
-              },
-              '50%': {
-                'background-size': '200% 200%',
-                'background-position': 'right center'
+    if (typeof tailwind !== 'undefined') {
+      tailwind.config = {
+        theme: {
+          extend: {
+            animation: { 'gradient': 'gradient 8s linear infinite' },
+            keyframes: {
+              'gradient': {
+                '0%, 100%': { 'background-size': '200% 200%', 'background-position': 'left center' },
+                '50%': { 'background-size': '200% 200%', 'background-position': 'right center' }
               }
             }
           }
         }
-      }
+      };
     }
   </script>
 
   <style>
+    [hidden] { display: none !important; }
     @keyframes fadeIn {
-      from {
-        opacity: 0;
-        transform: translateY(10px);
-      }
-
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
     }
-
-    .fade-in {
-      animation: fadeIn 0.3s ease-out forwards;
-      will-change: opacity, transform;
-    }
-
-    .glass {
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      will-change: backdrop-filter;
-    }
-
-    body {
-      font-family: 'Vazirmatn', sans-serif;
-    }
-
-    body.light {
-      background: #f3f4f6 !important;
-      color: #1f2937 !important;
-    }
-
-    body.light .glass {
-      background: rgba(255, 255, 255, 0.8) !important;
-      border-color: #d1d5db !important;
-      color: #1f2937 !important;
-    }
-
-    body.light h1,
-    body.light h2,
-    body.light h3,
-    body.light p,
-    body.light span {
-      color: #1f2937 !important;
-    }
-
-    body.light .bg-gradient-to-br {
-      background-image: linear-gradient(to bottom right, #f3f4f6, #e5e7eb, #f3f4f6) !important;
-    }
-
-    /* Improve visibility of apps section in light theme */
-    body.light .apps-section-bg {
-      background: rgba(255, 255, 255, 0.7) !important;
-      border-color: #e5e7eb !important;
-    }
-
-    body.light .apps-section-content {
-      background: rgba(245, 245, 245, 0.6) !important;
-    }
-
-    /* Improve button usability in light theme */
-    body.light .app-button {
-      background: linear-gradient(to right, rgba(79, 70, 229, 0.9), rgba(109, 40, 217, 0.9)) !important;
-      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06) !important;
-    }
-
-    body.light .app-button:hover {
-      background: linear-gradient(to right, rgba(79, 70, 229, 1), rgba(109, 40, 217, 1)) !important;
-      transform: translateY(-2px);
-      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05) !important;
-    }
-
-    body.light .app-button:active {
-      transform: translateY(0) !important;
-    }
-
+    .fade-in { animation: fadeIn 0.3s ease-out forwards; will-change: opacity, transform; }
+    .glass { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); will-change: backdrop-filter; }
+    html, body { font-family: 'Vazirmatn', system-ui, sans-serif !important; }
+    button, input, select, textarea { font-family: inherit; }
+    .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace !important; }
+    body.light { background: #f3f4f6 !important; color: #1f2937 !important; }
+    body.light .glass { background: rgba(255, 255, 255, 0.85) !important; border-color: #d1d5db !important; color: #1f2937 !important; }
+    body.light .sub-card { background: rgba(243, 244, 246, 0.9) !important; border-color: #e5e7eb !important; color: #1f2937 !important; }
+    body.light h1, body.light h2, body.light h3, body.light p, body.light span, body.light strong { color: #1f2937; }
+    body.light .bg-gradient-to-br { background-image: linear-gradient(to bottom right, #f3f4f6, #e5e7eb, #f3f4f6) !important; }
+    body.light .apps-section-bg { background: rgba(255, 255, 255, 0.7) !important; border-color: #e5e7eb !important; }
+    body.light .apps-section-content { background: rgba(245, 245, 245, 0.6) !important; }
+    body.light .app-button { background: linear-gradient(to right, rgba(79, 70, 229, 0.95), rgba(109, 40, 217, 0.95)) !important; color: #fff !important; }
     #theme-toggle {
-      position: fixed;
-      top: 1rem;
-      left: 1rem;
-      z-index: 50;
-      padding: 0.5rem;
-      border-radius: 9999px;
-      background: rgba(31, 41, 55, 0.5);
-      cursor: pointer;
-      transition: all 0.3s;
+      position: fixed; top: 1rem; left: 1rem; z-index: 50; padding: 0.5rem;
+      border-radius: 9999px; background: rgba(31, 41, 55, 0.65); cursor: pointer; transition: all 0.3s;
     }
-
-    #theme-toggle:hover {
-      background: rgba(31, 41, 55, 0.7);
-    }
-
-    #theme-toggle:focus-visible {
-      outline: 2px solid #6366f1;
-      outline-offset: 2px;
-    }
-
+    #theme-toggle:hover { background: rgba(31, 41, 55, 0.85); }
     .app-button {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      padding: 0.75rem 1.5rem;
-      border-radius: 0.75rem;
-      transition: all 0.3s;
-      background: linear-gradient(to right, rgba(79, 70, 229, 0.8), rgba(109, 40, 217, 0.8));
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem;
+      padding: 0.75rem 1.2rem; border-radius: 0.75rem; transition: all 0.25s; color: #fff; font-weight: 600; font-size: 0.875rem;
+      background: linear-gradient(to right, rgba(79, 70, 229, 0.85), rgba(109, 40, 217, 0.85));
     }
-
-    .app-button:hover {
-      background: linear-gradient(to right, rgba(79, 70, 229, 0.9), rgba(109, 40, 217, 0.9));
-      transform: translateY(-2px);
-    }
-
-    .app-button:focus-visible {
-      outline: 2px solid #6366f1;
-      outline-offset: 2px;
-    }
-
-    /* Focus styles for accessibility */
-    button:focus-visible,
-    [role="button"]:focus-visible,
-    [aria-controls]:focus-visible {
-      outline: 2px solid #6366f1;
-      outline-offset: 2px;
-    }
-
-    /* Style for tutorial buttons */
-    [aria-controls^="tutorial-content"]:focus-visible {
-      outline: 2px solid #6366f1;
-      outline-offset: 2px;
-    }
-
-    /* Style for copy buttons */
-    [aria-label*="کپی"]:focus-visible {
-      outline: 2px solid #6366f1;
-      outline-offset: 2px;
-    }
-
-    /* Respect user's preference for reduced motion */
+    .app-button:hover:not(:disabled) { transform: translateY(-2px); filter: brightness(1.08); }
+    .app-button:disabled { opacity: 0.45; cursor: not-allowed; }
+    button:focus-visible, a:focus-visible { outline: 2px solid #6366f1; outline-offset: 2px; }
     @media (prefers-reduced-motion: reduce) {
-      * {
-        animation-delay: -1ms !important;
-        animation-duration: 0.001ms !important;
-        animation-iteration-count: 1 !important;
-        background-attachment: initial !important;
-        scroll-behavior: auto !important;
-        transition-delay: 0s !important;
-        transition-duration: 0.001ms !important;
-      }
-
-      /* Disable specific animations */
-      .fade-in {
-        animation: none !important;
-      }
-
-      /* Still keep transitions for usability but make them instant */
-      .transition-all,
-      .transition-colors,
-      .transition-transform {
-        transition-duration: 0.001ms !important;
-      }
+      * { animation: none !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
     }
-
-    #qrcode {
-      filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.5));
-      border-radius: 8px;
+    #qrcode { border-radius: 8px; }
+    .toast-msg {
+      position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 70;
+      background: #0f172a; color: #f8fafc; border: 1px solid rgba(148,163,184,.3);
+      padding: 10px 18px; border-radius: 12px; font-size: 13px; font-weight: 600;
+      box-shadow: 0 12px 28px rgba(0,0,0,.35); pointer-events: none;
     }
+    dialog::backdrop { background: rgba(2, 6, 23, .72); backdrop-filter: blur(6px); }
   </style>
 </head>
 
 <body class="min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 text-white p-4 md:p-8">
-  <button id="theme-toggle" onclick="toggleTheme()" aria-label="تغییر تم">
+  <!-- Keep all untrusted Go template values in escaped HTML text/attributes, never executable JavaScript. -->
+  <div id="subscription-data" hidden data-id="{{ .sId }}" data-url="{{ .subUrl }}" data-json="{{ .jsonUrl }}"
+    data-total="{{ .totalByte }}" data-upload="{{ .uploadByte }}" data-download="{{ .downloadByte }}"
+    data-expire="{{ .expire }}" data-ios-video="{{ .iosVideoUrl }}" data-android-video="{{ .androidVideoUrl }}"
+    data-windows-video="{{ .windowsVideoUrl }}">
+    <ul id="source-emails">{{ range .emails }}<li>{{ . }}</li>{{ end }}</ul>
+    <ul id="source-configs">{{ range .result }}<li>{{ . }}</li>{{ end }}</ul>
+  </div>
+
+  <button id="theme-toggle" type="button" aria-label="تغییر تم">
     <svg id="icon-moon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
         d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
@@ -221,8 +102,6 @@
     <!-- Subscription Info Section -->
     <div class="glass bg-gray-800/50 rounded-2xl p-8 text-center border border-gray-700/50 shadow-xl fade-in">
       <div class="relative">
-        <div class="absolute inset-0 bg-gradient-to-r from-blue-500/20 to-purple-500/20 rounded-full blur-3xl">
-        </div>
         <div class="relative bg-indigo-500/10 p-4 rounded-full inline-flex">
           <svg class="w-10 h-10 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -230,86 +109,108 @@
           </svg>
         </div>
       </div>
-      <h1 class="text-3xl font-bold mt-4 mb-2">اطلاعات اشتراک</h1>
-      <p class="text-gray-200 text-lg">شناسه: {{ .sId }}</p>
+      <h1 class="text-3xl font-bold mt-4 mb-1"><bdi dir="auto" id="accountTitle">اطلاعات اشتراک</bdi></h1>
+      <p class="text-gray-300 text-sm" id="subIdLine">شناسه: <bdi dir="ltr" class="font-mono" id="subIdText">—</bdi></p>
     </div>
 
+    <div id="dataWarning" hidden
+      class="bg-amber-500/15 border border-amber-400/30 text-amber-200 rounded-xl p-3 text-sm text-center"></div>
+
     <!-- Stats Grid -->
-    <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
-      <!-- Download -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
       <div class="glass bg-gray-800/50 rounded-xl p-4 border border-gray-700/50 shadow-lg fade-in">
-        <div class="flex items-center space-x-3">
+        <div class="flex items-center gap-2">
           <svg class="w-5 h-5 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
               d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
           </svg>
-          <span class="text-gray-200">دانلود</span>
+          <span class="text-gray-200 text-sm">دانلود</span>
         </div>
-        <p class="text-xl font-semibold mt-2">{{ .download }}</p>
+        <p class="text-lg font-semibold mt-2"><bdi dir="ltr" id="downloadValue">—</bdi></p>
       </div>
 
-      <!-- Upload -->
       <div class="glass bg-gray-800/50 rounded-xl p-4 border border-gray-700/50 shadow-lg fade-in">
-        <div class="flex items-center space-x-3">
+        <div class="flex items-center gap-2">
           <svg class="w-5 h-5 text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
               d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
           </svg>
-          <span class="text-gray-200">آپلود</span>
+          <span class="text-gray-200 text-sm">آپلود</span>
         </div>
-        <p class="text-xl font-semibold mt-2">{{ .upload }}</p>
+        <p class="text-lg font-semibold mt-2"><bdi dir="ltr" id="uploadValue">—</bdi></p>
       </div>
 
-      <!-- Expiry Date -->
       <div class="glass bg-gray-800/50 rounded-xl p-4 border border-gray-700/50 shadow-lg fade-in">
-        <div class="flex items-center space-x-3">
+        <div class="flex items-center gap-2">
           <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
               d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
           </svg>
-          <span class="text-gray-200">تاریخ انقضا</span>
+          <span class="text-gray-200 text-sm">تاریخ انقضا</span>
         </div>
-        <p class="text-xl font-semibold mt-2" id="expireDate"></p>
-        <p class="text-sm text-gray-500 mt-1" id="remainingTime"></p>
+        <p class="text-base font-semibold mt-2" id="expireDate">—</p>
+        <p class="text-xs text-gray-400 mt-1" id="expireGregorian"></p>
+        <p class="text-xs text-gray-400 mt-0.5" id="remainingTime"></p>
       </div>
 
-      <!-- Status -->
       <div class="glass bg-gray-800/50 rounded-xl p-4 border border-gray-700/50 shadow-lg fade-in">
-        <div class="flex items-center space-x-3">
-          <svg class="w-5 h-5 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <div class="flex items-center gap-2">
+          <svg class="w-5 h-5 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2l4-4" />
           </svg>
-          <span class="text-gray-200">وضعیت</span>
+          <span class="text-gray-200 text-sm">وضعیت</span>
         </div>
-        <p class="text-xl font-semibold mt-2" id="status"></p>
+        <p class="text-lg font-semibold mt-2" id="status">—</p>
       </div>
     </div>
 
     <!-- Usage Overview -->
     <div class="glass bg-gray-800/50 rounded-xl p-6 border border-gray-700/50 shadow-lg fade-in">
-      <h2 class="text-lg font-semibold mb-4">نمای کلی استفاده</h2>
-      <div class="w-full bg-gray-700 rounded-full h-2 mb-4">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="text-lg font-semibold">نمای کلی استفاده</h2>
+        <span class="text-xs text-gray-300" id="totalLabel">—</span>
+      </div>
+      <div class="w-full bg-gray-700 rounded-full h-2.5 mb-4 overflow-hidden">
         <div id="usageBar"
-          class="bg-gradient-to-r from-cyan-400 to-indigo-500 h-2 rounded-full transition-all duration-500">
+          class="bg-gradient-to-r from-cyan-400 to-indigo-500 h-2.5 rounded-full transition-all duration-500" style="width:0%">
         </div>
       </div>
-      <div class="flex justify-between text-sm text-gray-200">
-        <span id="usedText"></span>
-        <span id="remainingText"></span>
+      <div class="flex justify-between text-sm text-gray-200 flex-wrap gap-2">
+        <span>استفاده شده: <bdi dir="ltr" id="usedText" class="font-semibold">—</bdi></span>
+        <span>باقی‌مانده: <bdi dir="ltr" id="remainingText" class="font-semibold">—</bdi></span>
       </div>
     </div>
 
-    <!-- QR Code -->
-    <div class="glass bg-gray-800/50 rounded-xl p-6 border border-gray-700/50 shadow-lg text-center fade-in">
-      <canvas id="qrcode" class="mx-auto mb-4" width="200" height="200"></canvas>
-      <p class="text-gray-200">برای وارد کردن پیکربندی اسکن کنید</p>
+    <!-- QR Code & Subscription Link -->
+    <div class="glass bg-gray-800/50 rounded-xl p-6 border border-gray-700/50 shadow-lg text-center fade-in space-y-4">
+      <div class="inline-flex items-center justify-center bg-white p-0 rounded-xl shadow leading-none overflow-hidden mx-auto">
+        <canvas id="qrcode" class="block" width="180" height="180"></canvas>
+      </div>
+      <p id="qrError" hidden class="text-amber-300 text-xs">کد QR برای این لینک قابل ساخت نیست؛ از دکمه کپی استفاده کنید.</p>
+      <p class="text-gray-200 text-sm">برای وارد کردن پیکربندی اسکن کنید یا لینک اشتراک را کپی کنید</p>
+      <div class="flex flex-wrap gap-2 justify-center">
+        <button id="copySubBtn" type="button"
+          class="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white text-sm font-semibold">
+          کپی لینک اشتراک
+        </button>
+        <button id="copyJsonBtn" type="button" hidden
+          class="px-4 py-2 rounded-lg bg-gray-700 hover:bg-gray-600 text-white text-sm font-semibold">
+          کپی لینک JSON
+        </button>
+        <button id="saveMainQrBtn" type="button"
+          class="px-4 py-2 rounded-lg bg-gray-700 hover:bg-gray-600 disabled:opacity-50 text-white text-sm font-semibold">
+          ذخیره QR
+        </button>
+      </div>
+      <input id="subUrlInput" dir="ltr" readonly spellcheck="false" aria-label="لینک اشتراک"
+        class="w-full sub-card bg-gray-900/60 border border-gray-700/50 rounded-lg px-3 py-2 text-xs font-mono text-gray-200 text-left outline-none" />
     </div>
 
     <!-- Connection Details -->
     <div class="glass bg-gray-800/50 rounded-xl p-6 border border-gray-700/50 shadow-lg fade-in">
-      <button class="flex justify-between items-center w-full p-2 text-left" onclick="toggleDropdown()"
+      <button id="toggleConnectionsBtn" type="button" class="flex justify-between items-center w-full p-2 text-right"
         aria-controls="dropdownContent" aria-expanded="false" aria-label="بخش جزئیات اتصال">
-        <h2 class="text-lg font-semibold">جزئیات اتصال</h2>
+        <h2 class="text-lg font-semibold">جزئیات اتصال <span id="configCount" class="text-xs bg-indigo-500/20 text-indigo-300 px-2 py-0.5 rounded-full mr-1">0</span></h2>
         <svg id="dropdownIcon" xmlns="http://www.w3.org/2000/svg"
           class="w-5 h-5 transform transition-transform duration-300" fill="none" viewBox="0 0 24 24"
           stroke="currentColor">
@@ -317,382 +218,405 @@
         </svg>
       </button>
       <div id="dropdownContent" class="mt-4 space-y-3 hidden">
-        <button onclick="copyAllConnections()"
-          class="w-full flex justify-center items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 rounded-lg transition-colors mb-2"
-          aria-label="کپی تمام اطلاعات Verbindungs">
-          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-              d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-          </svg>
-          کپی همه
-        </button>
-        {{ range .result }}
-        <div class="bg-gray-900/50 rounded-lg p-3 font-mono text-sm break-all relative group connection-item">
-          <button onclick="copyToClipboard('{{ . }}')"
-            class="absolute right-2 top-2 p-2 rounded-lg bg-gray-800/50 hover:bg-gray-700/50 transition-colors"
-            aria-label="کپی bağlantı informations">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-            </svg>
+        <div class="flex gap-2">
+          <button id="copyAllBtn" type="button"
+            class="flex-1 flex justify-center items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white rounded-lg transition-colors text-sm font-semibold">
+            کپی همه
           </button>
-          <span class="connection-text">{{ . }}</span>
+          <button id="downloadConfigsBtn" type="button"
+            class="flex justify-center items-center gap-2 px-4 py-2 bg-gray-700 hover:bg-gray-600 disabled:opacity-50 text-white rounded-lg transition-colors text-sm font-semibold">
+            دانلود txt
+          </button>
         </div>
-        {{ end }}
+        <p id="emptyConfigs" hidden class="text-sm text-gray-400 text-center py-2">کانفیگ جداگانه‌ای در دسترس نیست.</p>
+        <ul id="configList" class="space-y-2 max-h-80 overflow-y-auto"></ul>
       </div>
     </div>
 
-    <!-- App Buttons -->
-    <div class="flex flex-wrap gap-4 justify-center fade-in">
-      <a href="v2rayng://install-config?url={{ .subUrl }}" class="app-button" aria-label="باز کردن در V2rayNG">
-        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18l-6-6h12l-6 6z" />
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v12" />
-        </svg>
-        باز کردن در V2rayNG
-      </a>
-      <a href="streisand://import/{{ .subUrl }}" class="app-button" aria-label="باز کردن در Streisand">
-        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18l-6-6h12l-6 6z" />
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v12" />
-        </svg>
-        باز کردن در Streisand
-      </a>
+    <!-- App Import Buttons -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 fade-in">
+      <button type="button" data-app="v2rayng" class="app-button">V2rayNG</button>
+      <button type="button" data-app="v2box" class="app-button">V2Box</button>
+      <button type="button" data-app="streisand" class="app-button">Streisand</button>
+      <button type="button" data-app="happ" class="app-button">Happ</button>
     </div>
 
-    <!-- Apps Section -->
+    <!-- Apps Download Section -->
     <div class="glass bg-gray-800/50 rounded-xl p-6 border border-gray-700/50 shadow-lg fade-in apps-section-bg">
-      <h2 class="text-2xl font-semibold text-center mb-8">برنامه ها</h2>
-      <div class="apps-section-content">
-        <div class="grid gap-6">
-          <!-- iOS -->
-          <div class="p-4 rounded-lg bg-gray-900/30">
-            <div class="flex items-center justify-between">
-              <div class="text-lg font-medium text-gray-300">iOS</div>
-              <div class="flex flex-wrap gap-4">
-                <div class="flex items-center bg-gray-800/50 rounded-lg p-3 transition-all hover:bg-gray-700/50">
-                  <div class="mr-3">
-                    <div class="font-medium">Streisand</div>
-                    <div class="text-sm text-gray-200">iOS 15+</div>
-                  </div>
-                  <div class="flex gap-2">
-                    <a href="https://apps.apple.com/us/app/streisand/id6450534064" target="_blank">
-                      <button class="p-2 hover:bg-gray-600/50 rounded-lg transition-colors">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-blue-400" fill="none"
-                          viewBox="0 0 24 24" stroke="currentColor">
-                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                        </svg>
-                      </button>
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Android -->
-          <div class="p-4 rounded-lg bg-gray-900/30">
-            <div class="flex items-center justify-between">
-              <div class="text-lg font-medium text-gray-300">Android</div>
-              <div class="flex flex-wrap gap-4">
-                <div class="flex items-center bg-gray-800/50 rounded-lg p-3 transition-all hover:bg-gray-700/50">
-                  <div class="mr-3">
-                    <div class="font-medium">V2rayNG</div>
-                    <div class="text-sm text-gray-200">Android 8+</div>
-                  </div>
-                  <div class="flex gap-2">
-                    <a href="https://play.google.com/store/apps/details?id=com.v2ray.ang" target="_blank">
-                      <button class="p-2 hover:bg-gray-600/50 rounded-lg transition-colors">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-blue-400" fill="none"
-                          viewBox="0 0 24 24" stroke="currentColor">
-                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                        </svg>
-                      </button>
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Windows -->
-          <div class="p-4 rounded-lg bg-gray-900/30">
-            <div class="flex items-center justify-between">
-              <div class="text-lg font-medium text-gray-300">Windows</div>
-              <div class="flex flex-wrap gap-4">
-                <div class="flex items-center bg-gray-800/50 rounded-lg p-3 transition-all hover:bg-gray-700/50">
-                  <div class="mr-3">
-                    <div class="font-medium">V2rayN</div>
-                    <div class="text-sm text-gray-200">Windows 10+</div>
-                  </div>
-                  <div class="flex gap-2">
-                    <a href="https://github.com/2dust/v2rayN/releases/" target="_blank">
-                      <button class="p-2 hover:bg-gray-600/50 rounded-lg transition-colors">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-blue-400" fill="none"
-                          viewBox="0 0 24 24" stroke="currentColor">
-                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                        </svg>
-                      </button>
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+      <h2 class="text-xl font-semibold text-center mb-5">دانلود برنامه‌ها</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
+        <a href="https://apps.apple.com/us/app/streisand/id6450534064" target="_blank" rel="noopener noreferrer"
+          class="sub-card flex items-center justify-between bg-gray-900/40 border border-gray-700/40 rounded-lg p-3 hover:bg-gray-700/40">
+          <span>Streisand (iOS)</span><span class="text-xs text-indigo-400">App Store</span>
+        </a>
+        <a href="https://apps.apple.com/us/app/v2box-v2ray-client/id6446814690" target="_blank" rel="noopener noreferrer"
+          class="sub-card flex items-center justify-between bg-gray-900/40 border border-gray-700/40 rounded-lg p-3 hover:bg-gray-700/40">
+          <span>V2Box (iOS / Android)</span><span class="text-xs text-indigo-400">App Store</span>
+        </a>
+        <a href="https://github.com/2dust/v2rayNG/releases/latest" target="_blank" rel="noopener noreferrer"
+          class="sub-card flex items-center justify-between bg-gray-900/40 border border-gray-700/40 rounded-lg p-3 hover:bg-gray-700/40">
+          <span>v2rayNG (Android)</span><span class="text-xs text-indigo-400">GitHub</span>
+        </a>
+        <a href="https://github.com/2dust/v2rayN/releases/latest" target="_blank" rel="noopener noreferrer"
+          class="sub-card flex items-center justify-between bg-gray-900/40 border border-gray-700/40 rounded-lg p-3 hover:bg-gray-700/40">
+          <span>v2rayN (Windows / macOS)</span><span class="text-xs text-indigo-400">GitHub</span>
+        </a>
       </div>
-    </div> <!-- Close apps-section-content -->
+    </div>
 
-    <!-- Installation Tutorial -->
-    <div class="glass bg-gray-800/50 rounded-xl p-6 border border-gray-700/50 shadow-lg fade-in">
-      <h2 class="text-2xl font-semibold text-center mb-8">آموزش نصب</h2>
-      <div class="grid gap-6">
-        <!-- iOS Tutorial -->
-        <div class="tutorial-item">
-          <button class="flex items-center justify-between w-full p-4 hover:bg-gray-800/30 rounded-lg transition-all"
-            onclick="toggleTutorial('ios')" aria-controls="tutorial-content-ios" aria-expanded="false"
-            aria-label="بخش آموزش نصب iOS">
-            <div class="flex items-center gap-3">
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                  d="M12 18.5a6.5 6.5 0 100-13 6.5 6.5 0 000 13z" />
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                  d="M12 14.5c1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3 1.34 3 3 3z" />
-              </svg>
-              <span class="text-lg font-medium">آموزش نصب iOS</span>
-            </div>
-            <svg class="w-5 h-5 transform transition-transform duration-300 tutorial-icon" fill="none"
-              stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-            </svg>
+    <!-- Installation Tutorial (shown when tutorial video URLs are supplied) -->
+    <div id="tutorialSection" hidden class="glass bg-gray-800/50 rounded-xl p-6 border border-gray-700/50 shadow-lg fade-in">
+      <h2 class="text-xl font-semibold text-center mb-6">آموزش نصب</h2>
+      <div class="grid gap-4">
+        <div id="tutorial-ios" hidden>
+          <button type="button" data-tutorial="ios" class="flex items-center justify-between w-full p-3 bg-gray-900/30 rounded-lg" aria-expanded="false">
+            <span>آموزش نصب iOS</span><span>▼</span>
           </button>
-          <div id="tutorial-content-ios" class="hidden tutorial-content p-4 rounded-lg bg-gray-800/30 mt-2">
-            <video controls class="rounded-lg w-full">
-              <source src="{{ .iosVideoUrl }}" type="video/mp4">
-              مرورگر شما از ویدئو پشتیبانی نمی‌کند.
-            </video>
+          <div id="tutorial-content-ios" class="hidden p-3 mt-2 bg-gray-900/30 rounded-lg">
+            <video id="video-ios" controls class="rounded-lg w-full"></video>
           </div>
         </div>
-
-        <!-- Android Tutorial -->
-        <div class="tutorial-item">
-          <button class="flex items-center justify-between w-full p-4 hover:bg-gray-800/30 rounded-lg transition-all"
-            onclick="toggleTutorial('android')" aria-controls="tutorial-content-android" aria-expanded="false"
-            aria-label="بخش آموزش نصب Android">
-            <div class="flex items-center gap-3">
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                  d="M9 3h6m-6 18h6M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
-              </svg>
-              <span class="text-lg font-medium">آموزش نصب Android</span>
-            </div>
-            <svg class="w-5 h-5 transform transition-transform duration-300 tutorial-icon" fill="none"
-              stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-            </svg>
-        </div>
-        <div id="tutorial-content-android" class="hidden tutorial-content p-4 rounded-lg bg-gray-800/30 mt-2">
-          <video controls class="rounded-lg w-full">
-            <source src="{{ .androidVideoUrl }}" type="video/mp4">
-            مرورگر شما از ویدئو پشتیبانی نمی‌کند.
-          </video>
-        </div>
-      </div>
-
-      <!-- Windows Tutorial -->
-      <div class="tutorial-item">
-        <button class="flex items-center justify-between w-full p-4 hover:bg-gray-800/30 rounded-lg transition-all"
-          onclick="toggleTutorial('windows')" aria-controls="tutorial-content-windows" aria-expanded="false"
-          aria-label="بخش آموزش نصب Windows">
-          <div class="flex items-center gap-3">
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none"
-              stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-            </svg>
-            <span class="text-lg font-medium">آموزش نصب Windows</span>
+        <div id="tutorial-android" hidden>
+          <button type="button" data-tutorial="android" class="flex items-center justify-between w-full p-3 bg-gray-900/30 rounded-lg" aria-expanded="false">
+            <span>آموزش نصب Android</span><span>▼</span>
+          </button>
+          <div id="tutorial-content-android" class="hidden p-3 mt-2 bg-gray-900/30 rounded-lg">
+            <video id="video-android" controls class="rounded-lg w-full"></video>
           </div>
-          <svg class="w-5 h-5 transform transition-transform duration-300 tutorial-icon" fill="none"
-            stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-          </svg>
-      </div>
-      <div id="tutorial-content-windows" class="hidden tutorial-content p-4 rounded-lg bg-gray-800/30 mt-2">
-        <video controls class="rounded-lg w-full">
-          <source src="{{ .windowsVideoUrl }}" type="video/mp4">
-          مرورگر شما از ویدئو پشتیبانی نمی‌کند.
-        </video>
+        </div>
+        <div id="tutorial-windows" hidden>
+          <button type="button" data-tutorial="windows" class="flex items-center justify-between w-full p-3 bg-gray-900/30 rounded-lg" aria-expanded="false">
+            <span>آموزش نصب Windows</span><span>▼</span>
+          </button>
+          <div id="tutorial-content-windows" class="hidden p-3 mt-2 bg-gray-900/30 rounded-lg">
+            <video id="video-windows" controls class="rounded-lg w-full"></video>
+          </div>
+        </div>
       </div>
     </div>
   </div>
-  </div> <!-- Close apps-section-content -->
-  </div> <!-- Close apps section -->
+
+  <dialog id="qrModal" class="bg-gray-900 text-white rounded-2xl p-5 border border-gray-700 max-w-sm w-[calc(100%-24px)] shadow-2xl">
+    <div class="flex items-center justify-between gap-2 mb-3">
+      <strong id="qrModalTitle" class="text-sm truncate">کد QR</strong>
+      <button id="closeQrModal" type="button" class="w-8 h-8 rounded-lg bg-gray-800 hover:bg-gray-700 flex items-center justify-center" aria-label="بستن">✕</button>
+    </div>
+    <div class="flex justify-center mb-3">
+      <div class="inline-flex items-center justify-center bg-white p-0 rounded-xl leading-none overflow-hidden">
+        <canvas id="qrModalCanvas" class="block"></canvas>
+      </div>
+      <p id="qrModalError" hidden class="text-xs text-red-400 py-4 text-center">لینک برای ساخت کد QR بیش از حد طولانی است.</p>
+    </div>
+    <textarea id="qrModalValue" dir="ltr" readonly spellcheck="false"
+      class="w-full h-20 bg-gray-800 border border-gray-700 rounded-lg p-2 text-xs font-mono text-gray-200 mb-3"></textarea>
+    <div class="flex gap-2">
+      <button id="copyModalQr" type="button" class="flex-1 py-2 rounded-lg bg-indigo-600 text-white text-xs font-semibold">کپی</button>
+      <button id="saveModalQr" type="button" class="py-2 px-4 rounded-lg bg-gray-700 text-white disabled:opacity-50 text-xs font-semibold">ذخیره QR</button>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast-msg" role="status" aria-live="polite" hidden></div>
 
   <script>
-    function toggleTheme() {
-      const isLight = document.body.classList.toggle('light');
-      const themeButton = document.getElementById('theme-toggle');
-      const iconMoon = document.getElementById('icon-moon');
-      const iconSun = document.getElementById('icon-sun');
-
-      if (iconMoon && iconSun) {
-        iconMoon.classList.toggle('hidden', isLight);
-        iconSun.classList.toggle('hidden', !isLight);
+    (() => {
+      'use strict';
+      const $ = id => document.getElementById(id);
+      const raw = $('subscription-data').dataset;
+      const cleanText = v => (v && !String(v).includes('{' + '{') && v !== '<no value>' && v !== 'null') ? String(v).trim() : '';
+      const num = v => { const s = cleanText(v); if (!s) return null; const n = Number(s); return Number.isFinite(n) ? n : null; };
+      const bytes = v => { const n = num(v); return n !== null && n >= 0 ? n : null; };
+      const httpUrl = v => {
+        const s = cleanText(v);
+        if (!s) return '';
+        try { const u = new URL(s); return ['https:', 'http:'].includes(u.protocol) && !u.username && !u.password ? u.href : ''; }
+        catch (_) { return ''; }
+      };
+      const parseExpiry = v => {
+        const n = num(v);
+        if (n === null) return { kind: 'unknown', date: null };
+        if (n === 0) return { kind: 'unlimited', date: null };
+        if (n < 0) return { kind: 'pending', date: null };
+        const d = new Date(n < 1e12 ? n * 1000 : n);
+        return Number.isNaN(d.getTime()) ? { kind: 'unknown', date: null } : { kind: 'dated', date: d };
+      };
+      const parseConfigs = values => [...new Set(values.map(v => v.trim()).filter(v => /^(vless|vmess|trojan|ss|ssr|hysteria2?|hy2|tuic|wireguard|socks5?):\/\//i.test(v)))];
+      function configName(value, fallback) {
+        try {
+          const hash = value.indexOf('#');
+          if (hash !== -1) return decodeURIComponent(value.slice(hash + 1)).trim() || fallback;
+          if (value.toLowerCase().startsWith('vmess://')) {
+            const enc = value.slice(8).replace(/-/g, '+').replace(/_/g, '/');
+            const b64 = enc + '==='.slice(0, (4 - enc.length % 4) % 4);
+            const dec = new TextDecoder().decode(Uint8Array.from(atob(b64), c => c.charCodeAt(0)));
+            const name = JSON.parse(dec).ps;
+            if (typeof name === 'string' && name.trim()) return name.trim();
+          }
+        } catch (_) {}
+        return fallback;
+      }
+      function formatBytes(val) {
+        if (val === null || !Number.isFinite(val) || val < 0) return '—';
+        const units = ['B', 'KB', 'MB', 'GB', 'TB', 'PB'];
+        const idx = val > 0 ? Math.min(units.length - 1, Math.floor(Math.log(val) / Math.log(1024))) : 0;
+        return new Intl.NumberFormat('fa-IR', { maximumFractionDigits: idx === 0 ? 0 : 2 }).format(val / 1024 ** idx) + ' ' + units[idx];
+      }
+      function formatDate(date, calendar) {
+        if (!date) return '—';
+        try { return new Intl.DateTimeFormat('fa-IR', { calendar, year: 'numeric', month: 'short', day: 'numeric' }).format(date); }
+        catch (_) { return '—'; }
+      }
+      function appLink(app, url, name) {
+        if (!url) return '';
+        const label = name || 'TX-UI';
+        const builders = {
+          v2rayng: () => 'v2rayng://install-sub?url=' + encodeURIComponent(url) + '#' + encodeURIComponent(label),
+          v2box: () => 'v2box://install-sub?url=' + encodeURIComponent(url) + '&name=' + encodeURIComponent(label),
+          streisand: () => 'streisand://import/' + url,
+          happ: () => 'happ://add/' + url
+        };
+        return builders[app] ? builders[app]() : '';
       }
 
-      // Save preference to localStorage
-      localStorage.setItem('blackeyes-theme', isLight ? 'light' : 'dark');
-    }
-
-    function formatBytes(bytes, decimals = 2) {
-      if (bytes === 0) return '0 بایت';
-      const k = 1024;
-      const sizes = ['بایت', 'کیلوبایت', 'مگابایت', 'گیگابایت', 'ترابایت', 'پتابایت', 'اکسابایت', 'زتابایت', 'یگابایت'];
-      const i = Math.floor(Math.log(Math.abs(bytes)) / Math.log(k));
-      const result = (Math.abs(bytes) / Math.pow(k, i)).toFixed(decimals);
-      return parseFloat(result) * Math.sign(bytes) + ' ' + sizes[i];
-    }
-
-    async function copyToClipboard(text) {
-      try {
-        await navigator.clipboard.writeText(text);
-        console.log('کپی شد');
-      } catch (err) {
-        console.error('کپی نشد:', err);
+      let toastTimer, modalTrigger;
+      function toast(msg) {
+        const el = $('toast');
+        (document.querySelector('dialog[open]') || document.body).appendChild(el);
+        el.textContent = msg; el.hidden = false;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => { el.hidden = true; }, 2600);
       }
-    }
-
-    function copyAllConnections() {
-      const texts = document.querySelectorAll('.connection-text');
-      const allText = Array.from(texts).map(el => el.innerText.trim()).join("\n");
-      copyToClipboard(allText);
-    }
-
-    function toggleDropdown() {
-      const content = document.getElementById('dropdownContent');
-      const icon = document.getElementById('dropdownIcon');
-      const button = document.querySelector('[aria-controls="dropdownContent"]');
-      const isExpanded = content.classList.toggle('hidden');
-      icon.classList.toggle('rotate-180');
-      if (button) {
-        button.setAttribute('aria-expanded', String(!isExpanded));
+      async function copyText(value) {
+        if (!value) { toast('لینک معتبری برای کپی موجود نیست'); return; }
+        try {
+          if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(value);
+          else {
+            const a = document.createElement('textarea');
+            a.value = value; a.style.cssText = 'position:fixed;top:0;left:0;opacity:0;';
+            (document.querySelector('dialog[open]') || document.body).appendChild(a);
+            a.select();
+            const ok = document.execCommand('copy');
+            a.remove();
+            if (!ok) throw new Error('copy');
+          }
+          toast('در کلیپ‌بورد کپی شد');
+        } catch (_) { toast('کپی خودکار انجام نشد'); }
       }
-    }
-
-    function toggleTutorial(id) {
-      const button = document.querySelector(`[onclick="toggleTutorial('${id}')"]`);
-      const content = document.getElementById(`tutorial-content-${id}`);
-      const icon = button ? button.querySelector('.tutorial-icon') : null;
-
-      if (content) {
-        const isHidden = content.classList.toggle('hidden');
-        if (icon) {
-          icon.style.transform = isHidden ? 'rotate(0deg)' : 'rotate(180deg)';
-        }
-        if (button) {
-          button.setAttribute('aria-expanded', String(!isHidden));
-        }
+      function saveCanvasPng(canvas, filename) {
+        if (!canvas || typeof canvas.toBlob !== 'function') return;
+        canvas.toBlob(blob => {
+          if (!blob) return;
+          const u = URL.createObjectURL(blob), a = document.createElement('a');
+          a.href = u; a.download = filename; document.body.appendChild(a); a.click(); a.remove();
+          setTimeout(() => URL.revokeObjectURL(u), 10000);
+        }, 'image/png');
       }
-    }
 
-    const totalByte = parseInt('{{ .totalByte }}', 10);
-    const downloadByte = parseInt('{{ .downloadByte }}', 10);
-    const uploadByte = parseInt('{{ .uploadByte }}', 10);
-    const usedBytes = downloadByte + uploadByte;
-    const remainingBytes = totalByte - usedBytes;
+      function applyTheme(isLight) {
+        document.body.classList.toggle('light', isLight);
+        $('icon-moon').classList.toggle('hidden', isLight);
+        $('icon-sun').classList.toggle('hidden', !isLight);
+        try { localStorage.setItem('blackeyes-theme', isLight ? 'light' : 'dark'); } catch (_) {}
+      }
+      let isLight = false;
+      try { isLight = localStorage.getItem('blackeyes-theme') === 'light'; } catch (_) {}
+      applyTheme(isLight);
+      $('theme-toggle').addEventListener('click', () => { isLight = !isLight; applyTheme(isLight); });
 
-    document.getElementById('usedText').textContent = 'استفاده شده: ' + formatBytes(usedBytes);
-    if (totalByte === 0) {
-      document.getElementById('remainingText').textContent = 'کل: ∞ | باقی مانده: ∞';
-      document.getElementById('usageBar').style.width = '100%';
-    } else {
-      document.getElementById('remainingText').textContent = 'باقی مانده: ' + formatBytes(remainingBytes);
-      const usagePercentage = Math.min(100, (usedBytes / totalByte) * 100);
-      document.getElementById('usageBar').style.width = usagePercentage + '%';
-    }
+      const sId = cleanText(raw.id);
+      const emails = Array.from($('source-emails').children, n => cleanText(n.textContent)).filter(Boolean);
+      const configValues = parseConfigs(Array.from($('source-configs').children, n => n.textContent));
+      const subUrl = httpUrl(raw.url), jsonUrl = httpUrl(raw.json);
+      const total = bytes(raw.total), up = bytes(raw.upload), down = bytes(raw.download);
+      const used = up !== null && down !== null ? up + down : null;
+      const unlimited = total === 0;
+      const remaining = total > 0 && used !== null ? Math.max(0, total - used) : null;
+      const exp = parseExpiry(raw.expire);
 
-    const expireValue = '{{ .expire }}';
-    const expireTimestamp = parseInt(expireValue, 10) * 1000;
-    const expireDateElement = document.getElementById('expireDate');
+      $('accountTitle').textContent = emails[0] || sId || 'اطلاعات اشتراک';
+      if (sId) $('subIdText').textContent = sId; else $('subIdLine').hidden = true;
+      $('downloadValue').textContent = formatBytes(down);
+      $('uploadValue').textContent = formatBytes(up);
+      $('usedText').textContent = formatBytes(used);
+      $('remainingText').textContent = unlimited ? 'نامحدود' : formatBytes(remaining);
+      $('totalLabel').textContent = 'حجم کل: ' + (unlimited ? 'نامحدود' : formatBytes(total));
+      const pct = total > 0 && used !== null ? Math.min(100, (used / total) * 100) : (unlimited && used > 0 ? 100 : 0);
+      $('usageBar').style.width = pct + '%';
 
-    if (expireValue === '0') {
-      expireDateElement.textContent = 'برای همیشه';
-    } else {
-      const expireDate = new Date(expireTimestamp);
-      const gy = expireDate.getFullYear();
-      const gm = expireDate.getMonth() + 1;
-      const gd = expireDate.getDate();
-      const { jy, jm, jd } = jalaali.toJalaali(gy, gm, gd);
-      expireDateElement.textContent = `${jy}/${jm}/${jd}`;
+      const now = Date.now();
+      const isExpired = Boolean(exp.date && exp.date.getTime() <= now);
+      const isExhausted = total > 0 && used !== null && used >= total;
+      const statusEl = $('status');
+      if (isExpired) { statusEl.textContent = 'منقضی‌شده'; statusEl.className = 'text-lg font-semibold mt-2 text-red-400'; }
+      else if (isExhausted) { statusEl.textContent = 'حجم تمام‌شده'; statusEl.className = 'text-lg font-semibold mt-2 text-red-400'; }
+      else if (exp.kind === 'pending') { statusEl.textContent = 'در انتظار شروع'; statusEl.className = 'text-lg font-semibold mt-2 text-amber-300'; }
+      else if (exp.kind === 'unknown' || total === null || used === null) { statusEl.textContent = 'نامشخص'; statusEl.className = 'text-lg font-semibold mt-2 text-gray-300'; }
+      else if (unlimited && exp.kind === 'unlimited') { statusEl.textContent = 'نامحدود'; statusEl.className = 'text-lg font-semibold mt-2 text-indigo-300'; }
+      else { statusEl.textContent = 'فعال'; statusEl.className = 'text-lg font-semibold mt-2 text-emerald-400'; }
 
-      const now = new Date();
-      let diff = expireTimestamp - now.getTime();
-
-      let remainingTime = "";
-      if (diff > 0) {
-        const daysRemaining = Math.floor(diff / (1000 * 60 * 60 * 24));
-        if (daysRemaining > 0) {
-          remainingTime = daysRemaining + " روز";
-        } else {
-          const hoursRemaining = Math.floor(diff / (1000 * 60 * 60));
-          remainingTime = hoursRemaining + " ساعت";
+      if (exp.date) {
+        $('expireDate').textContent = formatDate(exp.date, 'persian');
+        $('expireGregorian').textContent = formatDate(exp.date, 'gregory');
+        const diff = exp.date.getTime() - now;
+        if (diff <= 0) $('remainingTime').textContent = 'منقضی‌شده';
+        else {
+          const days = Math.floor(diff / 86400000), hours = Math.floor((diff % 86400000) / 3600000);
+          $('remainingTime').textContent = days > 0 ? new Intl.NumberFormat('fa-IR').format(days) + ' روز مانده' : new Intl.NumberFormat('fa-IR').format(Math.max(1, hours)) + ' ساعت مانده';
         }
       } else {
-        remainingTime = "منقضی شده";
+        const lbl = exp.kind === 'unlimited' ? 'بدون انقضا' : exp.kind === 'pending' ? 'پس از اولین استفاده' : 'نامشخص';
+        $('expireDate').textContent = lbl;
+        $('remainingTime').textContent = '';
       }
 
-      const remainingTimeElement = document.getElementById('remainingTime');
-      if (remainingTimeElement) {
-        remainingTimeElement.textContent = remainingTime;
-      }
-    }
-
-    const statusElement = document.getElementById('status');
-    if (totalByte === 0) {
-      statusElement.textContent = 'نامحدود';
-    } else if (expireTimestamp >= Date.now() && usedBytes <= totalByte) {
-      statusElement.textContent = 'فعال';
-    } else {
-      statusElement.textContent = 'غیرفعال';
-    }
-
-    document.addEventListener('DOMContentLoaded', function () {
-      // Restore saved theme preference
-      const savedTheme = localStorage.getItem('blackeyes-theme');
-      const isLight = savedTheme === 'light';
-      if (isLight) {
-        document.body.classList.add('light');
-      }
-      const iconMoon = document.getElementById('icon-moon');
-      const iconSun = document.getElementById('icon-sun');
-      if (iconMoon && iconSun) {
-        iconMoon.classList.toggle('hidden', isLight);
-        iconSun.classList.toggle('hidden', !isLight);
+      if (!subUrl || total === null || used === null || exp.kind === 'unknown') {
+        $('dataWarning').textContent = !subUrl ? 'لینک اشتراک در دسترس نیست.' : 'بخشی از اطلاعات اشتراک در دسترس نیست.';
+        $('dataWarning').hidden = false;
       }
 
-      try {
-        const qr = new QRious({
-          element: document.getElementById('qrcode'),
-          value: '{{ .subUrl }}',
-          size: 200,
-          level: 'H',
-          background: '#ffffff',
-          foreground: '#000000',
-          padding: 16
-        });
-      } catch (error) {
-        console.error('Error generating QR code:', error);
-        const qrcodeElement = document.getElementById('qrcode');
-        if (qrcodeElement) {
-          qrcodeElement.insertAdjacentHTML('afterend', '<p class="text-red-500 mt-2">خطا در ایجاد کد QR</p>');
+      $('subUrlInput').value = subUrl;
+      $('subUrlInput').addEventListener('click', e => e.currentTarget.select());
+      $('copySubBtn').disabled = !subUrl;
+      $('copyJsonBtn').hidden = !jsonUrl;
+      $('copySubBtn').addEventListener('click', () => copyText(subUrl));
+      $('copyJsonBtn').addEventListener('click', () => copyText(jsonUrl));
+
+      function trimQrCanvas(canvas, pad = 6) {
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+        const w = canvas.width, h = canvas.height;
+        const { data } = ctx.getImageData(0, 0, w, h);
+        let minX = w, minY = h, maxX = -1, maxY = -1;
+        for (let y = 0; y < h; y++) {
+          const row = y * w * 4;
+          for (let x = 0; x < w; x++) {
+            const i = row + x * 4;
+            if (data[i] < 245 || data[i + 1] < 245 || data[i + 2] < 245) {
+              if (x < minX) minX = x;
+              if (x > maxX) maxX = x;
+              if (y < minY) minY = y;
+              if (y > maxY) maxY = y;
+            }
+          }
         }
+        if (maxX < minX || maxY < minY) return;
+        const cw = maxX - minX + 1, ch = maxY - minY + 1;
+        const tmp = document.createElement('canvas');
+        tmp.width = cw; tmp.height = ch;
+        tmp.getContext('2d').drawImage(canvas, minX, minY, cw, ch, 0, 0, cw, ch);
+        canvas.width = cw + pad * 2;
+        canvas.height = ch + pad * 2;
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(tmp, pad, pad);
       }
-    });
+
+      function drawQr(canvas, errEl, value, size) {
+        if (!value || typeof QRious === 'undefined') { canvas.hidden = true; errEl.hidden = false; return false; }
+        try {
+          new QRious({ element: canvas, value, size, level: 'M', padding: 0, background: '#ffffff', foreground: '#0f172a' });
+          trimQrCanvas(canvas, 6);
+          canvas.hidden = false; errEl.hidden = true; return true;
+        } catch (_) { canvas.hidden = true; errEl.hidden = false; return false; }
+      }
+      const mainQrOk = drawQr($('qrcode'), $('qrError'), subUrl, 180);
+      $('saveMainQrBtn').disabled = !mainQrOk;
+      $('saveMainQrBtn').addEventListener('click', () => saveCanvasPng($('qrcode'), 'blackeyes-qr.png'));
+
+      function openQrModal(title, value) {
+        modalTrigger = document.activeElement;
+        $('qrModalTitle').textContent = title;
+        $('qrModalValue').value = value;
+        const ok = drawQr($('qrModalCanvas'), $('qrModalError'), value, 240);
+        $('saveModalQr').disabled = !ok;
+        $('qrModal').showModal();
+      }
+      $('closeQrModal').addEventListener('click', () => $('qrModal').close());
+      $('qrModal').addEventListener('click', e => {
+        if (e.target !== e.currentTarget) return;
+        const r = e.currentTarget.getBoundingClientRect();
+        if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) e.currentTarget.close();
+      });
+      $('qrModal').addEventListener('close', () => { document.body.appendChild($('toast')); modalTrigger?.focus?.(); });
+      $('copyModalQr').addEventListener('click', () => copyText($('qrModalValue').value));
+      $('saveModalQr').addEventListener('click', () => saveCanvasPng($('qrModalCanvas'), 'blackeyes-config-qr.png'));
+
+      $('toggleConnectionsBtn').addEventListener('click', () => {
+        const hidden = $('dropdownContent').classList.toggle('hidden');
+        $('dropdownIcon').classList.toggle('rotate-180', !hidden);
+        $('toggleConnectionsBtn').setAttribute('aria-expanded', String(!hidden));
+      });
+
+      $('configCount').textContent = new Intl.NumberFormat('fa-IR').format(configValues.length);
+      $('emptyConfigs').hidden = configValues.length > 0;
+      $('copyAllBtn').disabled = $('downloadConfigsBtn').disabled = configValues.length === 0;
+      configValues.forEach((value, idx) => {
+        const name = configName(value, 'کانفیگ ' + new Intl.NumberFormat('fa-IR').format(idx + 1));
+        const li = document.createElement('li');
+        li.className = 'sub-card flex items-center justify-between gap-2 bg-gray-900/50 border border-gray-700/40 rounded-lg px-3 py-2';
+        const info = document.createElement('div');
+        info.className = 'min-w-0 flex-1';
+        const title = document.createElement('div');
+        title.className = 'text-xs font-bold truncate';
+        const titleBdi = document.createElement('bdi');
+        titleBdi.dir = 'auto';
+        titleBdi.textContent = name;
+        title.appendChild(titleBdi);
+        const proto = document.createElement('div');
+        proto.className = 'text-[10px] text-gray-400 font-mono';
+        proto.textContent = value.split(':')[0].toUpperCase();
+        info.append(title, proto);
+
+        const copyBtn = document.createElement('button');
+        copyBtn.type = 'button';
+        copyBtn.className = 'px-2.5 py-1 rounded bg-indigo-600 text-white text-xs';
+        copyBtn.textContent = 'کپی';
+        copyBtn.setAttribute('aria-label', 'کپی ' + name);
+        copyBtn.addEventListener('click', () => copyText(value));
+
+        const qrBtn = document.createElement('button');
+        qrBtn.type = 'button';
+        qrBtn.className = 'px-2.5 py-1 rounded bg-gray-700 text-white text-xs';
+        qrBtn.textContent = 'QR';
+        qrBtn.setAttribute('aria-label', 'کد QR برای ' + name);
+        qrBtn.addEventListener('click', () => openQrModal(name, value));
+
+        li.append(info, copyBtn, qrBtn);
+        $('configList').appendChild(li);
+      });
+      $('copyAllBtn').addEventListener('click', () => copyText(configValues.join('\n')));
+      $('downloadConfigsBtn').addEventListener('click', () => {
+        if (!configValues.length) return;
+        const u = URL.createObjectURL(new Blob([configValues.join('\n') + '\n'], { type: 'text/plain;charset=utf-8' }));
+        const a = document.createElement('a');
+        a.href = u; a.download = 'blackeyes-configs.txt'; document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(u), 10000);
+        toast('فایل کانفیگ آماده شد');
+      });
+
+      document.querySelectorAll('[data-app]').forEach(btn => {
+        btn.disabled = !subUrl;
+        btn.addEventListener('click', () => {
+          const link = appLink(btn.dataset.app, subUrl, sId || 'TX-UI');
+          if (!link) { toast('لینک اشتراک نامعتبر است'); return; }
+          window.location.href = link;
+        });
+      });
+
+      let hasTutorial = false;
+      [['ios', raw.iosVideo], ['android', raw.androidVideo], ['windows', raw.windowsVideo]].forEach(([key, src]) => {
+        const videoUrl = httpUrl(src);
+        if (!videoUrl) return;
+        hasTutorial = true;
+        $('tutorial-' + key).hidden = false;
+        const video = $('video-' + key);
+        video.src = videoUrl;
+        document.querySelector(`[data-tutorial="${key}"]`).addEventListener('click', e => {
+          const isHidden = $('tutorial-content-' + key).classList.toggle('hidden');
+          e.currentTarget.setAttribute('aria-expanded', String(!isHidden));
+        });
+      });
+      $('tutorialSection').hidden = !hasTutorial;
+    })();
   </script>
 </body>
 
