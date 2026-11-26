@@ -1621,11 +1621,15 @@
 					const info = document.createElement("div");
 					info.className = "config-info";
 					const title = document.createElement("strong");
-					title.dir = "auto";
-					title.textContent = name;
+					const titleBdi = document.createElement("bdi");
+					titleBdi.dir = "auto";
+					titleBdi.textContent = name;
+					title.appendChild(titleBdi);
 					const proto = document.createElement("small");
-					proto.dir = "ltr";
-					proto.textContent = value.split(":")[0].toUpperCase();
+					const protoBdi = document.createElement("bdi");
+					protoBdi.dir = "ltr";
+					protoBdi.textContent = value.split(":")[0].toUpperCase();
+					proto.appendChild(protoBdi);
 					info.append(title, proto);
 
 					const copyBtn = document.createElement("button");

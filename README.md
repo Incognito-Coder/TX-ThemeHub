@@ -90,3 +90,8 @@ If everything is done correctly, your custom template should now be displayed in
 
 ![liquildGlassy Persian dark mobile theme](./screenshots/liquildGlassy-fa-dark.png)
 </details>
+<details>
+<summary>Nova · English / dark</summary>
+
+![Nova dark theme](./screenshots/nova.png)
+</details>
