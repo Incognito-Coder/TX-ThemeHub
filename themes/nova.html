@@ -8,7 +8,9 @@
 	<title>Nova · Subscription</title>
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+	<link
+		href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap"
+		rel="stylesheet">
 	<style>
 		:root {
 			--bg: #090d18;
@@ -771,8 +773,11 @@
 			</div>
 			<div class="tools">
 				<button class="lang-btn" id="langToggle" type="button">فارسی</button>
-				<button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle theme" title="Toggle theme"><svg viewBox="0 0 24 24" fill="none">
-						<path d="M12 3v2m0 14v2M3 12h2m14 0h2M5.64 5.64l1.42 1.42m9.88 9.88 1.42 1.42m0-12.72-1.42 1.42m-9.88 9.88-1.42 1.42" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+				<button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle theme"
+					title="Toggle theme"><svg viewBox="0 0 24 24" fill="none">
+						<path
+							d="M12 3v2m0 14v2M3 12h2m14 0h2M5.64 5.64l1.42 1.42m9.88 9.88 1.42 1.42m0-12.72-1.42 1.42m-9.88 9.88-1.42 1.42"
+							stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
 						<circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7" />
 					</svg></button>
 			</div>
@@ -781,7 +786,8 @@
 		<section class="hero">
 			<div class="eyebrow"><span class="pulse"></span><span data-t="eyebrow">SUBSCRIPTION CENTER</span></div>
 			<h1 data-t="title">Your connection. Your control.</h1>
-			<p class="subtitle" data-t="subtitle">A clear view of your plan, traffic and connection details — all in one place.</p>
+			<p class="subtitle" data-t="subtitle">A clear view of your plan, traffic and connection details — all in one
+				place.</p>
 			<div class="hero-bottom">
 				<div class="idline"><span data-t="id">SUBSCRIPTION ID</span> · <strong>{{ .sId }}</strong></div>
 				<div class="status"><span class="pulse"></span><span data-t="status">Subscription ready</span></div>
@@ -790,8 +796,10 @@
 
 		<section class="grid">
 			<article class="card">
-				<div class="card-head"><span class="card-title" data-t="usage">Traffic overview</span><span class="card-icon"><svg viewBox="0 0 24 24" fill="none">
-							<path d="M4 17V7m0 10 4-4 3 2 6-7 3 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+				<div class="card-head"><span class="card-title" data-t="usage">Traffic overview</span><span
+						class="card-icon"><svg viewBox="0 0 24 24" fill="none">
+							<path d="M4 17V7m0 10 4-4 3 2 6-7 3 2" stroke="currentColor" stroke-width="1.8"
+								stroke-linecap="round" stroke-linejoin="round" />
 						</svg></span></div>
 				<div class="usage-layout">
 					<div class="ring-wrap">
@@ -812,11 +820,14 @@
 						<div class="of-total"><span data-t="of">of</span> {{ .total }}</div>
 						<div class="legend">
 							<div>
-								<div class="legend-row"><span class="legend-label"><i class="swatch"></i><span data-t="upload">Upload</span></span><strong>{{ .upload }}</strong></div>
+								<div class="legend-row"><span class="legend-label"><i class="swatch"></i><span
+											data-t="upload">Upload</span></span><strong>{{ .upload }}</strong></div>
 								<div class="mini-progress"><span id="upBar"></span></div>
 							</div>
 							<div>
-								<div class="legend-row"><span class="legend-label"><i class="swatch down"></i><span data-t="download">Download</span></span><strong>{{ .download }}</strong></div>
+								<div class="legend-row"><span class="legend-label"><i class="swatch down"></i><span
+											data-t="download">Download</span></span><strong>{{ .download }}</strong>
+								</div>
 								<div class="mini-progress down"><span id="downBar"></span></div>
 							</div>
 						</div>
@@ -825,9 +836,12 @@
 			</article>
 
 			<article class="card">
-				<div class="card-head"><span class="card-title" data-t="plan">Plan details</span><span class="card-icon"><svg viewBox="0 0 24 24" fill="none">
-							<path d="M12 3 19 6v5c0 4.5-3 7.8-7 10-4-2.2-7-5.5-7-10V6l7-3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
-							<path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+				<div class="card-head"><span class="card-title" data-t="plan">Plan details</span><span
+						class="card-icon"><svg viewBox="0 0 24 24" fill="none">
+							<path d="M12 3 19 6v5c0 4.5-3 7.8-7 10-4-2.2-7-5.5-7-10V6l7-3Z" stroke="currentColor"
+								stroke-width="1.8" stroke-linejoin="round" />
+							<path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+								stroke-linejoin="round" />
 						</svg></span></div>
 				<div class="metric">
 					<div>
@@ -853,9 +867,11 @@
 			</article>
 
 			<article class="card wide">
-				<div class="card-head"><span class="card-title" data-t="stats">Usage statistics</span><span class="card-icon"><svg viewBox="0 0 24 24" fill="none">
+				<div class="card-head"><span class="card-title" data-t="stats">Usage statistics</span><span
+						class="card-icon"><svg viewBox="0 0 24 24" fill="none">
 							<rect x="4" y="4" width="16" height="16" rx="3" stroke="currentColor" stroke-width="1.8" />
-							<path d="M8 15v-3m4 3V8m4 7v-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+							<path d="M8 15v-3m4 3V8m4 7v-5" stroke="currentColor" stroke-width="1.8"
+								stroke-linecap="round" />
 						</svg></span></div>
 				<div class="stats-grid">
 					<div class="stat">
@@ -877,17 +893,22 @@
 			</article>
 
 			<article class="card wide">
-				<div class="card-head"><span class="card-title" data-t="actions">Quick actions</span><span class="card-icon"><svg viewBox="0 0 24 24" fill="none">
-							<path d="M8 7H5a2 2 0 0 0-2 2v10h10v-3M16 3h5v5m-9 4 9-9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-							<path d="M13 3h-2a2 2 0 0 0-2 2v10h10a2 2 0 0 0 2-2v-2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+				<div class="card-head"><span class="card-title" data-t="actions">Quick actions</span><span
+						class="card-icon"><svg viewBox="0 0 24 24" fill="none">
+							<path d="M8 7H5a2 2 0 0 0-2 2v10h10v-3M16 3h5v5m-9 4 9-9" stroke="currentColor"
+								stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+							<path d="M13 3h-2a2 2 0 0 0-2 2v10h10a2 2 0 0 0 2-2v-2" stroke="currentColor"
+								stroke-width="1.8" stroke-linecap="round" />
 						</svg></span></div>
 				<div class="action-grid">
 					<button class="btn primary" id="copySub" type="button"><svg viewBox="0 0 24 24" fill="none">
 							<rect x="8" y="8" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.8" />
-							<path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3" stroke="currentColor" stroke-width="1.8" />
+							<path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3" stroke="currentColor"
+								stroke-width="1.8" />
 						</svg><span data-t="copySub">Copy subscription</span></button>
 					<button class="btn secondary" id="copyJson" type="button"><svg viewBox="0 0 24 24" fill="none">
-							<path d="M8 5H5v14h14v-3M10 4h10v10H10z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+							<path d="M8 5H5v14h14v-3M10 4h10v10H10z" stroke="currentColor" stroke-width="1.8"
+								stroke-linejoin="round" />
 						</svg><span data-t="copyJson">Copy JSON link</span></button>
 					<button class="btn secondary" id="shareSub" type="button"><svg viewBox="0 0 24 24" fill="none">
 							<circle cx="18" cy="5" r="3" stroke="currentColor" stroke-width="1.8" />
@@ -897,31 +918,40 @@
 						</svg><span data-t="share">Share link</span></button>
 				</div>
 				<div class="linkbox">
-					<div class="link-head"><label data-t="subUrl">Subscription URL</label><small data-t="tapCopy">Tap field to select</small></div><textarea id="subscriptionUrl" readonly spellcheck="false">{{ .subUrl }}</textarea>
+					<div class="link-head"><label data-t="subUrl">Subscription URL</label><small data-t="tapCopy">Tap
+							field to select</small></div><textarea id="subscriptionUrl" readonly
+						spellcheck="false">{{ .subUrl }}</textarea>
 				</div>
 			</article>
 
 			<article class="card">
-				<div class="card-head"><span class="card-title" data-t="qrTitle">Scan to subscribe</span><span class="card-icon"><svg viewBox="0 0 24 24" fill="none">
+				<div class="card-head"><span class="card-title" data-t="qrTitle">Scan to subscribe</span><span
+						class="card-icon"><svg viewBox="0 0 24 24" fill="none">
 							<rect x="3" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.8" />
 							<rect x="14" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.8" />
 							<rect x="3" y="14" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.8" />
 							<path d="M14 14h3v3h-3zm4 4h3v3h-3zm0-4h3" stroke="currentColor" stroke-width="1.8" />
 						</svg></span></div>
 				<div class="qr-row">
-					<div class="qr-frame" id="qrFrame"><span class="qr-placeholder" data-t="qrLoading">Preparing QR…</span></div>
+					<div class="qr-frame" id="qrFrame"><span class="qr-placeholder" data-t="qrLoading">Preparing
+							QR…</span></div>
 					<div class="qr-info"><strong data-t="qrHeadline">Ready for your app</strong>
-						<p data-t="qrText">Scan this code with a compatible client to add your subscription.</p><button class="btn secondary" id="downloadQr" type="button" data-t="downloadQr">Save QR image</button>
+						<p data-t="qrText">Scan this code with a compatible client to add your subscription.</p><button
+							class="btn secondary" id="downloadQr" type="button" data-t="downloadQr">Save QR
+							image</button>
 					</div>
 				</div>
 			</article>
 
 			<article class="card">
-				<div class="card-head"><span class="card-title" data-t="clients">Included accounts</span><span class="card-icon"><svg viewBox="0 0 24 24" fill="none">
+				<div class="card-head"><span class="card-title" data-t="clients">Included accounts</span><span
+						class="card-icon"><svg viewBox="0 0 24 24" fill="none">
 							<circle cx="9" cy="8" r="3.5" stroke="currentColor" stroke-width="1.8" />
-							<path d="M3 20c.5-3.4 2.5-5 6-5s5.5 1.6 6 5m2-12a3.5 3.5 0 0 1 0 6.8M18 15c2 .5 3 2.1 3.3 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+							<path d="M3 20c.5-3.4 2.5-5 6-5s5.5 1.6 6 5m2-12a3.5 3.5 0 0 1 0 6.8M18 15c2 .5 3 2.1 3.3 4"
+								stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
 						</svg></span></div>
-				<div class="client-list">{{ range .emails }}<span class="client">{{ . }}</span>{{ else }}<span class="empty" data-t="noClients">No account details available.</span>{{ end }}</div>
+				<div class="client-list">{{ range .emails }}<span class="client">{{ . }}</span>{{ else }}<span
+						class="empty" data-t="noClients">No account details available.</span>{{ end }}</div>
 			</article>
 		</section>
 		<footer class="footer">NOVA · <span data-t="footer">A better connection experience.</span></footer>
@@ -1034,24 +1064,46 @@
 			};
 			let lang = "en",
 				theme = "dark",
-				qrImage = null;
+				qrImage = null,
+				expiryDate = null;
 			try {
 				lang = localStorage.getItem("nova-lang") || (navigator.language.toLowerCase().startsWith("fa") ? "fa" : "en");
 				theme = localStorage.getItem("nova-theme") || "dark";
-			} catch (e) {}
+			} catch (e) { }
+			if (lang !== "fa") lang = "en";
+			if (theme !== "light") theme = "dark";
 
-			function t(k) { return dict[lang][k] || k; }
+			function t(k) { return (dict[lang] && dict[lang][k]) || dict.en[k] || k; }
+
+			const expiryRaw = Number("{{ .expire }}");
+			if (Number.isFinite(expiryRaw) && expiryRaw > 0) {
+				const parsedExpiry = new Date(expiryRaw < 1e12 ? expiryRaw * 1000 : expiryRaw);
+				if (!Number.isNaN(parsedExpiry.getTime())) expiryDate = parsedExpiry;
+			}
+
+			function renderExpiry() {
+				const expEl = $("expiryValue");
+				if (!expiryDate) {
+					expEl.textContent = t("unavailable");
+					expEl.style.color = "";
+					updateTimeLeft();
+					return;
+				}
+				expEl.textContent = new Intl.DateTimeFormat(lang === "fa" ? "fa-IR" : "en-GB", { year: "numeric", month: "short", day: "numeric" }).format(expiryDate);
+				expEl.style.color = expiryDate.getTime() < Date.now() ? "var(--red)" : "";
+				updateTimeLeft();
+			}
 
 			function applyLang() {
 				document.documentElement.lang = lang;
 				document.documentElement.dir = lang === "fa" ? "rtl" : "ltr";
 				document.querySelectorAll("[data-t]").forEach(el => el.textContent = t(el.dataset.t));
 				$("langToggle").textContent = lang === "fa" ? "English" : "فارسی";
-				try { localStorage.setItem("nova-lang", lang) } catch (e) {}
-				updateTimeLeft();
+				try { localStorage.setItem("nova-lang", lang) } catch (e) { }
+				renderExpiry();
 			}
 
-			function applyTheme() { document.documentElement.dataset.theme = theme; try { localStorage.setItem("nova-theme", theme) } catch (e) {} }
+			function applyTheme() { document.documentElement.dataset.theme = theme; try { localStorage.setItem("nova-theme", theme) } catch (e) { } }
 			$("langToggle").addEventListener("click", () => {
 				lang = lang === "en" ? "fa" : "en";
 				applyLang()
@@ -1077,27 +1129,20 @@
 			$("downBar").style.width = downPct + "%";
 			$("remainingValue").textContent = unlimited ? t("unlimited") : formatBytes(Math.max(0, total - used));
 			if (unlimited) $("remainingValue").style.color = "var(--green)";
-			const expiryRaw = Number("{{ .expire }}");
-			let expiryDate = null;
-			if (Number.isFinite(expiryRaw) && expiryRaw > 0) {
-				expiryDate = new Date(expiryRaw < 1e12 ? expiryRaw * 1000 : expiryRaw);
-				if (!Number.isNaN(expiryDate.getTime())) {
-					$("expiryValue").textContent = new Intl.DateTimeFormat(lang === "fa" ? "fa-IR" : "en-GB", { year: "numeric", month: "short", day: "numeric" }).format(expiryDate);
-					if (expiryDate.getTime() < Date.now()) $("expiryValue").style.color = "var(--red)";
-				} else $("expiryValue").textContent = t("unavailable");
-			} else $("expiryValue").textContent = t("unavailable");
 
 			function updateTimeLeft() {
-				if (!expiryDate) { $("timeLeftValue").textContent = t("unavailable"); return }
+				const timeEl = $("timeLeftValue");
+				if (!expiryDate) { timeEl.textContent = t("unavailable"); timeEl.style.color = ""; return }
 				const diff = expiryDate.getTime() - Date.now();
 				if (diff <= 0) {
-					$("timeLeftValue").textContent = t("expired");
-					$("timeLeftValue").style.color = "var(--red)";
+					timeEl.textContent = t("expired");
+					timeEl.style.color = "var(--red)";
 					return
 				}
+				timeEl.style.color = "";
 				const days = Math.floor(diff / 86400000),
 					hours = Math.floor(diff % 86400000 / 3600000);
-				$("timeLeftValue").textContent = days > 0 ? t("days").replace("{n}", days) : t("hours").replace("{n}", Math.max(1, hours));
+				timeEl.textContent = days > 0 ? t("days").replace("{n}", days) : t("hours").replace("{n}", Math.max(1, hours));
 			}
 
 			function formatBytes(n) {
@@ -1114,9 +1159,10 @@
 				window.__novaToast = setTimeout(() => $("toast").classList.remove("show"), 2300)
 			}
 			const subUrl = "{{ .subUrl }}",
-				jsonUrl = "{{ .jsonUrl }}";
+				jsonUrl = "{{ .jsonUrl }}",
+				hasTemplateValue = v => Boolean(v && !v.includes("{" + "{") && v !== "<no value>" && v !== "null");
 			async function copy(value) {
-				if (!value || value.includes("{{")) { toast(t("copyFailed")); return }
+				if (!hasTemplateValue(value)) { toast(t("copyFailed")); return }
 				try {
 					if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(value);
 					else {
@@ -1137,14 +1183,14 @@
 			$("copyJson").addEventListener("click", () => copy(jsonUrl));
 			$("subscriptionUrl").addEventListener("click", e => e.currentTarget.select());
 			$("shareSub").addEventListener("click", async () => {
-				if (navigator.share && subUrl && !subUrl.includes("{{")) { try { await navigator.share({ title: "Nova subscription", url: subUrl }) } catch (e) {} } else if (subUrl && !subUrl.includes("{{")) copy(subUrl);
+				if (navigator.share && hasTemplateValue(subUrl)) { try { await navigator.share({ title: "Nova subscription", url: subUrl }) } catch (e) { } } else if (hasTemplateValue(subUrl)) copy(subUrl);
 				else toast(t("shareUnavailable"))
 			});
 
 			function makeQr() {
 				const frame = $("qrFrame");
-				if (!subUrl || subUrl.includes("{{")) {
-					frame.innerHTML = '<span class="qr-placeholder"></span>';
+				if (!hasTemplateValue(subUrl)) {
+					frame.innerHTML = '<span class="qr-placeholder" data-t="qrUnavailable"></span>';
 					frame.firstChild.textContent = t("qrUnavailable");
 					return
 				}
