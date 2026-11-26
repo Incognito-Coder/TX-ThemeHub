@@ -49,6 +49,10 @@
 			box-sizing: border-box
 		}
 
+		[hidden] {
+			display: none !important
+		}
+
 		html {
 			scroll-behavior: smooth
 		}
@@ -504,7 +508,7 @@
 
 		.action-grid {
 			display: grid;
-			grid-template-columns: repeat(3, 1fr);
+			grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
 			gap: 9px
 		}
 
@@ -523,6 +527,16 @@
 			min-height: 44px
 		}
 
+		.btn:disabled,
+		.mini-btn:disabled,
+		.btn:disabled:hover,
+		.mini-btn:disabled:hover {
+			opacity: .48;
+			cursor: not-allowed;
+			transform: none;
+			filter: none
+		}
+
 		.btn svg {
 			width: 15px;
 			height: 15px;
@@ -539,6 +553,184 @@
 			background: var(--surface3);
 			border: 1px solid var(--line);
 			color: var(--text)
+		}
+
+		.config-summary {
+			list-style: none;
+			cursor: pointer;
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 10px
+		}
+
+		.config-summary::-webkit-details-marker {
+			display: none
+		}
+
+		.config-title-wrap {
+			display: flex;
+			align-items: center;
+			gap: 8px;
+			min-width: 0;
+			flex-wrap: wrap
+		}
+
+		.count {
+			font-size: 10px;
+			font-weight: 800;
+			color: var(--purple);
+			background: color-mix(in srgb, var(--purple) 12%, transparent);
+			border: 1px solid color-mix(in srgb, var(--purple) 25%, transparent);
+			padding: 2px 8px;
+			border-radius: 99px
+		}
+
+		.config-sub {
+			font-size: 10px;
+			color: var(--muted);
+			margin-top: 3px
+		}
+
+		.chevron {
+			transition: transform .2s
+		}
+
+		details[open] .chevron {
+			transform: rotate(180deg)
+		}
+
+		.config-list {
+			list-style: none;
+			padding: 0;
+			margin: 15px 0 0;
+			display: grid;
+			gap: 8px;
+			max-height: 320px;
+			overflow-y: auto
+		}
+
+		.config-row {
+			display: flex;
+			align-items: center;
+			gap: 8px;
+			padding: 10px 12px;
+			background: var(--surface3);
+			border: 1px solid var(--line);
+			border-radius: 13px
+		}
+
+		.config-info {
+			flex: 1;
+			min-width: 0
+		}
+
+		.config-info strong {
+			display: block;
+			font-size: 12px;
+			color: var(--text);
+			overflow-wrap: anywhere
+		}
+
+		.config-info small {
+			display: block;
+			font-size: 9px;
+			color: var(--muted);
+			letter-spacing: .08em;
+			margin-top: 2px
+		}
+
+		.mini-btn {
+			width: 36px;
+			height: 36px;
+			flex: 0 0 36px;
+			border: 1px solid var(--line);
+			background: var(--surface);
+			color: var(--text);
+			border-radius: 10px;
+			display: grid;
+			place-items: center;
+			cursor: pointer;
+			transition: .2s
+		}
+
+		.mini-btn:hover {
+			transform: translateY(-1px);
+			filter: brightness(1.08)
+		}
+
+		.mini-btn svg {
+			width: 15px;
+			height: 15px
+		}
+
+		.config-actions {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 9px;
+			margin-top: 14px
+		}
+
+		.config-actions .btn {
+			flex: 1 1 150px
+		}
+
+		dialog {
+			width: min(420px, calc(100% - 28px));
+			padding: 20px;
+			border: 1px solid var(--line);
+			border-radius: var(--radius);
+			background: var(--surface);
+			color: var(--text);
+			box-shadow: var(--shadow);
+			max-height: calc(100dvh - 36px);
+			overflow-y: auto
+		}
+
+		dialog::backdrop {
+			background: rgba(5, 8, 16, .65);
+			backdrop-filter: blur(8px);
+			-webkit-backdrop-filter: blur(8px)
+		}
+
+		.dialog-head {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 10px;
+			margin-bottom: 12px
+		}
+
+		.dialog-head strong {
+			font-size: 14px;
+			overflow-wrap: anywhere
+		}
+
+		.qr-dialog-frame {
+			width: 196px;
+			height: 196px;
+			margin: 14px auto;
+			background: white;
+			border-radius: 14px;
+			padding: 10px;
+			display: grid;
+			place-items: center
+		}
+
+		.qr-dialog-frame img {
+			width: 100%;
+			height: 100%;
+			object-fit: contain
+		}
+
+		.dialog-actions {
+			display: flex;
+			gap: 9px;
+			margin-top: 12px
+		}
+
+		.dialog-actions .btn {
+			flex: 1
 		}
 
 		.client-list {
@@ -646,6 +838,63 @@
 			margin: 0 0 10px
 		}
 
+		.import-apps {
+			margin-top: 18px;
+			padding-top: 16px;
+			border-top: 1px solid var(--line)
+		}
+
+		.import-head {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 8px;
+			flex-wrap: wrap;
+			margin-bottom: 11px
+		}
+
+		.import-title {
+			font-size: 11px;
+			font-weight: 800;
+			color: var(--muted2)
+		}
+
+		.import-head small {
+			font-size: 9px;
+			color: var(--muted)
+		}
+
+		.import-grid {
+			display: grid;
+			grid-template-columns: repeat(4, 1fr);
+			gap: 9px
+		}
+
+		.app-btn {
+			justify-content: space-between;
+			text-align: start;
+			padding: 11px 13px
+		}
+
+		.app-btn-text {
+			display: flex;
+			flex-direction: column;
+			min-width: 0;
+			gap: 2px
+		}
+
+		.app-btn-text strong {
+			font-size: 11px;
+			font-weight: 800;
+			line-height: 1.2
+		}
+
+		.app-btn-text small {
+			font-size: 9px;
+			font-weight: 600;
+			color: var(--muted)
+		}
+
 		.footer {
 			text-align: center;
 			color: var(--muted);
@@ -713,6 +962,10 @@
 			.ring-center strong {
 				font-size: 22px
 			}
+
+			.import-grid {
+				grid-template-columns: repeat(2, 1fr)
+			}
 		}
 
 		@media(max-width:420px) {
@@ -762,6 +1015,12 @@
 </head>
 
 <body>
+	<!-- Keep all untrusted Go template values in escaped HTML text/attributes, never executable JavaScript. -->
+	<div id="subscription-data" hidden data-id="{{ .sId }}" data-url="{{ .subUrl }}" data-json="{{ .jsonUrl }}"
+		data-total="{{ .totalByte }}" data-upload="{{ .uploadByte }}" data-download="{{ .downloadByte }}"
+		data-expire="{{ .expire }}">
+		<ul id="source-configs">{{ range .result }}<li>{{ . }}</li>{{ end }}</ul>
+	</div>
 	<main class="shell">
 		<header class="topbar">
 			<div class="brand">
@@ -789,7 +1048,7 @@
 			<p class="subtitle" data-t="subtitle">A clear view of your plan, traffic and connection details — all in one
 				place.</p>
 			<div class="hero-bottom">
-				<div class="idline"><span data-t="id">SUBSCRIPTION ID</span> · <strong>{{ .sId }}</strong></div>
+				<div class="idline"><span data-t="id">SUBSCRIPTION ID</span> · <strong id="subId">{{ .sId }}</strong></div>
 				<div class="status"><span class="pulse"></span><span data-t="status">Subscription ready</span></div>
 			</div>
 		</section>
@@ -816,17 +1075,17 @@
 						<div class="ring-center"><strong id="usagePct">—</strong><span data-t="used">used</span></div>
 					</div>
 					<div class="usage-copy">
-						<div class="used-number" id="usedTotal">{{ .upload }} + {{ .download }}</div>
-						<div class="of-total"><span data-t="of">of</span> {{ .total }}</div>
+						<div class="used-number" id="usedTotal">—</div>
+						<div class="of-total" id="ofTotal">—</div>
 						<div class="legend">
 							<div>
 								<div class="legend-row"><span class="legend-label"><i class="swatch"></i><span
-											data-t="upload">Upload</span></span><strong>{{ .upload }}</strong></div>
+											data-t="upload">Upload</span></span><strong id="uploadLegend">{{ .upload }}</strong></div>
 								<div class="mini-progress"><span id="upBar"></span></div>
 							</div>
 							<div>
 								<div class="legend-row"><span class="legend-label"><i class="swatch down"></i><span
-											data-t="download">Download</span></span><strong>{{ .download }}</strong>
+											data-t="download">Download</span></span><strong id="downloadLegend">{{ .download }}</strong>
 								</div>
 								<div class="mini-progress down"><span id="downBar"></span></div>
 							</div>
@@ -855,7 +1114,7 @@
 						<div class="metric-label" data-t="expiry">Expiration date</div>
 						<div class="metric-note" data-t="expiryHint">Your plan end date</div>
 					</div>
-					<div class="metric-value" id="expiryValue">{{ .expire }}</div>
+					<div class="metric-value" id="expiryValue">—</div>
 				</div>
 				<div class="metric">
 					<div>
@@ -876,17 +1135,17 @@
 				<div class="stats-grid">
 					<div class="stat">
 						<div class="stat-label" data-t="totalTraffic">Total allowance</div>
-						<div class="stat-value">{{ .total }}</div>
+						<div class="stat-value" id="statTotal">{{ .total }}</div>
 						<div class="stat-sub" data-t="planQuota">Subscription quota</div>
 					</div>
 					<div class="stat">
 						<div class="stat-label" data-t="uploaded">Uploaded</div>
-						<div class="stat-value">{{ .upload }}</div>
+						<div class="stat-value" id="statUpload">{{ .upload }}</div>
 						<div class="stat-sub" data-t="sentData">Data sent</div>
 					</div>
 					<div class="stat">
 						<div class="stat-label" data-t="downloaded">Downloaded</div>
-						<div class="stat-value">{{ .download }}</div>
+						<div class="stat-value" id="statDownload">{{ .download }}</div>
 						<div class="stat-sub" data-t="receivedData">Data received</div>
 					</div>
 				</div>
@@ -918,13 +1177,44 @@
 						</svg><span data-t="share">Share link</span></button>
 				</div>
 				<div class="linkbox">
-					<div class="link-head"><label data-t="subUrl">Subscription URL</label><small data-t="tapCopy">Tap
-							field to select</small></div><textarea id="subscriptionUrl" readonly
-						spellcheck="false">{{ .subUrl }}</textarea>
+					<div class="link-head"><label for="subscriptionUrl" data-t="subUrl">Subscription URL</label><small data-t="tapCopy">Tap
+							field to select</small></div><textarea id="subscriptionUrl" dir="ltr" readonly
+						spellcheck="false"></textarea>
 				</div>
 			</article>
 
-			<article class="card">
+			<article class="card wide" id="configsCard">
+				<details id="configsDetails">
+					<summary class="config-summary">
+						<div>
+							<div class="config-title-wrap">
+								<span class="card-title" data-t="configs">Configurations</span>
+								<span class="count" id="configCount">0</span>
+							</div>
+							<div class="config-sub" data-t="configsSub">Direct connection links</div>
+						</div>
+						<span class="card-icon chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none">
+								<path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+									stroke-linejoin="round" />
+							</svg></span>
+					</summary>
+					<ul class="config-list" id="configList"></ul>
+					<p class="empty" id="emptyConfigs" hidden data-t="noConfigs">No individual configurations are available.</p>
+					<div class="config-actions">
+						<button class="btn secondary" id="copyConfigs" type="button"><svg viewBox="0 0 24 24" fill="none">
+								<rect x="8" y="8" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.8" />
+								<path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3" stroke="currentColor"
+									stroke-width="1.8" />
+							</svg><span data-t="copyAll">Copy all</span></button>
+						<button class="btn secondary" id="downloadConfigs" type="button"><svg viewBox="0 0 24 24" fill="none">
+								<path d="M12 4v11m0 0-4-4m4 4 4-4M5 19h14" stroke="currentColor" stroke-width="1.8"
+									stroke-linecap="round" stroke-linejoin="round" />
+							</svg><span data-t="downloadConfigs">Download .txt</span></button>
+					</div>
+				</details>
+			</article>
+
+			<article class="card wide">
 				<div class="card-head"><span class="card-title" data-t="qrTitle">Scan to subscribe</span><span
 						class="card-icon"><svg viewBox="0 0 24 24" fill="none">
 							<rect x="3" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.8" />
@@ -941,21 +1231,48 @@
 							image</button>
 					</div>
 				</div>
-			</article>
-
-			<article class="card">
-				<div class="card-head"><span class="card-title" data-t="clients">Included accounts</span><span
-						class="card-icon"><svg viewBox="0 0 24 24" fill="none">
-							<circle cx="9" cy="8" r="3.5" stroke="currentColor" stroke-width="1.8" />
-							<path d="M3 20c.5-3.4 2.5-5 6-5s5.5 1.6 6 5m2-12a3.5 3.5 0 0 1 0 6.8M18 15c2 .5 3 2.1 3.3 4"
-								stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
-						</svg></span></div>
-				<div class="client-list">{{ range .emails }}<span class="client">{{ . }}</span>{{ else }}<span
-						class="empty" data-t="noClients">No account details available.</span>{{ end }}</div>
+				<div class="import-apps">
+					<div class="import-head">
+						<span class="import-title" data-t="importTitle">Import to app</span>
+						<small data-t="importHint">Open directly in a compatible client</small>
+					</div>
+					<div class="import-grid">
+						<button class="btn secondary app-btn" data-app="v2rayng" type="button">
+							<span class="app-btn-text"><strong dir="ltr">v2rayNG</strong><small data-t="android">Android</small></span>
+							<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7m0 0H9m8 0v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+						</button>
+						<button class="btn secondary app-btn" data-app="v2box" type="button">
+							<span class="app-btn-text"><strong dir="ltr">V2Box</strong><small data-t="iosAndroid">iOS · Android</small></span>
+							<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7m0 0H9m8 0v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+						</button>
+						<button class="btn secondary app-btn" data-app="streisand" type="button">
+							<span class="app-btn-text"><strong dir="ltr">Streisand</strong><small data-t="ios">iOS</small></span>
+							<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7m0 0H9m8 0v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+						</button>
+						<button class="btn secondary app-btn" data-app="happ" type="button">
+							<span class="app-btn-text"><strong dir="ltr">Happ</strong><small data-t="allPlatforms">iOS · Android · Desktop</small></span>
+							<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7m0 0H9m8 0v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+						</button>
+					</div>
+				</div>
 			</article>
 		</section>
 		<footer class="footer">NOVA · <span data-t="footer">A better connection experience.</span></footer>
 	</main>
+	<dialog id="qrDialog" aria-labelledby="qrDialogTitle">
+		<div class="dialog-head">
+			<strong id="qrDialogTitle"></strong>
+			<button class="mini-btn" id="closeQrDialog" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none">
+					<path d="M6 6 18 18M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+				</svg></button>
+		</div>
+		<div class="qr-dialog-frame" id="modalQrFrame"><span class="qr-placeholder" data-t="qrLoading">Preparing QR…</span></div>
+		<textarea id="qrDialogValue" dir="ltr" readonly spellcheck="false"></textarea>
+		<div class="dialog-actions">
+			<button class="btn primary" id="copyModalQr" type="button" data-t="copy">Copy</button>
+			<button class="btn secondary" id="saveModalQr" type="button" data-t="downloadQr">Save QR image</button>
+		</div>
+	</dialog>
 	<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 	<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
@@ -972,6 +1289,7 @@
 					usage: "Traffic overview",
 					used: "used",
 					of: "of",
+					unlimitedQuota: "Unlimited allowance",
 					upload: "Upload",
 					download: "Download",
 					plan: "Plan details",
@@ -994,17 +1312,36 @@
 					share: "Share link",
 					subUrl: "Subscription URL",
 					tapCopy: "Tap field to select",
+					configs: "Configurations",
+					configsSub: "Direct connection links",
+					noConfigs: "No individual configurations are available.",
+					copyAll: "Copy all",
+					downloadConfigs: "Download .txt",
+					config: "Configuration {n}",
+					copyConfig: "Copy {name}",
+					qrConfig: "QR code for {name}",
+					copy: "Copy",
+					close: "Close",
+					downloadedFile: "Download prepared",
 					qrTitle: "Scan to subscribe",
 					qrLoading: "Preparing QR…",
 					qrHeadline: "Ready for your app",
 					qrText: "Scan this code with a compatible client to add your subscription.",
 					downloadQr: "Save QR image",
-					clients: "Included accounts",
-					noClients: "No account details available.",
+					importTitle: "Import to app",
+					importHint: "Open directly in a compatible client",
+					android: "Android",
+					iosAndroid: "iOS · Android",
+					ios: "iOS",
+					allPlatforms: "iOS · Android · Desktop",
+					importApp: "Import to {app}",
+					opening: "Opening {app}…",
 					footer: "A better connection experience.",
 					copied: "Copied to clipboard",
 					copyFailed: "Could not copy automatically",
 					unlimited: "Unlimited",
+					noExpiry: "No expiry",
+					pending: "On first use",
 					expired: "Expired",
 					days: "{n} days left",
 					hours: "{n} hours left",
@@ -1021,6 +1358,7 @@
 					usage: "نمای کلی ترافیک",
 					used: "مصرف‌شده",
 					of: "از",
+					unlimitedQuota: "حجم نامحدود",
 					upload: "آپلود",
 					download: "دانلود",
 					plan: "جزئیات اشتراک",
@@ -1043,17 +1381,36 @@
 					share: "اشتراک‌گذاری لینک",
 					subUrl: "آدرس اشتراک",
 					tapCopy: "برای انتخاب لمس کنید",
+					configs: "کانفیگ‌ها",
+					configsSub: "لینک‌های مستقیم اتصال",
+					noConfigs: "کانفیگ جداگانه‌ای در دسترس نیست.",
+					copyAll: "کپی همه",
+					downloadConfigs: "دانلود فایل txt",
+					config: "کانفیگ {n}",
+					copyConfig: "کپی {name}",
+					qrConfig: "کد QR برای {name}",
+					copy: "کپی",
+					close: "بستن",
+					downloadedFile: "فایل برای دانلود آماده شد",
 					qrTitle: "اسکن برای اتصال",
 					qrLoading: "در حال ساخت QR…",
 					qrHeadline: "آماده برای اپلیکیشن شما",
 					qrText: "برای افزودن اشتراک، این کد را با یک کلاینت سازگار اسکن کنید.",
 					downloadQr: "ذخیره تصویر QR",
-					clients: "حساب‌های متصل",
-					noClients: "اطلاعات حسابی موجود نیست.",
+					importTitle: "افزودن به برنامه",
+					importHint: "باز کردن مستقیم در کلاینت سازگار",
+					android: "اندروید",
+					iosAndroid: "آی‌اواس · اندروید",
+					ios: "آی‌اواس",
+					allPlatforms: "آی‌اواس · اندروید · دسکتاپ",
+					importApp: "افزودن به {app}",
+					opening: "در حال باز کردن {app}…",
 					footer: "تجربه‌ای بهتر برای اتصال.",
 					copied: "با موفقیت کپی شد",
 					copyFailed: "کپی خودکار انجام نشد",
 					unlimited: "نامحدود",
+					noExpiry: "بدون انقضا",
+					pending: "پس از اولین استفاده",
 					expired: "منقضی‌شده",
 					days: "{n} روز باقی‌مانده",
 					hours: "{n} ساعت باقی‌مانده",
@@ -1065,7 +1422,8 @@
 			let lang = "en",
 				theme = "dark",
 				qrImage = null,
-				expiryDate = null;
+				modalQrImage = null,
+				modalTrigger = null;
 			try {
 				lang = localStorage.getItem("nova-lang") || (navigator.language.toLowerCase().startsWith("fa") ? "fa" : "en");
 				theme = localStorage.getItem("nova-theme") || "dark";
@@ -1073,25 +1431,225 @@
 			if (lang !== "fa") lang = "en";
 			if (theme !== "light") theme = "dark";
 
-			function t(k) { return (dict[lang] && dict[lang][k]) || dict.en[k] || k; }
+			function t(k, vars) {
+				let text = (dict[lang] && dict[lang][k]) || dict.en[k] || k;
+				if (vars) text = text.replace(/\{(\w+)\}/g, (_, key) => vars[key] ?? "");
+				return text;
+			}
+			const raw = $("subscription-data").dataset;
+			const hasTemplateValue = v => Boolean(v && !v.includes("{" + "{") && v !== "<no value>" && v !== "null");
+			function parseNumber(v) {
+				if (!hasTemplateValue(v) || String(v).trim() === "") return null;
+				const n = Number(v);
+				return Number.isFinite(n) ? n : null;
+			}
+			function parseBytes(v) {
+				const n = parseNumber(v);
+				return n !== null && n >= 0 ? n : null;
+			}
+			function httpUrl(v) {
+				if (!hasTemplateValue(v)) return "";
+				try {
+					const u = new URL(String(v).trim());
+					return ["https:", "http:"].includes(u.protocol) && !u.username && !u.password ? u.href : "";
+				} catch (e) { return "" }
+			}
+			const appNames = { v2rayng: "v2rayNG", v2box: "V2Box", streisand: "Streisand", happ: "Happ" };
+			function appLink(app, rawUrl, name) {
+				const url = httpUrl(rawUrl);
+				if (!url) return "";
+				const label = name || "Nova";
+				const builders = {
+					v2rayng: () => "v2rayng://install-sub?url=" + encodeURIComponent(url) + "#" + encodeURIComponent(label),
+					v2box: () => "v2box://install-sub?url=" + encodeURIComponent(url) + "&name=" + encodeURIComponent(label),
+					streisand: () => "streisand://import/" + url,
+					happ: () => "happ://add/" + url
+				};
+				return builders[app] ? builders[app]() : "";
+			}
+			function parseConfigs(values) {
+				return [...new Set(values.map(v => v.trim()).filter(v => /^(vless|vmess|trojan|ss|ssr|hysteria2?|hy2|tuic|wireguard|socks5?):\/\//i.test(v)))];
+			}
+			function configName(value, fallback) {
+				try {
+					const hash = value.indexOf("#");
+					if (hash !== -1) return decodeURIComponent(value.slice(hash + 1)).trim() || fallback;
+					if (value.toLowerCase().startsWith("vmess://")) {
+						const encoded = value.slice(8).replace(/-/g, "+").replace(/_/g, "/");
+						const pad = encoded.length % 4;
+						const b64 = pad ? encoded + "=".repeat(4 - pad) : encoded;
+						const decoded = new TextDecoder().decode(Uint8Array.from(atob(b64), c => c.charCodeAt(0)));
+						const name = JSON.parse(decoded).ps;
+						if (typeof name === "string" && name.trim()) return name.trim();
+					}
+				} catch (e) { }
+				return fallback;
+			}
+			function parseExpiry(v) {
+				const n = parseNumber(v);
+				if (n === null) return { kind: "unknown", date: null };
+				if (n === 0) return { kind: "unlimited", date: null };
+				if (n < 0) return { kind: "pending", date: null };
+				const date = new Date(n < 1e12 ? n * 1000 : n);
+				return Number.isNaN(date.getTime()) ? { kind: "unknown", date: null } : { kind: "dated", date };
+			}
 
-			const expiryRaw = Number("{{ .expire }}");
-			if (Number.isFinite(expiryRaw) && expiryRaw > 0) {
-				const parsedExpiry = new Date(expiryRaw < 1e12 ? expiryRaw * 1000 : expiryRaw);
-				if (!Number.isNaN(parsedExpiry.getTime())) expiryDate = parsedExpiry;
+			const accountId = hasTemplateValue(raw.id) ? raw.id.trim() : "",
+				subUrl = httpUrl(raw.url),
+				jsonUrl = httpUrl(raw.json),
+				total = parseBytes(raw.total),
+				up = parseBytes(raw.upload),
+				down = parseBytes(raw.download),
+				used = up !== null && down !== null ? up + down : null,
+				unlimited = total === 0,
+				hasQuota = total !== null && total > 0,
+				pct = hasQuota && used !== null ? Math.min(100, used / total * 100) : null,
+				remaining = hasQuota && used !== null ? Math.max(0, total - used) : null,
+				expiration = parseExpiry(raw.expire),
+				configValues = parseConfigs(Array.from($("source-configs").children, n => n.textContent));
+
+			$("subId").textContent = accountId || "—";
+			$("subscriptionUrl").value = subUrl;
+			$("subscriptionUrl").placeholder = t("unavailable");
+			$("copySub").disabled = $("shareSub").disabled = $("downloadQr").disabled = !subUrl;
+			$("copyJson").hidden = !jsonUrl;
+			document.querySelectorAll("[data-app]").forEach(btn => { btn.disabled = !subUrl; });
+
+			const fmtNum = (n, maxFrac = 2) => new Intl.NumberFormat(lang === "fa" ? "fa-IR" : "en-US", { maximumFractionDigits: maxFrac }).format(n);
+			function formatBytes(n) {
+				if (n === null || !Number.isFinite(n) || n < 0) return "—";
+				if (n === 0) return fmtNum(0, 0) + " B";
+				const u = ["B", "KB", "MB", "GB", "TB", "PB"],
+					i = Math.min(Math.floor(Math.log(n) / Math.log(1024)), u.length - 1);
+				return fmtNum(n / Math.pow(1024, i), i === 0 ? 0 : 2) + " " + u[i];
+			}
+			function setLtrText(el, val) {
+				const bdi = document.createElement("bdi");
+				bdi.dir = "ltr";
+				bdi.textContent = val;
+				el.replaceChildren(bdi);
+			}
+
+			function renderUsage() {
+				if (used !== null) setLtrText($("usedTotal"), formatBytes(used));
+				else $("usedTotal").textContent = "—";
+				if (unlimited) {
+					$("ofTotal").textContent = t("unlimitedQuota");
+				} else if (hasQuota) {
+					const bdi = document.createElement("bdi");
+					bdi.dir = "ltr";
+					bdi.textContent = formatBytes(total);
+					$("ofTotal").replaceChildren(document.createTextNode(t("of") + " "), bdi);
+				} else {
+					$("ofTotal").textContent = t("unavailable");
+				}
+				$("usagePct").textContent = pct !== null ? fmtNum(pct, 1) + "%" : (unlimited && used !== null ? "∞" : "—");
+				$("ringProgress").style.strokeDashoffset = pct !== null ? (326.7 - (326.7 * pct / 100)) : (unlimited && used > 0 ? 0 : 326.7);
+				$("upBar").style.width = (used > 0 ? up / used * 100 : 0) + "%";
+				$("downBar").style.width = (used > 0 ? down / used * 100 : 0) + "%";
+				if (up !== null) { setLtrText($("uploadLegend"), formatBytes(up)); setLtrText($("statUpload"), formatBytes(up)); }
+				else { $("uploadLegend").textContent = "—"; $("statUpload").textContent = "—"; }
+				if (down !== null) { setLtrText($("downloadLegend"), formatBytes(down)); setLtrText($("statDownload"), formatBytes(down)); }
+				else { $("downloadLegend").textContent = "—"; $("statDownload").textContent = "—"; }
+				if (unlimited) $("statTotal").textContent = t("unlimited");
+				else if (hasQuota) setLtrText($("statTotal"), formatBytes(total));
+				else $("statTotal").textContent = "—";
+
+				const remEl = $("remainingValue");
+				if (unlimited) {
+					remEl.textContent = t("unlimited");
+					remEl.style.color = "var(--green)";
+				} else if (remaining !== null) {
+					setLtrText(remEl, formatBytes(remaining));
+					remEl.style.color = remaining === 0 ? "var(--red)" : "";
+				} else {
+					remEl.textContent = t("unavailable");
+					remEl.style.color = "";
+				}
+			}
+
+			function updateTimeLeft() {
+				const timeEl = $("timeLeftValue");
+				if (!expiration.date) {
+					timeEl.textContent = t(expiration.kind === "unlimited" ? "noExpiry" : expiration.kind === "pending" ? "pending" : "unavailable");
+					timeEl.style.color = "";
+					return;
+				}
+				const diff = expiration.date.getTime() - Date.now();
+				if (diff <= 0) {
+					timeEl.textContent = t("expired");
+					timeEl.style.color = "var(--red)";
+					return;
+				}
+				timeEl.style.color = "";
+				const days = Math.floor(diff / 86400000),
+					hours = Math.floor(diff % 86400000 / 3600000);
+				timeEl.textContent = days > 0 ? t("days", { n: fmtNum(days, 0) }) : t("hours", { n: fmtNum(Math.max(1, hours), 0) });
 			}
 
 			function renderExpiry() {
 				const expEl = $("expiryValue");
-				if (!expiryDate) {
-					expEl.textContent = t("unavailable");
+				if (!expiration.date) {
+					expEl.textContent = t(expiration.kind === "unlimited" ? "noExpiry" : expiration.kind === "pending" ? "pending" : "unavailable");
 					expEl.style.color = "";
 					updateTimeLeft();
 					return;
 				}
-				expEl.textContent = new Intl.DateTimeFormat(lang === "fa" ? "fa-IR" : "en-GB", { year: "numeric", month: "short", day: "numeric" }).format(expiryDate);
-				expEl.style.color = expiryDate.getTime() < Date.now() ? "var(--red)" : "";
+				expEl.textContent = new Intl.DateTimeFormat(lang === "fa" ? "fa-IR" : "en-GB", { year: "numeric", month: "short", day: "numeric" }).format(expiration.date);
+				expEl.style.color = expiration.date.getTime() < Date.now() ? "var(--red)" : "";
 				updateTimeLeft();
+			}
+
+			function svgIcon(paths) {
+				const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+				svg.setAttribute("viewBox", "0 0 24 24");
+				svg.setAttribute("fill", "none");
+				svg.setAttribute("aria-hidden", "true");
+				svg.innerHTML = paths;
+				return svg;
+			}
+			const copySvg = '<rect x="8" y="8" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3" stroke="currentColor" stroke-width="1.8"/>';
+			const qrSvg = '<rect x="3" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.8"/><rect x="14" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.8"/><rect x="3" y="14" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.8"/><path d="M14 14h3v3h-3zm4 4h3v3h-3zm0-4h3" stroke="currentColor" stroke-width="1.8"/>';
+
+			function renderConfigs() {
+				const list = $("configList");
+				list.replaceChildren();
+				configValues.forEach((value, idx) => {
+					const name = configName(value, t("config", { n: fmtNum(idx + 1, 0) }));
+					const row = document.createElement("li");
+					row.className = "config-row";
+					const info = document.createElement("div");
+					info.className = "config-info";
+					const title = document.createElement("strong");
+					title.dir = "auto";
+					title.textContent = name;
+					const proto = document.createElement("small");
+					proto.dir = "ltr";
+					proto.textContent = value.split(":")[0].toUpperCase();
+					info.append(title, proto);
+
+					const copyBtn = document.createElement("button");
+					copyBtn.type = "button";
+					copyBtn.className = "mini-btn";
+					copyBtn.title = t("copy");
+					copyBtn.setAttribute("aria-label", t("copyConfig", { name }));
+					copyBtn.appendChild(svgIcon(copySvg));
+					copyBtn.addEventListener("click", () => copy(value));
+
+					const qrBtn = document.createElement("button");
+					qrBtn.type = "button";
+					qrBtn.className = "mini-btn";
+					qrBtn.title = t("qrTitle");
+					qrBtn.setAttribute("aria-label", t("qrConfig", { name }));
+					qrBtn.appendChild(svgIcon(qrSvg));
+					qrBtn.addEventListener("click", () => openQrDialog(name, value));
+
+					row.append(info, copyBtn, qrBtn);
+					list.appendChild(row);
+				});
+				$("configCount").textContent = fmtNum(configValues.length, 0);
+				$("emptyConfigs").hidden = configValues.length > 0;
+				$("copyConfigs").disabled = $("downloadConfigs").disabled = configValues.length === 0;
 			}
 
 			function applyLang() {
@@ -1099,8 +1657,13 @@
 				document.documentElement.dir = lang === "fa" ? "rtl" : "ltr";
 				document.querySelectorAll("[data-t]").forEach(el => el.textContent = t(el.dataset.t));
 				$("langToggle").textContent = lang === "fa" ? "English" : "فارسی";
+				$("closeQrDialog").setAttribute("aria-label", t("close"));
+				$("subscriptionUrl").placeholder = t("unavailable");
+				document.querySelectorAll("[data-app]").forEach(btn => btn.setAttribute("aria-label", t("importApp", { app: appNames[btn.dataset.app] || btn.dataset.app })));
 				try { localStorage.setItem("nova-lang", lang) } catch (e) { }
+				renderUsage();
 				renderExpiry();
+				renderConfigs();
 			}
 
 			function applyTheme() { document.documentElement.dataset.theme = theme; try { localStorage.setItem("nova-theme", theme) } catch (e) { } }
@@ -1115,52 +1678,14 @@
 			applyLang();
 			applyTheme();
 
-			const total = Number("{{ .totalByte }}") || 0,
-				up = Number("{{ .uploadByte }}") || 0,
-				down = Number("{{ .downloadByte }}") || 0;
-			const used = up + down,
-				unlimited = total <= 0,
-				pct = unlimited ? 0 : Math.min(100, used / total * 100);
-			$("usagePct").textContent = unlimited ? "∞" : pct.toFixed(1) + "%";
-			$("ringProgress").style.strokeDashoffset = unlimited ? 0 : (326.7 - (326.7 * pct / 100));
-			const upPct = used > 0 ? up / used * 100 : 0,
-				downPct = used > 0 ? down / used * 100 : 0;
-			$("upBar").style.width = upPct + "%";
-			$("downBar").style.width = downPct + "%";
-			$("remainingValue").textContent = unlimited ? t("unlimited") : formatBytes(Math.max(0, total - used));
-			if (unlimited) $("remainingValue").style.color = "var(--green)";
-
-			function updateTimeLeft() {
-				const timeEl = $("timeLeftValue");
-				if (!expiryDate) { timeEl.textContent = t("unavailable"); timeEl.style.color = ""; return }
-				const diff = expiryDate.getTime() - Date.now();
-				if (diff <= 0) {
-					timeEl.textContent = t("expired");
-					timeEl.style.color = "var(--red)";
-					return
-				}
-				timeEl.style.color = "";
-				const days = Math.floor(diff / 86400000),
-					hours = Math.floor(diff % 86400000 / 3600000);
-				timeEl.textContent = days > 0 ? t("days").replace("{n}", days) : t("hours").replace("{n}", Math.max(1, hours));
-			}
-
-			function formatBytes(n) {
-				if (!Number.isFinite(n) || n <= 0) return "0 B";
-				const u = ["B", "KB", "MB", "GB", "TB", "PB"],
-					i = Math.min(Math.floor(Math.log(n) / Math.log(1024)), u.length - 1);
-				return (n / Math.pow(1024, i)).toFixed(i === 0 ? 0 : 2) + " " + u[i]
-			}
-
 			function toast(msg) {
-				$("toast").textContent = msg;
-				$("toast").classList.add("show");
+				const el = $("toast");
+				(document.querySelector("dialog[open]") || document.body).appendChild(el);
+				el.textContent = msg;
+				el.classList.add("show");
 				clearTimeout(window.__novaToast);
-				window.__novaToast = setTimeout(() => $("toast").classList.remove("show"), 2300)
+				window.__novaToast = setTimeout(() => el.classList.remove("show"), 2300)
 			}
-			const subUrl = "{{ .subUrl }}",
-				jsonUrl = "{{ .jsonUrl }}",
-				hasTemplateValue = v => Boolean(v && !v.includes("{" + "{") && v !== "<no value>" && v !== "null");
 			async function copy(value) {
 				if (!hasTemplateValue(value)) { toast(t("copyFailed")); return }
 				try {
@@ -1179,44 +1704,112 @@
 					toast(t("copied"))
 				} catch (e) { toast(t("copyFailed")) }
 			}
-			$("copySub").addEventListener("click", () => copy(subUrl));
-			$("copyJson").addEventListener("click", () => copy(jsonUrl));
-			$("subscriptionUrl").addEventListener("click", e => e.currentTarget.select());
-			$("shareSub").addEventListener("click", async () => {
-				if (navigator.share && hasTemplateValue(subUrl)) { try { await navigator.share({ title: "Nova subscription", url: subUrl }) } catch (e) { } } else if (hasTemplateValue(subUrl)) copy(subUrl);
-				else toast(t("shareUnavailable"))
-			});
-
-			function makeQr() {
-				const frame = $("qrFrame");
-				if (!hasTemplateValue(subUrl)) {
-					frame.innerHTML = '<span class="qr-placeholder" data-t="qrUnavailable"></span>';
-					frame.firstChild.textContent = t("qrUnavailable");
-					return
-				}
-				if (typeof QRCode === "undefined") { setTimeout(makeQr, 250); return }
-				frame.innerHTML = "";
-				const holder = document.createElement("div");
-				frame.appendChild(holder);
-				new QRCode(holder, { text: subUrl, width: 94, height: 94, colorDark: "#101827", colorLight: "#ffffff", correctLevel: QRCode.CorrectLevel.M });
-				setTimeout(() => {
-					const img = holder.querySelector("img");
-					if (img) {
-						qrImage = img.src;
-						img.alt = "Subscription QR code"
-					} else { const canvas = holder.querySelector("canvas"); if (canvas) qrImage = canvas.toDataURL("image/png") }
-				}, 350);
-			}
-			$("downloadQr").addEventListener("click", () => {
-				if (!qrImage) { toast(t("qrUnavailable")); return }
+			function saveDownload(url, filename) {
 				const a = document.createElement("a");
-				a.href = qrImage;
-				a.download = "nova-subscription-qr.png";
+				a.href = url;
+				a.download = filename;
 				document.body.appendChild(a);
 				a.click();
-				a.remove()
+				a.remove();
+			}
+
+			$("copySub").addEventListener("click", () => copy(subUrl));
+			$("copyJson").addEventListener("click", () => copy(jsonUrl));
+			$("copyConfigs").addEventListener("click", () => copy(configValues.join("\n")));
+			$("downloadConfigs").addEventListener("click", () => {
+				if (!configValues.length) return;
+				const url = URL.createObjectURL(new Blob([configValues.join("\n") + "\n"], { type: "text/plain;charset=utf-8" }));
+				saveDownload(url, "nova-configs.txt");
+				setTimeout(() => URL.revokeObjectURL(url), 10000);
+				toast(t("downloadedFile"));
 			});
-			makeQr();
+			$("subscriptionUrl").addEventListener("click", e => e.currentTarget.select());
+			$("shareSub").addEventListener("click", async () => {
+				if (navigator.share && subUrl) { try { await navigator.share({ title: "Nova subscription", url: subUrl }) } catch (e) { } } else if (subUrl) copy(subUrl);
+				else toast(t("shareUnavailable"))
+			});
+			document.querySelectorAll("[data-app]").forEach(btn => btn.addEventListener("click", () => {
+				const app = btn.dataset.app;
+				const url = appLink(app, subUrl, accountId || "Nova");
+				if (!url) { toast(t("unavailable")); return }
+				toast(t("opening", { app: appNames[app] || app }));
+				window.location.href = url;
+			}));
+
+			function renderQrInto(frame, value, size, onReady, retry = 0, token = (frame.__qrToken = (frame.__qrToken || 0) + 1)) {
+				const setPlaceholder = () => {
+					if (frame.__qrToken !== token) return;
+					const span = document.createElement("span");
+					span.className = "qr-placeholder";
+					span.dataset.t = "qrUnavailable";
+					span.textContent = t("qrUnavailable");
+					frame.replaceChildren(span);
+					onReady(null);
+				};
+				if (!value) { setPlaceholder(); return }
+				if (typeof QRCode === "undefined") {
+					if (retry >= 40) { setPlaceholder(); return }
+					setTimeout(() => { if (frame.__qrToken === token) renderQrInto(frame, value, size, onReady, retry + 1, token) }, 250);
+					return
+				}
+				frame.replaceChildren();
+				const holder = document.createElement("div");
+				frame.appendChild(holder);
+				try {
+					new QRCode(holder, { text: value, width: size, height: size, colorDark: "#101827", colorLight: "#ffffff", correctLevel: QRCode.CorrectLevel.M });
+				} catch (e) {
+					setPlaceholder();
+					return
+				}
+				setTimeout(() => {
+					if (frame.__qrToken !== token) return;
+					const img = holder.querySelector("img");
+					if (img && img.src) {
+						img.alt = t("qrTitle");
+						onReady(img.src);
+					} else {
+						const canvas = holder.querySelector("canvas");
+						onReady(canvas && typeof canvas.toDataURL === "function" ? canvas.toDataURL("image/png") : null);
+					}
+				}, 350);
+			}
+
+			function openQrDialog(title, value) {
+				const dialog = $("qrDialog");
+				modalTrigger = document.activeElement;
+				modalQrImage = null;
+				$("saveModalQr").disabled = true;
+				$("qrDialogTitle").textContent = title;
+				$("qrDialogValue").value = value;
+				renderQrInto($("modalQrFrame"), value, 176, src => {
+					modalQrImage = src;
+					$("saveModalQr").disabled = !src;
+				});
+				dialog.showModal();
+			}
+			$("closeQrDialog").addEventListener("click", () => $("qrDialog").close());
+			$("qrDialog").addEventListener("click", e => {
+				if (e.target !== e.currentTarget) return;
+				const r = e.currentTarget.getBoundingClientRect();
+				if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) e.currentTarget.close();
+			});
+			$("qrDialog").addEventListener("close", () => {
+				document.body.appendChild($("toast"));
+				modalTrigger?.focus?.({ preventScroll: true });
+			});
+			$("copyModalQr").addEventListener("click", () => copy($("qrDialogValue").value));
+			$("saveModalQr").addEventListener("click", () => {
+				if (!modalQrImage) { toast(t("qrUnavailable")); return }
+				saveDownload(modalQrImage, "nova-config-qr.png");
+			});
+			$("downloadQr").addEventListener("click", () => {
+				if (!qrImage) { toast(t("qrUnavailable")); return }
+				saveDownload(qrImage, "nova-subscription-qr.png");
+			});
+			renderQrInto($("qrFrame"), subUrl, 94, src => {
+				qrImage = src;
+				$("downloadQr").disabled = !src;
+			});
 		})();
 	</script>
 </body>
