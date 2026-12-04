@@ -97,6 +97,7 @@
 			display: flex;
 			align-items: center;
 			justify-content: space-between;
+			flex-wrap: wrap;
 			gap: 12px;
 			margin-bottom: 20px
 		}
@@ -135,11 +136,14 @@
 
 		.tools {
 			display: flex;
+			align-items: center;
+			flex-wrap: wrap;
 			gap: 7px
 		}
 
 		.icon-btn,
-		.lang-btn {
+		.lang-btn,
+		.live-btn {
 			border: 1px solid var(--line);
 			background: var(--surface);
 			color: var(--text);
@@ -150,6 +154,54 @@
 			font-size: 11px;
 			font-weight: 800;
 			transition: .2s
+		}
+
+		.live-btn {
+			display: inline-flex;
+			align-items: center;
+			gap: 7px;
+			padding: 8px 12px;
+			color: var(--muted2)
+		}
+
+		.live-btn.is-live {
+			color: var(--green);
+			border-color: color-mix(in srgb, var(--green) 28%, var(--line));
+			background: color-mix(in srgb, var(--green) 8%, var(--surface))
+		}
+
+		.live-btn.is-offline {
+			color: var(--red);
+			border-color: color-mix(in srgb, var(--red) 28%, var(--line))
+		}
+
+		.live-dot {
+			width: 7px;
+			height: 7px;
+			border-radius: 50%;
+			flex: 0 0 7px;
+			background: currentColor
+		}
+
+		.live-btn.is-live .live-dot {
+			box-shadow: 0 0 8px currentColor;
+			animation: novaLivePulse 2.2s ease-in-out infinite
+		}
+
+		.live-btn.is-syncing .live-dot {
+			animation: novaLivePulse .65s ease-in-out infinite
+		}
+
+		@keyframes novaLivePulse {
+			0%, 100% {
+				opacity: 1;
+				transform: scale(1)
+			}
+
+			50% {
+				opacity: .42;
+				transform: scale(.82)
+			}
 		}
 
 		.icon-btn {
@@ -165,6 +217,7 @@
 
 		.icon-btn:hover,
 		.lang-btn:hover,
+		.live-btn:hover,
 		.btn:hover {
 			transform: translateY(-1px);
 			filter: brightness(1.08)
@@ -464,7 +517,8 @@
 			display: block;
 			border-radius: 99px;
 			background: var(--purple);
-			width: 0
+			width: 0;
+			transition: width .55s ease
 		}
 
 		.mini-progress.down span {
@@ -1068,6 +1122,7 @@
 				<div>NOVA <small>SECURE CONNECTION</small></div>
 			</div>
 			<div class="tools">
+				<button class="live-btn is-live" id="liveToggle" type="button" aria-pressed="true" title="Auto-updating every 10s (click to pause)"><span class="live-dot" aria-hidden="true"></span><span id="liveLabel" data-t="live">Live</span></button>
 				<button class="lang-btn" id="langToggle" type="button">فارسی</button>
 				<button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle theme"
 					title="Toggle theme"><svg viewBox="0 0 24 24" fill="none">
@@ -1390,7 +1445,13 @@
 					hours: "{n} hours left",
 					unavailable: "Not available",
 					qrUnavailable: "QR code could not be generated",
-					shareUnavailable: "Sharing is not supported here"
+					shareUnavailable: "Sharing is not supported here",
+					live: "Live",
+					paused: "Paused",
+					liveTitleOn: "Auto-updating every 10s (click to pause)",
+					liveTitleOff: "Auto-update paused (click to resume)",
+					liveTitleUpdated: "Auto-updating every 10s · Last synced {time} (click to pause)",
+					liveOffline: "Sync issue · retrying automatically"
 				},
 				fa: {
 					eyebrow: "مرکز مدیریت اشتراک",
@@ -1465,17 +1526,34 @@
 					hours: "{n} ساعت باقی‌مانده",
 					unavailable: "نامشخص",
 					qrUnavailable: "ساخت کد QR ممکن نشد",
-					shareUnavailable: "اشتراک‌گذاری در این مرورگر پشتیبانی نمی‌شود"
+					shareUnavailable: "اشتراک‌گذاری در این مرورگر پشتیبانی نمی‌شود",
+					live: "زنده",
+					paused: "متوقف",
+					liveTitleOn: "به‌روزرسانی خودکار هر ۱۰ ثانیه (برای توقف کلیک کنید)",
+					liveTitleOff: "به‌روزرسانی خودکار متوقف است (برای ادامه کلیک کنید)",
+					liveTitleUpdated: "به‌روزرسانی خودکار هر ۱۰ ثانیه · آخرین همگام‌سازی: {time}",
+					liveOffline: "خطا در همگام‌سازی · تلاش مجدد خودکار"
 				}
 			};
+			const POLL_INTERVAL_MS = 10000;
+			const FETCH_TIMEOUT_MS = 8000;
 			let lang = "en",
 				theme = "dark",
+				liveEnabled = true,
+				syncState = "idle",
+				lastSyncAt = null,
+				lastPollTryAt = 0,
+				consecutiveFailures = 0,
+				pollTimer = null,
+				inFlightController = null,
+				isSyncing = false,
 				qrImage = null,
 				modalQrImage = null,
 				modalTrigger = null;
 			try {
 				lang = localStorage.getItem("nova-lang") || (navigator.language.toLowerCase().startsWith("fa") ? "fa" : "en");
 				theme = localStorage.getItem("nova-theme") || "dark";
+				if (localStorage.getItem("nova-live") === "0") liveEnabled = false;
 			} catch (e) { }
 			if (lang !== "fa") lang = "en";
 			if (theme !== "light") theme = "dark";
@@ -1485,7 +1563,6 @@
 				if (vars) text = text.replace(/\{(\w+)\}/g, (_, key) => vars[key] ?? "");
 				return text;
 			}
-			const raw = $("subscription-data").dataset;
 			const hasTemplateValue = v => Boolean(v && !v.includes("{" + "{") && v !== "<no value>" && v !== "null");
 			function parseNumber(v) {
 				if (!hasTemplateValue(v) || String(v).trim() === "") return null;
@@ -1543,26 +1620,68 @@
 				return Number.isNaN(date.getTime()) ? { kind: "unknown", date: null } : { kind: "dated", date };
 			}
 
-			const accountId = hasTemplateValue(raw.id) ? raw.id.trim() : "",
-				subUrl = httpUrl(raw.url),
-				jsonUrl = httpUrl(raw.json),
-				total = parseBytes(raw.total),
-				up = parseBytes(raw.upload),
-				down = parseBytes(raw.download),
-				used = up !== null && down !== null ? up + down : null,
-				unlimited = total === 0,
-				hasQuota = total !== null && total > 0,
-				pct = hasQuota && used !== null ? Math.min(100, used / total * 100) : null,
-				remaining = hasQuota && used !== null ? Math.max(0, total - used) : null,
-				expiration = parseExpiry(raw.expire),
-				configValues = parseConfigs(Array.from($("source-configs").children, n => n.textContent));
+			function buildDerivedState(raw) {
+				const total = raw.total;
+				const up = raw.up;
+				const down = raw.down;
+				const used = up !== null && down !== null ? up + down : null;
+				const unlimited = total === 0;
+				const hasQuota = total !== null && total > 0;
+				const pct = hasQuota && used !== null ? Math.min(100, used / total * 100) : null;
+				const remaining = hasQuota && used !== null ? Math.max(0, total - used) : null;
+				return {
+					accountId: raw.accountId,
+					subUrl: raw.subUrl,
+					jsonUrl: raw.jsonUrl,
+					total,
+					up,
+					down,
+					used,
+					unlimited,
+					hasQuota,
+					pct,
+					remaining,
+					expiration: parseExpiry(raw.rawExpire),
+					rawExpire: raw.rawExpire,
+					configValues: raw.configValues
+				};
+			}
 
-			$("subId").textContent = accountId || "—";
-			$("subscriptionUrl").value = subUrl;
-			$("subscriptionUrl").placeholder = t("unavailable");
-			$("copySub").disabled = $("shareSub").disabled = $("downloadQr").disabled = !subUrl;
-			$("copyJson").hidden = !jsonUrl;
-			document.querySelectorAll("[data-app]").forEach(btn => { btn.disabled = !subUrl; });
+			function readStateFromDoc(doc, fallbackState = null) {
+				const dataEl = doc.getElementById("subscription-data");
+				const raw = dataEl ? dataEl.dataset : {};
+				const sourceList = doc.getElementById("source-configs");
+				const parsedConfigs = sourceList ? parseConfigs(Array.from(sourceList.children, n => n.textContent)) : null;
+				return {
+					hasDataEl: Boolean(dataEl),
+					state: buildDerivedState({
+						accountId: hasTemplateValue(raw.id) ? raw.id.trim() : (fallbackState ? fallbackState.accountId : ""),
+						subUrl: hasTemplateValue(raw.url) ? httpUrl(raw.url) : (fallbackState ? fallbackState.subUrl : ""),
+						jsonUrl: hasTemplateValue(raw.json) ? httpUrl(raw.json) : (fallbackState ? fallbackState.jsonUrl : ""),
+						total: dataEl && hasTemplateValue(raw.total) ? parseBytes(raw.total) : (dataEl ? null : (fallbackState ? fallbackState.total : null)),
+						up: dataEl && hasTemplateValue(raw.upload) ? parseBytes(raw.upload) : (dataEl ? null : (fallbackState ? fallbackState.up : null)),
+						down: dataEl && hasTemplateValue(raw.download) ? parseBytes(raw.download) : (dataEl ? null : (fallbackState ? fallbackState.down : null)),
+						rawExpire: dataEl && hasTemplateValue(raw.expire) ? String(raw.expire).trim() : (dataEl ? "" : (fallbackState ? fallbackState.rawExpire : "")),
+						configValues: parsedConfigs !== null ? parsedConfigs : (fallbackState ? fallbackState.configValues : [])
+					})
+				};
+			}
+
+			function parseUserInfoHeader(headerVal) {
+				if (!headerVal || typeof headerVal !== "string") return null;
+				const fields = {};
+				headerVal.split(";").forEach(part => {
+					const eq = part.indexOf("=");
+					if (eq === -1) return;
+					const k = part.slice(0, eq).trim().toLowerCase();
+					const v = part.slice(eq + 1).trim();
+					if (k && v) fields[k] = v;
+				});
+				if (!("upload" in fields) && !("download" in fields) && !("total" in fields) && !("expire" in fields)) return null;
+				return fields;
+			}
+
+			let state = readStateFromDoc(document).state;
 
 			const fmtNum = (n, maxFrac = 2) => new Intl.NumberFormat(lang === "fa" ? "fa-IR" : "en-US", { maximumFractionDigits: maxFrac }).format(n);
 			function formatBytes(n) {
@@ -1579,7 +1698,25 @@
 				el.replaceChildren(bdi);
 			}
 
+			function renderStaticFields(nextSubUrlChanged = true) {
+				$("subId").textContent = state.accountId || "—";
+				document.title = (state.accountId || "Nova") + " · Subscription";
+				$("subscriptionUrl").value = state.subUrl;
+				$("subscriptionUrl").placeholder = t("unavailable");
+				$("copySub").disabled = $("shareSub").disabled = !state.subUrl;
+				if (!state.subUrl) $("downloadQr").disabled = true;
+				$("copyJson").hidden = !state.jsonUrl;
+				document.querySelectorAll("[data-app]").forEach(btn => { btn.disabled = !state.subUrl; });
+				if (nextSubUrlChanged) {
+					renderQrInto($("qrFrame"), state.subUrl, 94, src => {
+						qrImage = src;
+						$("downloadQr").disabled = !src;
+					});
+				}
+			}
+
 			function renderUsage() {
+				const { total, up, down, used, unlimited, hasQuota, pct, remaining } = state;
 				if (used !== null) setLtrText($("usedTotal"), formatBytes(used));
 				else $("usedTotal").textContent = "—";
 				if (unlimited) {
@@ -1618,6 +1755,7 @@
 			}
 
 			function updateTimeLeft() {
+				const { expiration } = state;
 				const timeEl = $("timeLeftValue");
 				if (!expiration.date) {
 					timeEl.textContent = t(expiration.kind === "unlimited" ? "noExpiry" : expiration.kind === "pending" ? "pending" : "unavailable");
@@ -1637,6 +1775,7 @@
 			}
 
 			function renderExpiry() {
+				const { expiration } = state;
 				const expEl = $("expiryValue");
 				if (!expiration.date) {
 					expEl.textContent = t(expiration.kind === "unlimited" ? "noExpiry" : expiration.kind === "pending" ? "pending" : "unavailable");
@@ -1663,7 +1802,7 @@
 			function renderConfigs() {
 				const list = $("configList");
 				list.replaceChildren();
-				configValues.forEach((value, idx) => {
+				state.configValues.forEach((value, idx) => {
 					const name = configName(value, t("config", { n: fmtNum(idx + 1, 0) }));
 					const row = document.createElement("li");
 					row.className = "config-row";
@@ -1700,14 +1839,15 @@
 					row.append(info, copyBtn, qrBtn);
 					list.appendChild(row);
 				});
-				$("configCount").textContent = fmtNum(configValues.length, 0);
-				$("emptyConfigs").hidden = configValues.length > 0;
-				$("copyConfigs").disabled = $("downloadConfigs").disabled = configValues.length === 0;
+				$("configCount").textContent = fmtNum(state.configValues.length, 0);
+				$("emptyConfigs").hidden = state.configValues.length > 0;
+				$("copyConfigs").disabled = $("downloadConfigs").disabled = state.configValues.length === 0;
 			}
 
 			function renderStatus() {
 				const badge = $("heroStatusBadge"), textEl = $("heroStatusText");
 				if (!badge || !textEl) return;
+				const { total, up, down, hasQuota, remaining, unlimited, expiration } = state;
 				const expiredNow = Boolean(expiration.date && expiration.date.getTime() <= Date.now());
 				let key = "statusAvailable", cls = "is-ok";
 				if (expiredNow) { key = "statusExpired"; cls = "is-bad"; }
@@ -1720,6 +1860,24 @@
 				textEl.textContent = t(key);
 			}
 
+			function renderLiveIndicator() {
+				const btn = $("liveToggle"), label = $("liveLabel");
+				if (!btn || !label) return;
+				btn.setAttribute("aria-pressed", String(liveEnabled));
+				btn.classList.toggle("is-live", liveEnabled && syncState !== "offline");
+				btn.classList.toggle("is-syncing", liveEnabled && syncState === "syncing");
+				btn.classList.toggle("is-offline", liveEnabled && syncState === "offline");
+				label.dataset.t = liveEnabled ? "live" : "paused";
+				label.textContent = t(liveEnabled ? "live" : "paused");
+				let tip;
+				if (!liveEnabled) tip = t("liveTitleOff");
+				else if (syncState === "offline") tip = t("liveOffline");
+				else if (lastSyncAt) tip = t("liveTitleUpdated", { time: new Intl.DateTimeFormat(lang === "fa" ? "fa-IR" : "en-US", { hour: "2-digit", minute: "2-digit", second: "2-digit" }).format(lastSyncAt) });
+				else tip = t("liveTitleOn");
+				btn.title = tip;
+				btn.setAttribute("aria-label", tip);
+			}
+
 			function applyLang() {
 				document.documentElement.lang = lang;
 				document.documentElement.dir = lang === "fa" ? "rtl" : "ltr";
@@ -1729,6 +1887,7 @@
 				$("subscriptionUrl").placeholder = t("unavailable");
 				document.querySelectorAll("[data-app]").forEach(btn => btn.setAttribute("aria-label", t("importApp", { app: appNames[btn.dataset.app] || btn.dataset.app })));
 				try { localStorage.setItem("nova-lang", lang) } catch (e) { }
+				renderLiveIndicator();
 				renderStatus();
 				renderUsage();
 				renderExpiry();
@@ -1782,24 +1941,24 @@
 				a.remove();
 			}
 
-			$("copySub").addEventListener("click", () => copy(subUrl));
-			$("copyJson").addEventListener("click", () => copy(jsonUrl));
-			$("copyConfigs").addEventListener("click", () => copy(configValues.join("\n")));
+			$("copySub").addEventListener("click", () => copy(state.subUrl));
+			$("copyJson").addEventListener("click", () => copy(state.jsonUrl));
+			$("copyConfigs").addEventListener("click", () => copy(state.configValues.join("\n")));
 			$("downloadConfigs").addEventListener("click", () => {
-				if (!configValues.length) return;
-				const url = URL.createObjectURL(new Blob([configValues.join("\n") + "\n"], { type: "text/plain;charset=utf-8" }));
+				if (!state.configValues.length) return;
+				const url = URL.createObjectURL(new Blob([state.configValues.join("\n") + "\n"], { type: "text/plain;charset=utf-8" }));
 				saveDownload(url, "nova-configs.txt");
 				setTimeout(() => URL.revokeObjectURL(url), 10000);
 				toast(t("downloadedFile"));
 			});
 			$("subscriptionUrl").addEventListener("click", e => e.currentTarget.select());
 			$("shareSub").addEventListener("click", async () => {
-				if (navigator.share && subUrl) { try { await navigator.share({ title: "Nova subscription", url: subUrl }) } catch (e) { } } else if (subUrl) copy(subUrl);
+				if (navigator.share && state.subUrl) { try { await navigator.share({ title: "Nova subscription", url: state.subUrl }) } catch (e) { } } else if (state.subUrl) copy(state.subUrl);
 				else toast(t("shareUnavailable"))
 			});
 			document.querySelectorAll("[data-app]").forEach(btn => btn.addEventListener("click", () => {
 				const app = btn.dataset.app;
-				const url = appLink(app, subUrl, accountId || "Nova");
+				const url = appLink(app, state.subUrl, state.accountId || "Nova");
 				if (!url) { toast(t("unavailable")); return }
 				toast(t("opening", { app: appNames[app] || app }));
 				window.location.href = url;
@@ -1917,10 +2076,152 @@
 				if (!qrImage) { toast(t("qrUnavailable")); return }
 				saveDownload(qrImage, "nova-subscription-qr.png");
 			});
-			renderQrInto($("qrFrame"), subUrl, 94, src => {
-				qrImage = src;
-				$("downloadQr").disabled = !src;
+			function applyNextState(next) {
+				const prev = state;
+				const subChanged = next.subUrl !== prev.subUrl;
+				const staticChanged = next.accountId !== prev.accountId || next.jsonUrl !== prev.jsonUrl || subChanged;
+				const configsChanged = next.configValues.length !== prev.configValues.length || next.configValues.some((v, i) => v !== prev.configValues[i]);
+				const metricsChanged = next.total !== prev.total || next.up !== prev.up || next.down !== prev.down || next.rawExpire !== prev.rawExpire;
+				state = next;
+				if (staticChanged) renderStaticFields(subChanged);
+				if (configsChanged) renderConfigs();
+				if (metricsChanged || staticChanged) {
+					renderStatus();
+					renderUsage();
+					renderExpiry();
+				}
+			}
+
+			function canPollLocation() {
+				const proto = window.location.protocol;
+				return (proto === "http:" || proto === "https:") && !window.location.pathname.includes("previewSubTemplate");
+			}
+
+			function stopPollTimer() {
+				clearTimeout(pollTimer);
+				pollTimer = null;
+			}
+
+			function scheduleNextPoll() {
+				stopPollTimer();
+				if (!liveEnabled || document.hidden || !canPollLocation()) return;
+				const delay = POLL_INTERVAL_MS * Math.min(6, Math.pow(2, consecutiveFailures));
+				pollTimer = setTimeout(() => { syncSubscription(false); }, delay);
+			}
+
+			async function syncSubscription(manual = false) {
+				if (!liveEnabled && !manual) return;
+				if (!canPollLocation() || isSyncing) {
+					if (liveEnabled) scheduleNextPoll();
+					return;
+				}
+				isSyncing = true;
+				lastPollTryAt = Date.now();
+				syncState = "syncing";
+				renderLiveIndicator();
+				stopPollTimer();
+				const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+				const abortTimer = controller ? setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS) : null;
+				inFlightController = controller;
+				try {
+					const response = await fetch(window.location.href, {
+						method: "GET",
+						headers: { "Accept": "text/html, */*;q=0.8" },
+						cache: "no-store",
+						credentials: "same-origin",
+						signal: controller ? controller.signal : undefined
+					});
+					if (!response.ok) throw new Error("HTTP " + response.status);
+					const userInfo = parseUserInfoHeader(response.headers ? response.headers.get("Subscription-Userinfo") : null);
+					const html = await response.text();
+					const doc = new DOMParser().parseFromString(html, "text/html");
+					const extracted = readStateFromDoc(doc, state);
+					if (!extracted.hasDataEl && !userInfo) throw new Error("No subscription data");
+
+					let next = extracted.state;
+					if (userInfo) {
+						next = buildDerivedState({
+							accountId: next.accountId,
+							subUrl: next.subUrl,
+							jsonUrl: next.jsonUrl,
+							total: extracted.hasDataEl ? next.total : (parseBytes(userInfo.total) ?? next.total),
+							up: extracted.hasDataEl ? next.up : (parseBytes(userInfo.upload) ?? next.up),
+							down: extracted.hasDataEl ? next.down : (parseBytes(userInfo.download) ?? next.down),
+							rawExpire: extracted.hasDataEl ? next.rawExpire : (hasTemplateValue(userInfo.expire) ? String(userInfo.expire).trim() : next.rawExpire),
+							configValues: next.configValues
+						});
+					}
+					applyNextState(next);
+					consecutiveFailures = 0;
+					syncState = "idle";
+					lastSyncAt = new Date();
+				} catch (e) {
+					if (!e || e.name !== "AbortError" || liveEnabled) {
+						consecutiveFailures = Math.min(3, consecutiveFailures + 1);
+						syncState = "offline";
+					} else {
+						syncState = "idle";
+					}
+				} finally {
+					clearTimeout(abortTimer);
+					if (inFlightController === controller) inFlightController = null;
+					isSyncing = false;
+					renderLiveIndicator();
+					scheduleNextPoll();
+				}
+			}
+
+			$("liveToggle").addEventListener("click", () => {
+				liveEnabled = !liveEnabled;
+				try { localStorage.setItem("nova-live", liveEnabled ? "1" : "0"); } catch (e) { }
+				if (!liveEnabled) {
+					stopPollTimer();
+					inFlightController?.abort();
+					syncState = "idle";
+					renderLiveIndicator();
+				} else {
+					consecutiveFailures = 0;
+					syncState = "idle";
+					renderLiveIndicator();
+					syncSubscription(true);
+				}
 			});
+
+			document.addEventListener("visibilitychange", () => {
+				if (document.hidden) {
+					stopPollTimer();
+					return;
+				}
+				updateTimeLeft();
+				renderStatus();
+				if (liveEnabled) {
+					if (Date.now() - lastPollTryAt >= 2000) syncSubscription(false);
+					else scheduleNextPoll();
+				}
+			});
+
+			window.addEventListener("online", () => {
+				if (liveEnabled && !document.hidden) {
+					consecutiveFailures = 0;
+					syncSubscription(false);
+				}
+			});
+
+			window.addEventListener("offline", () => {
+				if (liveEnabled) {
+					syncState = "offline";
+					renderLiveIndicator();
+				}
+			});
+
+			renderStaticFields(true);
+			setInterval(() => {
+				if (!document.hidden) {
+					updateTimeLeft();
+					renderStatus();
+				}
+			}, 30000);
+			scheduleNextPoll();
 		})();
 	</script>
 </body>
